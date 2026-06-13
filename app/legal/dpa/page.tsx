@@ -179,7 +179,7 @@ export default function DpaPage() {
         <p>
           On reasonable notice, no more than once per year, the Customer may, at its own cost,
           conduct a documentation-based audit of Optivian&apos;s compliance with this DPA. On-site
-          audits are permitted only on Enterprise contracts and subject to confidentiality and
+          audits are permitted only on Business contracts and subject to confidentiality and
           scheduling constraints.
         </p>
       </DocSection>

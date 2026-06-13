@@ -151,7 +151,7 @@ export default function PrivacyPage() {
           collected. Account data is kept for the life of the account. After account deletion,
           data is retained in a frozen state for 90 days (to allow recovery), then permanently
           deleted from active systems. Backups are rotated within their retention windows (7
-          days on Pro, 30 days on Team, custom on Enterprise).
+          days on Pro, 30 days on Business, custom on enterprise contracts).
         </p>
         <p>
           Tax and statutory records are retained for the longer of (a) 8 years from generation

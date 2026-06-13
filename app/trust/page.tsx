@@ -150,7 +150,7 @@ export default function TrustHubPage() {
                   ["SOC 2 Type I", "In progress", "Q4 2026"],
                   ["SOC 2 Type II", "Not yet started", "Q3 2027"],
                   ["ISO 27001", "Not yet started", "2027"],
-                  ["HIPAA", "Not yet started", "2027 (BAA on Enterprise)"],
+                  ["HIPAA", "Not yet started", "2027 (BAA on Business)"],
                 ].map(([std, status, target]) => (
                   <tr key={std} className="border-b border-white/[0.04]">
                     <td className="py-3 font-semibold text-[var(--color-text)]">{std}</td>
