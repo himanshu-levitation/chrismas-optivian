@@ -100,7 +100,7 @@ export default function TermsPage() {
         </p>
         <p>
           You are responsible for backing up Customer Content. We perform daily encrypted
-          backups of managed databases on Pro and Team plans (7-day and 30-day retention
+          backups of managed databases on Pro and Business plans (7-day and 30-day retention
           respectively) but you remain responsible for content stored elsewhere.
         </p>
       </DocSection>

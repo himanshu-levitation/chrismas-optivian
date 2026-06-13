@@ -131,8 +131,8 @@ export default function SecurityPage() {
           accountability for change, not traffic analysis.
         </p>
         <p>
-          The audit log is exported to your organisation&apos;s storage on Pro, Team, and
-          Enterprise plans. It is the source of truth for the &ldquo;who changed what when&rdquo;
+          The audit log is exported to your organisation&apos;s storage on Pro and Business
+          plans. It is the source of truth for the &ldquo;who changed what when&rdquo;
           questions that compliance audits care about.
         </p>
       </DocSection>

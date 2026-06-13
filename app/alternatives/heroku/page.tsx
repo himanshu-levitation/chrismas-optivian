@@ -116,7 +116,7 @@ const faqs = [
   },
   {
     q: "What about migration cost?",
-    a: "Most Heroku apps move with one Procfile-to-platform-config translation. Database migration is usually pg_dump → restore (or logical replication for zero downtime). On Optivian, Pro and Team plans include a free migration session.",
+    a: "Most Heroku apps move with one Procfile-to-platform-config translation. Database migration is usually pg_dump → restore (or logical replication for zero downtime). On Optivian, Pro and Business plans include a free migration session.",
   },
   {
     q: "Is Optivian production-ready if it&rsquo;s pre-launch?",
