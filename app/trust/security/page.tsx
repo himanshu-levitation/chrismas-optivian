@@ -1,5 +1,6 @@
 import { DocumentShell, DocSection } from "@/components/layouts/document-shell";
 import { buildMetadata } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 
 export const metadata = buildMetadata({
   title: "Security architecture",
@@ -170,12 +171,12 @@ export default function SecurityPage() {
         <p>
           Customer-impacting incidents are tracked publicly on{" "}
           <a
-            href="https://status.optivian.com"
+            href={SITE.status}
             target="_blank"
             rel="noopener noreferrer"
             className="text-[var(--color-lime)] hover:text-[var(--color-lime-2)]"
           >
-            status.optivian.com
+            {SITE.status.replace(/^https?:\/\//, "")}
           </a>{" "}
           with start time, scope, and live updates. Post-mortems are published within ten
           business days for any P1 incident, including the timeline, root cause, and what we

@@ -33,7 +33,7 @@ export async function GET() {
       <link>${url}</link>
       <guid isPermaLink="true">${url}</guid>
       <pubDate>${new Date(p.publishedAt).toUTCString()}</pubDate>
-      <author>${escapeXml(`hello@optivian.com (${p.author})`)}</author>
+      <author>${escapeXml(`${SITE.contactEmail} (${p.author})`)}</author>
       <category>${escapeXml(p.category)}</category>
       <description>${escapeXml(p.excerpt)}</description>
     </item>`;

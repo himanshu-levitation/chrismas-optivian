@@ -66,7 +66,7 @@ await emails.add('welcome', { userId: '...' })`,
       faqs={[
         {
           q: "How do I size the instance?",
-          a: "Start with the Hobby shared instance for prototyping. For production, pick the size based on the working set you want resident in memory + a 30% headroom. The dashboard shows used/peak memory.",
+          a: "Start small for prototyping — memory is metered per-second from your included credit. For production, pick the size based on the working set you want resident in memory + a 30% headroom. The dashboard shows used/peak memory.",
         },
         {
           q: "Can I cluster?",
@@ -77,7 +77,7 @@ await emails.add('welcome', { userId: '...' })`,
           a: "Yes. Storage volumes are encrypted at the block level. AOF/RDB files inherit that encryption.",
         },
       ]}
-      pricingNote="Hobby includes a shared Redis instance. Pro provisions a dedicated instance with configurable persistence."
+      pricingSlug="redis"
     />
   );
 }

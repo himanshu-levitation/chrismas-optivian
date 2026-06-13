@@ -256,7 +256,7 @@ function StackPage({ stack: s }: { stack: typeof STACKS[number] }) {
               Ready to ship {s.fullName}?
             </h2>
             <p className="text-[var(--color-text-2)] text-[14px] mb-6 max-w-[480px] mx-auto">
-              Free for personal projects. ₹1,499 / user / month for production teams.
+              Start free with ₹100 of usage credit. Pro is ₹2,000/mo with usage included.
             </p>
             <div className="flex gap-3 justify-center flex-wrap">
               <Button href="/signup/">Start free</Button>

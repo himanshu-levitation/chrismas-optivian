@@ -51,7 +51,7 @@ export default function StaticSitesPage() {
         "Instant rollback to any prior deploy",
         "Atomic publish — no half-deployed states",
         "Audit log of every publish",
-        "Free for personal use under Hobby limits",
+        "Starts free with your included usage credit",
       ]}
       codeBlock={{
         lang: "json",
@@ -90,10 +90,10 @@ export default function StaticSitesPage() {
         },
         {
           q: "How big can the output be?",
-          a: "Pro supports up to 5 GB per deployed bundle. Team raises that to 25 GB. Enterprise is custom.",
+          a: "Plans support generous bundle sizes out of the box, and disk usage is metered per-second beyond your included credit. Need a very large bundle? Business plans support custom limits.",
         },
       ]}
-      pricingNote="Hobby is free for one static site. Pro removes the inactivity sleep, unlocks custom domains, and includes generous build minutes."
+      pricingSlug="static-sites"
     />
   );
 }

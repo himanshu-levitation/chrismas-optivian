@@ -1,12 +1,47 @@
 /**
  * Single source of truth for site-wide constants.
  * Update here, every page + sitemap + meta picks it up.
+ *
+ * Domain-agnostic by design. Set NEXT_PUBLIC_SITE_URL (and optionally
+ * NEXT_PUBLIC_APP_URL / NEXT_PUBLIC_STATUS_URL) and the entire site
+ * re-domains: SEO metadata, sitemap, OG, JSON-LD, canonical, emails,
+ * status link, and signup/login CTAs. Everything below is DERIVED from
+ * those knobs — never hardcode the domain anywhere else.
+ *
+ * Note: optivian.app is reserved for customers' temporary app domains
+ * (e.g. myapp.optivian.app). It is NOT the dashboard. The control panel
+ * lives at APP_URL (app.<domain>).
  */
+
+/** Strip a trailing slash so we can safely concatenate paths. */
+function trimTrailingSlash(value: string): string {
+  return value.endsWith("/") ? value.slice(0, -1) : value;
+}
+
+const SITE_URL = trimTrailingSlash(
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://optivian.cloud",
+);
+
+const APP_URL = trimTrailingSlash(
+  process.env.NEXT_PUBLIC_APP_URL ?? "https://app.optivian.cloud",
+);
+
+// hostname derived from SITE_URL — drives every email and the status link.
+const DOMAIN = new URL(SITE_URL).hostname;
+
+const STATUS_URL = trimTrailingSlash(
+  process.env.NEXT_PUBLIC_STATUS_URL ?? `https://status.${DOMAIN}`,
+);
+
+/** Build a role-based address on the site's own domain (e.g. hello@<domain>). */
+function email(role: string): string {
+  return `${role}@${DOMAIN}`;
+}
 
 export const SITE = {
   name: "Optivian",
-  url: "https://optivian.com",
-  domain: "optivian.com",
+  url: SITE_URL,
+  domain: DOMAIN,
   description:
     "Hosted, multi-tenant deployment platform. Push code from GitHub, deploy globally in minutes. India-first billing (GST, UPI Autopay), globally usable.",
   shortDescription: "Push code. Deploy globally. Built for modern teams.",
@@ -15,13 +50,22 @@ export const SITE = {
   themeColor: "#050505",
   twitter: "@optivian",
   github: "https://github.com/optivian",
-  status: "https://status.optivian.com",
-  app: "https://app.optivian.com",
+  status: STATUS_URL,
+  app: APP_URL,
+  /** Dashboard sign-up / log-in live on the app origin, not the marketing site. */
+  signupUrl: `${APP_URL}/signup`,
+  loginUrl: `${APP_URL}/login`,
+  apiHost: `api.${DOMAIN}`,
+  appHost: new URL(APP_URL).hostname,
   docs: "/docs/",
-  contactEmail: "hello@optivian.com",
-  salesEmail: "sales@optivian.com",
-  securityEmail: "security@optivian.com",
-  supportEmail: "support@optivian.com",
+  contactEmail: email("hello"),
+  salesEmail: email("sales"),
+  securityEmail: email("security"),
+  supportEmail: email("support"),
+  abuseEmail: email("abuse"),
+  legalEmail: email("legal"),
+  privacyEmail: email("privacy"),
+  trustEmail: email("trust"),
 } as const;
 
 /**

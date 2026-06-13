@@ -47,8 +47,8 @@ export default function PostgresPage() {
       whatYouGet={[
         "Postgres 16 instance per project",
         "TLS-only connections, modern cipher suites",
-        "Daily encrypted backups (7-day retention on Pro, 30-day on Team)",
-        "WAL archiving for point-in-time recovery (Team / Enterprise)",
+        "Daily encrypted backups included on every plan",
+        "WAL archiving for point-in-time recovery",
         "DATABASE_URL injected into your service env",
         "Read-only role for analytics / BI",
         "Slow-query log accessible from the dashboard",
@@ -80,7 +80,7 @@ acme=>`,
         },
         {
           q: "What about extensions?",
-          a: "Common extensions are available: pg_stat_statements, pgcrypto, citext, hstore, pg_trgm, uuid-ossp, postgis (Pro and above). Custom extensions on Enterprise.",
+          a: "Common extensions are available: pg_stat_statements, pgcrypto, citext, hstore, pg_trgm, uuid-ossp, and postgis. Need something more exotic? Talk to us on a Business plan.",
         },
         {
           q: "Is the backup tested?",
@@ -88,10 +88,10 @@ acme=>`,
         },
         {
           q: "Where does the data live?",
-          a: "By default in our European or Indian region depending on your billing currency. Enterprise customers can pin a specific region for data-residency reasons.",
+          a: "By default in our European or Indian region depending on your billing currency. Business customers can pin a specific region for data-residency reasons.",
         },
       ]}
-      pricingNote="Hobby includes a shared Postgres instance suitable for prototyping. Pro provisions a dedicated, isolated instance with daily backups."
+      pricingSlug="postgresql"
     />
   );
 }

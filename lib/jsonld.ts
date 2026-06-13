@@ -101,6 +101,42 @@ export function productLd(input: {
   };
 }
 
+/**
+ * Product-with-offers schema for the priced plans (Free / Hobby / Pro).
+ * Custom-priced plans (Business) have no numeric price and are omitted from
+ * the offer list. The SEO audit flagged missing Offer markup on /pricing/.
+ */
+export function pricingOfferLd(input: {
+  name: string;
+  description: string;
+  path: string;
+  offers: ReadonlyArray<{ name: string; priceInr: number }>;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: input.name,
+    description: input.description,
+    url: `${SITE.url}${input.path}`,
+    brand: { "@type": "Brand", name: SITE.name },
+    offers: {
+      "@type": "AggregateOffer",
+      priceCurrency: "INR",
+      lowPrice: Math.min(...input.offers.map((o) => o.priceInr)),
+      highPrice: Math.max(...input.offers.map((o) => o.priceInr)),
+      offerCount: input.offers.length,
+      offers: input.offers.map((o) => ({
+        "@type": "Offer",
+        name: o.name,
+        price: o.priceInr,
+        priceCurrency: "INR",
+        url: `${SITE.url}${input.path}`,
+        availability: "https://schema.org/InStock",
+      })),
+    },
+  };
+}
+
 export function faqLd(items: ReadonlyArray<{ q: string; a: string }>) {
   return {
     "@context": "https://schema.org",

@@ -1,5 +1,6 @@
 import { DocumentShell, DocSection } from "@/components/layouts/document-shell";
 import { buildMetadata } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 
 export const metadata = buildMetadata({
   title: "Service Level Agreement",
@@ -32,12 +33,12 @@ export default function SlaPage() {
       <DocSection id="covered" title="What this covers">
         <p>
           This SLA covers the production endpoints of the Optivian platform — the customer
-          dashboard at <code className="px-1 py-0.5 rounded bg-white/[0.05] text-[13px]">app.optivian.com</code>,
-          the API at <code className="px-1 py-0.5 rounded bg-white/[0.05] text-[13px]">api.optivian.com</code>,
+          dashboard at <code className="px-1 py-0.5 rounded bg-white/[0.05] text-[13px]">{SITE.appHost}</code>,
+          the API at <code className="px-1 py-0.5 rounded bg-white/[0.05] text-[13px]">{SITE.apiHost}</code>,
           and the deploy / build pipeline that turns a git push into a running service.
         </p>
         <p>
-          It does not apply to the Hobby (free) plan, to features explicitly marked as Beta or
+          It does not apply to the Free plan, to features explicitly marked as Beta or
           Preview, or to the marketing site you&apos;re reading right now.
         </p>
       </DocSection>
@@ -54,22 +55,22 @@ export default function SlaPage() {
             </thead>
             <tbody className="text-[var(--color-text-2)]">
               <tr className="border-b border-white/[0.04]">
-                <td className="py-3 pr-3 font-semibold text-[var(--color-text)]">Hobby</td>
+                <td className="py-3 pr-3 font-semibold text-[var(--color-text)]">Free</td>
                 <td className="py-3 pr-3 text-[var(--color-text-3)]">Best-effort</td>
                 <td className="py-3 text-[var(--color-text-3)]">No SLA</td>
               </tr>
               <tr className="border-b border-white/[0.04]">
-                <td className="py-3 pr-3 font-semibold text-[var(--color-text)]">Pro</td>
+                <td className="py-3 pr-3 font-semibold text-[var(--color-text)]">Hobby</td>
                 <td className="py-3 pr-3">99.9%</td>
                 <td className="py-3 text-[var(--color-text-3)]">~43 minutes / month</td>
               </tr>
               <tr className="border-b border-white/[0.04]">
-                <td className="py-3 pr-3 font-semibold text-[var(--color-text)]">Team</td>
+                <td className="py-3 pr-3 font-semibold text-[var(--color-text)]">Pro</td>
                 <td className="py-3 pr-3">99.95%</td>
                 <td className="py-3 text-[var(--color-text-3)]">~21 minutes / month</td>
               </tr>
               <tr className="border-b border-white/[0.04]">
-                <td className="py-3 pr-3 font-semibold text-[var(--color-text)]">Enterprise</td>
+                <td className="py-3 pr-3 font-semibold text-[var(--color-text)]">Business</td>
                 <td className="py-3 pr-3">Up to 99.95%, customised</td>
                 <td className="py-3 text-[var(--color-text-3)]">Per signed SLA</td>
               </tr>
@@ -117,10 +118,10 @@ export default function SlaPage() {
         <p>
           Email{" "}
           <a
-            href="mailto:support@optivian.com"
+            href={`mailto:${SITE.supportEmail}`}
             className="text-[var(--color-lime)] hover:text-[var(--color-lime-2)]"
           >
-            support@optivian.com
+            {SITE.supportEmail}
           </a>{" "}
           within 30 days of the affected month with: (a) the affected organisation, (b) the
           affected service(s), (c) the period of unavailability, and (d) any logs you have.

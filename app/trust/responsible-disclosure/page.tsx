@@ -1,5 +1,6 @@
 import { DocumentShell, DocSection } from "@/components/layouts/document-shell";
 import { buildMetadata } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 
 export const metadata = buildMetadata({
   title: "Responsible disclosure",
@@ -33,10 +34,10 @@ export default function DisclosurePage() {
         <p>
           Send the report to{" "}
           <a
-            href="mailto:security@optivian.com"
+            href={`mailto:${SITE.securityEmail}`}
             className="text-[var(--color-lime)] hover:text-[var(--color-lime-2)]"
           >
-            security@optivian.com
+            {SITE.securityEmail}
           </a>
           . Please include reproduction steps, expected vs. actual behaviour, and the impact you
           can show. If you can include a minimal proof-of-concept (HTTP request, payload, or
@@ -65,14 +66,14 @@ export default function DisclosurePage() {
         <p>The following Optivian-owned assets are in scope:</p>
         <ul className="list-disc pl-6 flex flex-col gap-1.5">
           <li>
-            <code className="px-1 py-0.5 rounded bg-white/[0.05] text-[13px]">optivian.com</code>{" "}
+            <code className="px-1 py-0.5 rounded bg-white/[0.05] text-[13px]">{SITE.domain}</code>{" "}
             (this marketing site) and its subdomains
           </li>
           <li>
-            <code className="px-1 py-0.5 rounded bg-white/[0.05] text-[13px]">app.optivian.com</code>{" "}
+            <code className="px-1 py-0.5 rounded bg-white/[0.05] text-[13px]">{SITE.appHost}</code>{" "}
             (the customer dashboard)
           </li>
-          <li>The public REST API at <code className="px-1 py-0.5 rounded bg-white/[0.05] text-[13px]">api.optivian.com</code></li>
+          <li>The public REST API at <code className="px-1 py-0.5 rounded bg-white/[0.05] text-[13px]">{SITE.apiHost}</code></li>
           <li>
             The Optivian CLI (
             <code className="px-1 py-0.5 rounded bg-white/[0.05] text-[13px]">optivian</code>) and

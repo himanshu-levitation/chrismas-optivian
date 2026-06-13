@@ -79,7 +79,7 @@ export default function CronJobsPage() {
           a: "Cron jobs are billed per-second of execution time, not per-instance-hour. A daily 30-second job costs effectively nothing.",
         },
       ]}
-      pricingNote="Hobby includes one cron job. Pro adds unlimited cron jobs and metered execution."
+      pricingSlug="cron-jobs"
     />
   );
 }

@@ -46,7 +46,7 @@ export default function SignupPage() {
 
           <div className="mt-14 grid grid-cols-3 gap-3 text-left max-md:grid-cols-1">
             {[
-              { t: "Free Hobby tier", b: "1 web service, 1 worker, 1 cron, shared db. No card." },
+              { t: "Free tier", b: "₹100 of usage credit. 0.5 vCPU / 0.5 GB. No card." },
               { t: "GitHub OAuth", b: "Sign up via GitHub or Google in seconds." },
               { t: "GST invoices", b: "Indian customers get GST-compliant invoices automatically." },
             ].map((it) => (

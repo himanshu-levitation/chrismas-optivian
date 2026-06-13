@@ -1,5 +1,6 @@
 import { DocumentShell, DocSection } from "@/components/layouts/document-shell";
 import { buildMetadata } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 
 export const metadata = buildMetadata({
   title: "Acceptable Use Policy",
@@ -100,18 +101,18 @@ export default function AupPage() {
         <p>
           To report a suspected AUP violation by a project hosted on Optivian, email{" "}
           <a
-            href="mailto:abuse@optivian.com"
+            href={`mailto:${SITE.abuseEmail}`}
             className="text-[var(--color-lime)] hover:text-[var(--color-lime-2)]"
           >
-            abuse@optivian.com
+            {SITE.abuseEmail}
           </a>
           . Include a URL or other identifier, the nature of the violation, and any evidence.
           For copyright takedowns, please email{" "}
           <a
-            href="mailto:legal@optivian.com"
+            href={`mailto:${SITE.legalEmail}`}
             className="text-[var(--color-lime)] hover:text-[var(--color-lime-2)]"
           >
-            legal@optivian.com
+            {SITE.legalEmail}
           </a>{" "}
           with the standard DMCA-style notice elements.
         </p>

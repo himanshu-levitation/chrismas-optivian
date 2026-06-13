@@ -1,5 +1,6 @@
 import { DocumentShell, DocSection } from "@/components/layouts/document-shell";
 import { buildMetadata } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 
 export const metadata = buildMetadata({
   title: "Terms of Service",
@@ -241,10 +242,10 @@ export default function TermsPage() {
         <p>
           Questions about these Terms? Email{" "}
           <a
-            href="mailto:legal@optivian.com"
+            href={`mailto:${SITE.legalEmail}`}
             className="text-[var(--color-lime)] hover:text-[var(--color-lime-2)]"
           >
-            legal@optivian.com
+            {SITE.legalEmail}
           </a>
           .
         </p>

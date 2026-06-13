@@ -1,5 +1,6 @@
 import { ArticleShell, H2, CodeBlock, Quote } from "@/components/blog/article-shell";
 import { getPost } from "@/lib/blog";
+import { SITE } from "@/lib/site";
 
 export function PostArchitectureOfFiveNines() {
   const post = getPost("architecture-of-five-nines")!;
@@ -25,7 +26,7 @@ export function PostArchitectureOfFiveNines() {
         </li>
         <li>
           <strong className="text-[var(--color-text)]">Customer-facing private.</strong> The
-          Next.js dashboard at <code className="px-1 py-0.5 rounded bg-white/[0.05] text-[13px]">app.optivian.com</code>.
+          Next.js dashboard at <code className="px-1 py-0.5 rounded bg-white/[0.05] text-[13px]">{SITE.appHost}</code>.
           Talks only to the API over mTLS on the private network.
         </li>
         <li>

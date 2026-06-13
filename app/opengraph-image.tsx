@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { SITE } from "@/lib/site";
 
 export const runtime = "nodejs";
 export const alt = "Optivian — Push code. Deploy globally.";
@@ -101,7 +102,7 @@ export default async function OG() {
             fontSize: 18,
           }}
         >
-          <span>optivian.com</span>
+          <span>{SITE.domain}</span>
           <span>Free for personal projects</span>
         </div>
       </div>

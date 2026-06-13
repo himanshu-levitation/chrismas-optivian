@@ -91,7 +91,7 @@ $ optivian deploys watch
           a: "We clone at build time, build into an immutable image, and discard the working tree. The image is what ships; source isn&rsquo;t persisted past the build.",
         },
       ]}
-      pricingNote="Git deploy is included in every plan, including Hobby. Pro adds PR previews and unlimited branch environments."
+      pricingSlug="git-deploy"
     />
   );
 }

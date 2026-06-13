@@ -1,5 +1,6 @@
 import { DocumentShell, DocSection } from "@/components/layouts/document-shell";
 import { buildMetadata } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 
 export const metadata = buildMetadata({
   title: "Sub-processors",
@@ -121,10 +122,10 @@ export default function SubProcessorsPage() {
         <p>
           Subscribe to changes by emailing{" "}
           <a
-            href="mailto:trust@optivian.com"
+            href={`mailto:${SITE.trustEmail}`}
             className="text-[var(--color-lime)] hover:text-[var(--color-lime-2)]"
           >
-            trust@optivian.com
+            {SITE.trustEmail}
           </a>{" "}
           and we&apos;ll add you to the dedicated notification list.
         </p>

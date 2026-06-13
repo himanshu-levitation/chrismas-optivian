@@ -4,6 +4,7 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 import { Button } from "@/components/ui/button";
 import { JsonLd } from "@/components/jsonld";
 import { breadcrumbLd, productLd, faqLd } from "@/lib/jsonld";
+import { PRODUCT_PRICING } from "@/lib/content/pricing";
 
 export type ProductPageProps = {
   category: string;
@@ -17,6 +18,13 @@ export type ProductPageProps = {
   codeBlock?: { lang: string; code: string; title?: string };
   faqs?: ReadonlyArray<{ q: string; a: string }>;
   pricingNote?: string;
+  /**
+   * Product slug used to look up the compact pricing snippet from
+   * lib/content/pricing.ts (PRODUCT_PRICING). When set, renders a data-driven
+   * "Pricing" block linking to /pricing/. Numbers come from the pricing source
+   * module only — no magic numbers here.
+   */
+  pricingSlug?: string;
   comingSoon?: boolean;
 };
 
@@ -33,8 +41,11 @@ export function ProductPageShell(props: ProductPageProps) {
     codeBlock,
     faqs,
     pricingNote,
+    pricingSlug,
     comingSoon = false,
   } = props;
+
+  const pricingSnippet = pricingSlug ? PRODUCT_PRICING[pricingSlug] : undefined;
 
   const bcLd = breadcrumbLd([
     { name: "Home", path: "/" },
@@ -210,6 +221,38 @@ export function ProductPageShell(props: ProductPageProps) {
         </Container>
       </Section>
 
+      {pricingSnippet ? (
+        <Section className="!pt-0">
+          <Container>
+            <div className="max-w-[820px] mx-auto">
+              <div
+                className="rounded-[14px] p-7 flex flex-col gap-4 max-md:items-start"
+                style={{
+                  background: "linear-gradient(160deg, rgba(168,199,60,.08), rgba(168,199,60,.02))",
+                  border: "1px solid rgba(168,199,60,.16)",
+                }}
+              >
+                <div className="flex items-center justify-between gap-4 flex-wrap">
+                  <h2 className="text-[20px] font-bold tracking-[-0.02em] text-[var(--color-text)]">
+                    Pricing
+                  </h2>
+                  <Eyebrow>Usage credit included</Eyebrow>
+                </div>
+                <p className="text-[14px] leading-[1.6] text-[var(--color-text-2)] max-w-[640px]">
+                  {pricingSnippet}
+                </p>
+                <Link
+                  href="/pricing/"
+                  className="text-[13px] font-semibold text-[var(--color-lime)] hover:text-[var(--color-lime-2)] inline-flex items-center gap-1.5"
+                >
+                  See full pricing →
+                </Link>
+              </div>
+            </div>
+          </Container>
+        </Section>
+      ) : null}
+
       {faqs && faqs.length > 0 ? (
         <Section className="!pt-0">
           <Container>
@@ -265,7 +308,7 @@ export function ProductPageShell(props: ProductPageProps) {
             <p className="text-[var(--color-text-2)] text-[14px] mb-6 max-w-[480px] mx-auto relative z-[1]">
               {comingSoon
                 ? `Join the waitlist and we'll email you when ${name} is ready for early access.`
-                : `Free for personal projects. ₹1,499 / user / month for production teams.`}
+                : `Start free with ₹100 of usage credit. Pro is ₹2,000/mo with usage included.`}
             </p>
             <div className="flex gap-3 justify-center flex-wrap relative z-[1]">
               {comingSoon ? (

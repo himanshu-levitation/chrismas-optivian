@@ -90,14 +90,14 @@ $ git push origin main
         },
         {
           q: "Is autoscaling included?",
-          a: "Manual scaling (instance count) is in every plan. Automatic scaling based on CPU and request queue depth is included on Team and Enterprise; Pro can opt in by request.",
+          a: "Manual scaling (instance count) is on every plan. Automatic scaling based on CPU and request queue depth is rolling out; reach out if you need it enabled on your account.",
         },
         {
           q: "Can I pin a specific Node / Python version?",
           a: "Yes. Use .nvmrc, .python-version, or a Dockerfile FROM line. For more control over base images, the Dockerfile path is the cleanest.",
         },
       ]}
-      pricingNote="Hobby plan includes one web service that sleeps after 15 minutes of inactivity. Pro adds unlimited services, dedicated resources, custom domains, and PR previews."
+      pricingSlug="web-services"
     />
   );
 }

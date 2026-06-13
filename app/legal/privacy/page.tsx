@@ -1,5 +1,6 @@
 import { DocumentShell, DocSection } from "@/components/layouts/document-shell";
 import { buildMetadata } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 
 export const metadata = buildMetadata({
   title: "Privacy Policy",
@@ -164,10 +165,10 @@ export default function PrivacyPage() {
           inaccuracies, delete your data, restrict processing, object to processing, port your
           data to another service, and withdraw consent. Contact{" "}
           <a
-            href="mailto:privacy@optivian.com"
+            href={`mailto:${SITE.privacyEmail}`}
             className="text-[var(--color-lime)] hover:text-[var(--color-lime-2)]"
           >
-            privacy@optivian.com
+            {SITE.privacyEmail}
           </a>{" "}
           to exercise any of these rights. We will respond within 30 days.
         </p>
@@ -213,10 +214,10 @@ export default function PrivacyPage() {
         <p>
           Privacy questions, complaints, or rights requests:{" "}
           <a
-            href="mailto:privacy@optivian.com"
+            href={`mailto:${SITE.privacyEmail}`}
             className="text-[var(--color-lime)] hover:text-[var(--color-lime-2)]"
           >
-            privacy@optivian.com
+            {SITE.privacyEmail}
           </a>
           .
         </p>

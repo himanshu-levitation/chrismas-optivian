@@ -82,7 +82,7 @@ export default function BackgroundWorkersPage() {
           a: "Yes. Worker CPU/memory time is metered just like web instances. Idle workers cost the same as idle web — both get charged for the resources reserved.",
         },
       ]}
-      pricingNote="Hobby includes one worker. Pro adds unlimited workers and the ability to scale instance count."
+      pricingSlug="background-workers"
     />
   );
 }

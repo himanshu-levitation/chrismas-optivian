@@ -17,7 +17,7 @@ export const metadata = buildMetadata({
 const channels = [
   {
     title: "Talk to sales",
-    body: "For Pro / Team / Enterprise plans, custom contracts, and migration support.",
+    body: "For Pro and Business plans, custom limits, contracts, and migration support.",
     email: SITE.salesEmail,
     cta: "Email sales",
   },

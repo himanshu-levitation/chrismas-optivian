@@ -88,7 +88,7 @@ $ optivian projects list --output json | jq '.[] | .name'`,
           a: "The CLI is open-source on GitHub; the server-side parts of Optivian are not. Issues and PRs welcome.",
         },
       ]}
-      pricingNote="The CLI is free to use on every plan. Project / deploy permissions match your dashboard role."
+      pricingSlug="cli"
     />
   );
 }
