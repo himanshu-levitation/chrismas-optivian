@@ -181,7 +181,7 @@ $ optivian domains add www.example.com --project my-project
 
       <p>
         That&apos;s the entire migration. If you&apos;re considering the move, we offer a free
-        migration session for Pro and Team — bring a Heroku app, leave with it running on
+        migration session for Pro and Business — bring a Heroku app, leave with it running on
         Optivian.
       </p>
     </ArticleShell>

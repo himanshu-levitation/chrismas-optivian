@@ -115,7 +115,7 @@ export default function SubProcessorsPage() {
       <DocSection id="changes" title="Notification of changes">
         <p>
           We notify customers in advance whenever we add, remove, or replace a sub-processor. The
-          notification window is at least 30 days for organisations on Pro, Team, and Enterprise
+          notification window is at least 30 days for organisations on Pro and Business
           plans. Notifications are sent to the organisation&apos;s billing-contact email and
           posted to this page on the same day.
         </p>
@@ -133,7 +133,7 @@ export default function SubProcessorsPage() {
 
       <DocSection id="object" title="Right to object">
         <p>
-          Customers on Pro, Team, and Enterprise plans may object to a new sub-processor on
+          Customers on Pro and Business plans may object to a new sub-processor on
           reasonable data-protection grounds. If we cannot offer a path that meets your
           objection, you may terminate the affected service with a pro-rated refund. The full
           process is described in our{" "}
