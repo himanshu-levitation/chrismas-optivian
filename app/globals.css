@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+/* =========================================================
+   DESIGN TOKENS (dark-mode only)
+   Ported from optivian (2).html — single source of truth.
+   ========================================================= */
+@theme {
+  /* Surfaces */
+  --color-bg: #050505;
+  --color-bg-1: #070806;
+  --color-bg-2: #0a0c08;
+  --color-panel: #0c0d0a;
+  --color-panel-2: #101210;
+  --color-panel-3: #13150f;
+
+  /* Lines / borders */
+  --color-line: rgba(168, 199, 60, 0.1);
+  --color-line-2: rgba(255, 255, 255, 0.06);
+  --color-line-3: rgba(255, 255, 255, 0.1);
+
+  /* Text */
+  --color-text: #e9efd8;
+  --color-text-2: #a8b08c;
+  --color-text-3: #6f7560;
+  --color-muted: #8d9579;
+
+  /* Brand — lime / olive */
+  --color-lime: #a8c73c;
+  --color-lime-2: #d7ff64;
+  --color-olive: #7a8f2c;
+  --color-lime-soft: rgba(168, 199, 60, 0.15);
+  --color-lime-glow: rgba(215, 255, 100, 0.35);
+
+  /* Radii */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  /* Container */
+  --container-maxw: 1660px;
+
+  /* Easing */
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* Fonts (next/font supplies the actual values; Tailwind maps to var) */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+/* =========================================================
+   BASE
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  overflow-x: hidden;
+  min-height: 100vh;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--color-lime);
+  color: #000;
+}
+
+/* =========================================================
+   ATMOSPHERIC BACKGROUND
+   Applied via <PageBackground /> wrapper — keeps tokens here.
+   ========================================================= */
+.page-atmos {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(1200px 700px at 80% -5%, rgba(168, 199, 60, 0.1), transparent 60%),
+    radial-gradient(900px 600px at -10% 20%, rgba(122, 143, 44, 0.08), transparent 60%),
+    radial-gradient(700px 500px at 110% 60%, rgba(168, 199, 60, 0.06), transparent 60%),
+    var(--color-bg);
+}
+
+.page-atmos::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 3px 3px;
+  mix-blend-mode: overlay;
+  opacity: 0.5;
+}
+
+.page-atmos::after {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(40% 30% at 20% 30%, rgba(168, 199, 60, 0.06), transparent 70%),
+    radial-gradient(35% 25% at 80% 70%, rgba(122, 143, 44, 0.05), transparent 70%);
+  filter: blur(40px);
+  animation: atmosDrift 22s ease-in-out infinite alternate;
+}
+
+@keyframes atmosDrift {
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(3%, 2%, 0) scale(1.05);
+  }
+}
+
+/* Travelling pulse (reused by hero arcs etc.) */
+@keyframes pinpulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes arcDash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .page-atmos::after {
+    animation: none;
+  }
+}
+
+/* Focus ring — accessible, brand-coloured */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-lime);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Container utility */
+.container-wrap {
+  max-width: var(--container-maxw);
+  margin: 0 auto;
+  padding: 0 28px;
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 680px) {
+  .container-wrap {
+    padding: 0 18px;
+  }
+}
