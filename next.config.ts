@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Standalone output → lean Docker image (server.js + minimal node_modules).
+  output: "standalone",
   reactStrictMode: true,
   poweredByHeader: false,
   compress: true,
