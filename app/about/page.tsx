@@ -126,7 +126,7 @@ export default function AboutPage() {
                 {
                   k: "Infrastructure",
                   v: "Bare-metal, multi-region",
-                  d: "Hetzner Cloud + dedicated bare-metal expanding through 2026.",
+                  d: "Owned and rented bare-metal across multiple regions, expanding through 2026.",
                 },
               ].map((row) => (
                 <div

@@ -87,9 +87,9 @@ export default function SecurityPage() {
           there are no plaintext bearer-only channels inside the private network.
         </p>
         <p>
-          Webhooks from third parties (GitHub, Razorpay, OpenMeter, AWS SES) are HMAC-verified
-          on the raw request body before any database read or parser runs. A failed verification
-          returns 401 with no further processing.
+          Webhooks from third parties (GitHub, Razorpay, AWS SES) and our metering system are
+          HMAC-verified on the raw request body before any database read or parser runs. A failed
+          verification returns 401 with no further processing.
         </p>
       </DocSection>
 
@@ -162,8 +162,7 @@ export default function SecurityPage() {
         <p>
           The base operating system on every host is hardened by Ansible playbooks (kernel
           parameters, sshd configuration, firewall rules) that are reviewed in code and applied
-          by CI. We run UptimeKuma for external probes and self-hosted Loki + GlitchTip for
-          logs and error reporting.
+          by CI. We run external uptime probes and self-hosted logging and error reporting.
         </p>
       </DocSection>
 
