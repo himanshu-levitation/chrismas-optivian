@@ -11,7 +11,7 @@ export function PricingTeaser() {
           eyebrow="Pricing"
           title="A usage credit in every plan,"
           accentTitle="not a per-seat tax."
-          description="Start free with ₹100 of credit. Each plan's price is also your included usage, metered per-second. GST-inclusive invoices, UPI Autopay."
+          description="Start with a 30-day free trial — no credit card required. Each plan's price is also your included usage, metered per-second. GST-inclusive invoices, UPI Autopay."
           rightSlot={
             <Button href="/pricing/" variant="ghost">
               See full pricing →

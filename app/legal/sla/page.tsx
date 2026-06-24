@@ -38,7 +38,7 @@ export default function SlaPage() {
           and the deploy / build pipeline that turns a git push into a running service.
         </p>
         <p>
-          It does not apply to the Free plan, to features explicitly marked as Beta or
+          It does not apply to the free trial, to features explicitly marked as Beta or
           Preview, or to the marketing site you&apos;re reading right now.
         </p>
       </DocSection>
@@ -55,7 +55,7 @@ export default function SlaPage() {
             </thead>
             <tbody className="text-[var(--color-text-2)]">
               <tr className="border-b border-white/[0.04]">
-                <td className="py-3 pr-3 font-semibold text-[var(--color-text)]">Free</td>
+                <td className="py-3 pr-3 font-semibold text-[var(--color-text)]">Trial</td>
                 <td className="py-3 pr-3 text-[var(--color-text-3)]">Best-effort</td>
                 <td className="py-3 text-[var(--color-text-3)]">No SLA</td>
               </tr>

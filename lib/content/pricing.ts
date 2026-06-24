@@ -15,7 +15,7 @@
 
 import { SITE } from "@/lib/site";
 
-export type PlanCode = "free" | "hobby" | "pro" | "business";
+export type PlanCode = "hobby" | "pro" | "business";
 
 export type Plan = {
   readonly code: PlanCode;
@@ -28,6 +28,8 @@ export type Plan = {
   readonly tagline: string;
   /** The included usage credit line (Railway model). */
   readonly includedCredit: string;
+  /** Trial framing shown above the CTA (Railway-style). Omitted for sales tiers. */
+  readonly trial?: string;
   /** Resource caps copy. */
   readonly caps: readonly string[];
   /** Headline feature bullets unique to / emphasised on this plan. */
@@ -51,37 +53,20 @@ export const PLAN_INCLUDED_EVERYWHERE: readonly string[] = [
 
 export const PLANS: readonly Plan[] = [
   {
-    code: "free",
-    name: "Free",
-    price: "₹0",
-    per: "/mo",
-    tagline: "Trying it out.",
-    includedCredit: "₹100 of usage credit included",
-    caps: ["0.5 vCPU", "0.5 GB RAM", "0.5 GB disk"],
-    features: [
-      "₹100 of metered usage included",
-      "Deploy from a public Git repo or Docker image",
-      "Everything you need to kick the tyres",
-    ],
-    cta: "Start free",
-    ctaHref: `${SITE.app}/signup`,
-    featured: false,
-    priceInr: 0,
-  },
-  {
     code: "hobby",
     name: "Hobby",
     price: "₹500",
     per: "/mo",
-    tagline: "Personal projects, weekend hacks.",
+    tagline: "Getting started & small apps.",
     includedCredit: "₹500 of usage included",
+    trial: "Start with a 30-day free trial, then ₹500/mo. No credit card required.",
     caps: ["8 vCPU", "8 GB RAM", "5 GB disk"],
     features: [
       "₹500 of metered usage included",
       "Custom domain with auto-renewing TLS",
       "Build from a public Git repo or Docker image",
     ],
-    cta: "Start Hobby",
+    cta: "Start free trial",
     ctaHref: `${SITE.app}/signup?plan=hobby`,
     featured: false,
     priceInr: 500,
@@ -93,6 +78,7 @@ export const PLANS: readonly Plan[] = [
     per: "/mo",
     tagline: "Production apps & teams.",
     includedCredit: "₹2,000 of usage included",
+    trial: "Start with a 30-day free trial, then ₹2,000/mo. No credit card required.",
     caps: ["24 vCPU", "24 GB RAM", "50 GB disk"],
     features: [
       "₹2,000 of metered usage included",
@@ -100,7 +86,7 @@ export const PLANS: readonly Plan[] = [
       "Priority Razorpay UPI / cards",
       "GST-compliant invoices",
     ],
-    cta: "Start Pro",
+    cta: "Start free trial",
     ctaHref: `${SITE.app}/signup?plan=pro`,
     featured: true,
     priceInr: 2000,
@@ -227,7 +213,11 @@ export const PRODUCT_PRICING: Readonly<Record<string, string>> = {
 export const PRICING_FAQS: ReadonlyArray<{ q: string; a: string }> = [
   {
     q: "How does pricing work?",
-    a: "Each plan has a flat monthly price that is also your included usage credit. You run apps, databases, builds and egress against that credit, metered per-second. If you go beyond the included credit, the extra usage is billed pay-as-you-go at the rate-card prices. Free includes ₹100 of credit, Hobby ₹500, Pro ₹2,000.",
+    a: "Every account starts with a 30-day free trial — no credit card required. After that, each plan has a flat monthly price that is also your included usage credit: Hobby ₹500, Pro ₹2,000. You run apps, databases, builds and egress against that credit, metered per-second; go beyond it and the extra usage is billed pay-as-you-go at the rate-card prices.",
+  },
+  {
+    q: "Is there a free plan?",
+    a: "There's no permanent free tier, but every new account gets a 30-day free trial of the full platform — no credit card required. When the trial ends, you continue on Hobby (₹500/mo) or Pro (₹2,000/mo), each with that amount of usage included, and only pay more if you go beyond it.",
   },
   {
     q: "What happens if I use more than my included credit?",

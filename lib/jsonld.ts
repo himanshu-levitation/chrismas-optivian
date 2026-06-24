@@ -102,7 +102,7 @@ export function productLd(input: {
 }
 
 /**
- * Product-with-offers schema for the priced plans (Free / Hobby / Pro).
+ * Product-with-offers schema for the priced plans (Hobby / Pro / Business).
  * Custom-priced plans (Business) have no numeric price and are omitted from
  * the offer list. The SEO audit flagged missing Offer markup on /pricing/.
  */

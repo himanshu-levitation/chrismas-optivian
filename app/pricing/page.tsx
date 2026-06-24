@@ -19,7 +19,7 @@ import {
 export const metadata = buildMetadata({
   title: "Pricing",
   description:
-    "Simple INR pricing with a usage credit built into every plan. Free, Hobby (₹500/mo), Pro (₹2,000/mo), and custom Business. Pay-as-you-go beyond your credit, metered per-second. GST invoices, UPI Autopay.",
+    "Pay only for what your app uses, metered per-second. Start with a 30-day free trial — no credit card required — then Hobby (₹500/mo) or Pro (₹2,000/mo), each with usage included, plus custom Business. GST invoices, UPI Autopay.",
   path: "/pricing/",
   keywords: [
     "Optivian pricing",
@@ -47,10 +47,52 @@ const CheckIcon = () => (
   </span>
 );
 
+function UsageViz() {
+  return (
+    <div className="max-w-[760px] mx-auto mb-14">
+      <div
+        className="rounded-[14px] p-6"
+        style={{
+          background: "linear-gradient(180deg, rgba(13,15,10,.9), rgba(8,10,6,.9))",
+          border: "1px solid rgba(255,255,255,.06)",
+        }}
+      >
+        <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.14em] font-semibold mb-3">
+          <span className="text-[var(--color-lime)]">You pay — active usage</span>
+          <span className="text-[var(--color-text-3)]">Idle — you don&apos;t</span>
+        </div>
+        <div
+          className="h-3 w-full rounded-full overflow-hidden flex"
+          style={{ background: "rgba(255,255,255,.05)" }}
+        >
+          <div
+            className="h-full"
+            style={{
+              width: "34%",
+              background: "linear-gradient(90deg,#D7FF64,#A8C73C)",
+            }}
+          />
+        </div>
+        <div className="flex items-center justify-between mt-3 text-[12px]">
+          <span className="text-[var(--color-text-2)]">
+            Only pay for the CPU &amp; memory your app actually uses, metered per-second.
+          </span>
+          <span
+            className="text-[var(--color-text-3)]"
+            style={{ fontFamily: "var(--font-mono)" }}
+          >
+            no idle box costs
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function PlansPanel() {
   return (
     <div>
-      <div className="grid grid-cols-4 gap-3.5 max-[1100px]:grid-cols-2 max-md:grid-cols-1">
+      <div className="grid grid-cols-3 gap-3.5 max-[1000px]:grid-cols-1">
         {PLANS.map((plan) => {
           const isMailto = plan.ctaHref.startsWith("mailto:");
           return (
@@ -126,6 +168,11 @@ function PlansPanel() {
                   </li>
                 ))}
               </ul>
+              {plan.trial ? (
+                <p className="text-[11.5px] leading-[1.45] text-[var(--color-text-3)] mb-3">
+                  {plan.trial}
+                </p>
+              ) : null}
               <Button
                 href={plan.ctaHref}
                 external={isMailto}
@@ -273,11 +320,12 @@ export default function PricingPage() {
 
       <Section>
         <Container>
-          <div className="max-w-[760px] mx-auto text-center mb-14">
+          <div className="max-w-[760px] mx-auto text-center mb-12">
             <Eyebrow>Pricing</Eyebrow>
             <h1 className="text-[clamp(40px,6vw,72px)] leading-[1] font-extrabold tracking-[-0.04em] mt-4 mb-5">
-              A usage credit,
+              Pay only for what your
               <br />
+              app uses,{" "}
               <span
                 className="bg-clip-text text-transparent"
                 style={{
@@ -285,15 +333,17 @@ export default function PricingPage() {
                     "linear-gradient(180deg,#D7FF64 0%, #A8C73C 60%, #7A8F2C 100%)",
                 }}
               >
-                built into every plan.
+                by the second.
               </span>
             </h1>
             <p className="text-[var(--color-text-2)] text-[16px] leading-[1.55] max-w-[600px] mx-auto">
-              Start free with ₹100 of credit. Each plan&apos;s monthly price is also your
-              included usage — run apps, databases, and builds against it, metered per-second.
-              Only pay more when you go beyond. INR with GST, UPI Autopay.
+              No overprovisioning, no idle box costs — Optivian only bills the active CPU and
+              memory your app actually uses, metered per-second. Start with a 30-day free trial.
+              No credit card required.
             </p>
           </div>
+
+          <UsageViz />
 
           <PricingTabs tabs={tabs} />
 

@@ -103,7 +103,7 @@ export default async function OG() {
           }}
         >
           <span>{SITE.domain}</span>
-          <span>Free for personal projects</span>
+          <span>30-day free trial · no card</span>
         </div>
       </div>
     ),

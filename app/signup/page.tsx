@@ -7,7 +7,7 @@ import { SITE } from "@/lib/site";
 export const metadata = buildMetadata({
   title: "Sign up",
   description:
-    "Create your Optivian account. Free for personal projects, with an optional Pro trial.",
+    "Create your Optivian account. Start with a 30-day free trial — no credit card required.",
   path: "/signup/",
 });
 
@@ -46,7 +46,7 @@ export default function SignupPage() {
 
           <div className="mt-14 grid grid-cols-3 gap-3 text-left max-md:grid-cols-1">
             {[
-              { t: "Free tier", b: "₹100 of usage credit. 0.5 vCPU / 0.5 GB. No card." },
+              { t: "30-day free trial", b: "Full platform for 30 days. No credit card required." },
               { t: "GitHub OAuth", b: "Sign up via GitHub or Google in seconds." },
               { t: "GST invoices", b: "Indian customers get GST-compliant invoices automatically." },
             ].map((it) => (

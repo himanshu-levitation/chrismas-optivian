@@ -14,7 +14,7 @@ export default function TermsPage() {
     <DocumentShell
       eyebrow="Legal"
       title="Terms of Service"
-      lead="These terms describe what we promise to you and what we ask of you. They apply when you use Optivian, whether on a free or paid plan."
+      lead="These terms describe what we promise to you and what we ask of you. They apply when you use Optivian, whether on a free trial or a paid plan."
       lastUpdated="2026-05-09"
       breadcrumbs={[
         { name: "Home", path: "/" },

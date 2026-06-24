@@ -51,7 +51,7 @@ export default function StaticSitesPage() {
         "Instant rollback to any prior deploy",
         "Atomic publish — no half-deployed states",
         "Audit log of every publish",
-        "Starts free with your included usage credit",
+        "Included in every plan — metered per-second from your usage credit, after your 30-day free trial",
       ]}
       codeBlock={{
         lang: "json",
