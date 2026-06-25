@@ -256,7 +256,7 @@ function StackPage({ stack: s }: { stack: typeof STACKS[number] }) {
               Ready to ship {s.fullName}?
             </h2>
             <p className="text-[var(--color-text-2)] text-[14px] mb-6 max-w-[480px] mx-auto">
-              Start with a 30-day free trial — no card required. Then Hobby ₹500/mo or Pro ₹2,000/mo, usage included.
+              Start with a 30-day free trial — no card required. Then Starter ₹400/mo or Pro ₹2,000/mo, plus per-second usage.
             </p>
             <div className="flex gap-3 justify-center flex-wrap">
               <Button href="/signup/">Start free</Button>

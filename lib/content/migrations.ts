@@ -210,7 +210,7 @@ services:
     faqs: [
       {
         q: "What about Render&rsquo;s Free tier?",
-        a: "Our Hobby tier is the equivalent: free, sleeps after 15 minutes of inactivity, with a shared database.",
+        a: "We don't run an always-on free tier — instead every account gets a 30-day free trial, then Starter from ₹400/mo plus pay-as-you-go usage, and apps scale to zero so idle costs stay minimal.",
       },
       {
         q: "Disk service?",

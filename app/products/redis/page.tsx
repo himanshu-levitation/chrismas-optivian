@@ -66,7 +66,7 @@ await emails.add('welcome', { userId: '...' })`,
       faqs={[
         {
           q: "How do I size the instance?",
-          a: "Start small for prototyping — memory is metered per-second from your included credit. For production, pick the size based on the working set you want resident in memory + a 30% headroom. The dashboard shows used/peak memory.",
+          a: "Start small for prototyping — memory is metered per-second as pay-as-you-go usage on top of your plan fee. For production, pick the size based on the working set you want resident in memory + a 30% headroom. The dashboard shows used/peak memory.",
         },
         {
           q: "Can I cluster?",

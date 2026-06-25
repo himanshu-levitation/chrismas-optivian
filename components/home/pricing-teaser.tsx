@@ -9,9 +9,9 @@ export function PricingTeaser() {
       <Container>
         <SectionHeader
           eyebrow="Pricing"
-          title="A usage credit in every plan,"
-          accentTitle="not a per-seat tax."
-          description="Start with a 30-day free trial — no credit card required. Each plan's price is also your included usage, metered per-second. GST-inclusive invoices, UPI Autopay."
+          title="Pay only for what you use,"
+          accentTitle="metered by the second."
+          description="Start with a 30-day free trial — no credit card required. A small flat plan fee, then pay only for the usage your apps run, metered per-second. GST-inclusive invoices, UPI Autopay."
           rightSlot={
             <Button href="/pricing/" variant="ghost">
               See full pricing →
@@ -67,7 +67,9 @@ export function PricingTeaser() {
                   ) : null}
                 </div>
                 <div className="text-[11px] text-[var(--color-lime)] mb-[18px]">
-                  {plan.includedCredit}
+                  {plan.priceInr === null
+                    ? "Volume pricing + usage"
+                    : "Flat fee — then pay for what you use"}
                 </div>
                 <div className="flex flex-wrap gap-1.5 mb-[18px]">
                   {plan.caps.map((cap) => (

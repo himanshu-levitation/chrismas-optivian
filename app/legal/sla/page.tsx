@@ -60,7 +60,7 @@ export default function SlaPage() {
                 <td className="py-3 text-[var(--color-text-3)]">No SLA</td>
               </tr>
               <tr className="border-b border-white/[0.04]">
-                <td className="py-3 pr-3 font-semibold text-[var(--color-text)]">Hobby</td>
+                <td className="py-3 pr-3 font-semibold text-[var(--color-text)]">Starter</td>
                 <td className="py-3 pr-3">99.9%</td>
                 <td className="py-3 text-[var(--color-text-3)]">~43 minutes / month</td>
               </tr>

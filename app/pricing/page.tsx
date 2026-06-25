@@ -3,7 +3,6 @@ import { Container, Section } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Button } from "@/components/ui/button";
 import { JsonLd } from "@/components/jsonld";
-import { PricingTabs } from "@/components/pricing/pricing-tabs";
 import { buildMetadata } from "@/lib/seo";
 import { faqLd, breadcrumbLd, pricingOfferLd } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
@@ -19,7 +18,7 @@ import {
 export const metadata = buildMetadata({
   title: "Pricing",
   description:
-    "Pay only for what your app uses, metered per-second. Start with a 30-day free trial — no credit card required — then Hobby (₹500/mo) or Pro (₹2,000/mo), each with usage included, plus custom Business. GST invoices, UPI Autopay.",
+    "Pay only for what your app uses, metered per-second. A small flat plan fee (Starter ₹400/mo, Pro ₹2,000/mo) plus per-second usage — start with a 30-day free trial, no credit card required. Custom Business tier. GST invoices, UPI Autopay.",
   path: "/pricing/",
   keywords: [
     "Optivian pricing",
@@ -46,6 +45,19 @@ const CheckIcon = () => (
     </svg>
   </span>
 );
+
+function SectionHeading({ title, subtitle }: { title: string; subtitle: string }) {
+  return (
+    <div className="max-w-[760px] mx-auto text-center mt-16 mb-7">
+      <h2 className="text-[clamp(22px,2.8vw,32px)] leading-[1.1] tracking-[-0.02em] font-bold">
+        {title}
+      </h2>
+      <p className="mt-2 text-[14px] leading-[1.5] text-[var(--color-text-3)] max-w-[560px] mx-auto">
+        {subtitle}
+      </p>
+    </div>
+  );
+}
 
 function UsageViz() {
   return (
@@ -140,7 +152,9 @@ function PlansPanel() {
                 ) : null}
               </div>
               <div className="text-[12px] text-[var(--color-lime)] mt-1.5 mb-5">
-                {plan.includedCredit}
+                {plan.priceInr === null
+                  ? "Volume pricing + usage"
+                  : "Flat fee — then pay only for what you use"}
               </div>
               <div className="flex flex-wrap gap-1.5 mb-5">
                 {plan.caps.map((cap) => (
@@ -214,10 +228,11 @@ function PlansPanel() {
 
 function PaygPanel() {
   return (
-    <div className="max-w-[760px]">
+    <div className="max-w-[760px] mx-auto">
       <p className="text-[14px] leading-[1.6] text-[var(--color-text-2)] mb-6">
-        Every plan ships with an included usage credit. When you go beyond it, you only pay for
-        what you actually run — compute, memory, disk, egress, and builds — metered per-second.
+        Your plan fee covers the platform. Everything your apps actually run — compute, memory,
+        disk, egress, and builds — is billed on top, metered per-second. Scale to zero and usage
+        drops to zero.
       </p>
       <div
         className="rounded-[14px] overflow-hidden"
@@ -301,18 +316,12 @@ export default function PricingPage() {
   const offerLd = pricingOfferLd({
     name: "Optivian",
     description:
-      "Deploy apps, databases, and workers with an INR usage credit built into every plan. Pay-as-you-go beyond your credit, metered per-second.",
+      "Deploy apps, databases, and workers with a small flat plan fee plus pay-as-you-go usage, metered per-second. Starter ₹400/mo, Pro ₹2,000/mo, plus custom Business. 30-day free trial.",
     path: "/pricing/",
     offers: PLANS.filter(
       (p): p is typeof p & { priceInr: number } => p.priceInr !== null,
     ).map((p) => ({ name: p.name, priceInr: p.priceInr })),
   });
-
-  const tabs = [
-    { id: "plans", label: "Plans", panel: <PlansPanel /> },
-    { id: "payg", label: "Pay as you go", panel: <PaygPanel /> },
-    { id: "addons", label: "Add-ons", panel: <AddOnsPanel /> },
-  ];
 
   return (
     <>
@@ -345,9 +354,21 @@ export default function PricingPage() {
 
           <UsageViz />
 
-          <PricingTabs tabs={tabs} />
+          <PlansPanel />
 
-          <div className="mt-14 grid grid-cols-3 gap-4 max-[1100px]:grid-cols-1">
+          <SectionHeading
+            title="Then, only pay for what you use"
+            subtitle="Every resource your apps consume is metered per-second on top of your plan fee."
+          />
+          <PaygPanel />
+
+          <SectionHeading
+            title="Add-ons & what's included"
+            subtitle="Databases, storage, builds and backups — included grants, then honest per-second rates."
+          />
+          <AddOnsPanel />
+
+          <div className="mt-16 grid grid-cols-3 gap-4 max-[1100px]:grid-cols-1">
             {[
               {
                 title: "Indian businesses",
@@ -355,7 +376,7 @@ export default function PricingPage() {
               },
               {
                 title: "No surprise bills",
-                body: "By default, services pause when your credit runs out and no payment method is on file. Add UPI Autopay or a card to keep running on pay-as-you-go.",
+                body: "Usage is metered per-second and shown live, so the bill tracks exactly what you ran. Set spend caps and alerts, and scale to zero when idle.",
               },
               {
                 title: "Cancel any time",
