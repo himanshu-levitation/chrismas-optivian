@@ -210,7 +210,7 @@ services:
     faqs: [
       {
         q: "What about Render&rsquo;s Free tier?",
-        a: "We don't run an always-on free tier — instead every account gets a 30-day free trial, then Starter from ₹400/mo plus pay-as-you-go usage, and apps scale to zero so idle costs stay minimal.",
+        a: "We don't run an always-on free tier — instead every account gets a 30-day free trial, then Hobby from ₹500/mo with a usage credit built in, and apps scale to zero so idle costs stay minimal.",
       },
       {
         q: "Disk service?",

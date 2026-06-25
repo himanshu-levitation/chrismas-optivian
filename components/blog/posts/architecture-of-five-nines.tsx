@@ -169,7 +169,7 @@ export function encryptForOrg(orgId: OrgId, plaintext: string): EncryptedBlob {
       <H2>What this buys</H2>
 
       <p>
-        The headline number on our SLA page is 99.9% on Starter and 99.95% on Pro. The
+        The headline number on our SLA page is 99.9% on Hobby and 99.95% on Pro. The
         99.999% in this post&apos;s title is the design target, not the contractual guarantee:
         the architecture is built so that the failure modes that actually land in production
         are usually customer-isolated (one org affected) rather than platform-wide.

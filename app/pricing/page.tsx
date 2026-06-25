@@ -18,7 +18,7 @@ import {
 export const metadata = buildMetadata({
   title: "Pricing",
   description:
-    "Pay only for what your app uses, metered per-second. A small flat plan fee (Starter ₹400/mo, Pro ₹2,000/mo) plus per-second usage — start with a 30-day free trial, no credit card required. Custom Business tier. GST invoices, UPI Autopay.",
+    "Simple INR pricing with a usage credit built into every plan — Hobby ₹500/mo, Pro ₹2,000/mo, custom Business. Go beyond your credit and you only pay for what you use, metered per-second. 30-day free trial, GST invoices, UPI Autopay.",
   path: "/pricing/",
   keywords: [
     "Optivian pricing",
@@ -152,9 +152,7 @@ function PlansPanel() {
                 ) : null}
               </div>
               <div className="text-[12px] text-[var(--color-lime)] mt-1.5 mb-5">
-                {plan.priceInr === null
-                  ? "Volume pricing + usage"
-                  : "Flat fee — then pay only for what you use"}
+                {plan.includedCredit}
               </div>
               <div className="flex flex-wrap gap-1.5 mb-5">
                 {plan.caps.map((cap) => (
@@ -230,9 +228,9 @@ function PaygPanel() {
   return (
     <div className="max-w-[760px] mx-auto">
       <p className="text-[14px] leading-[1.6] text-[var(--color-text-2)] mb-6">
-        Your plan fee covers the platform. Everything your apps actually run — compute, memory,
-        disk, egress, and builds — is billed on top, metered per-second. Scale to zero and usage
-        drops to zero.
+        Every plan ships with an included usage credit. When you go beyond it, you only pay for
+        what you actually run — compute, memory, disk, egress, and builds — metered per-second.
+        Scale to zero and usage drops to zero.
       </p>
       <div
         className="rounded-[14px] overflow-hidden"
@@ -316,7 +314,7 @@ export default function PricingPage() {
   const offerLd = pricingOfferLd({
     name: "Optivian",
     description:
-      "Deploy apps, databases, and workers with a small flat plan fee plus pay-as-you-go usage, metered per-second. Starter ₹400/mo, Pro ₹2,000/mo, plus custom Business. 30-day free trial.",
+      "Deploy apps, databases, and workers with a usage credit built into every plan. Pay-as-you-go beyond your credit, metered per-second. Hobby ₹500/mo, Pro ₹2,000/mo, plus custom Business. 30-day free trial.",
     path: "/pricing/",
     offers: PLANS.filter(
       (p): p is typeof p & { priceInr: number } => p.priceInr !== null,
@@ -346,9 +344,9 @@ export default function PricingPage() {
               </span>
             </h1>
             <p className="text-[var(--color-text-2)] text-[16px] leading-[1.55] max-w-[600px] mx-auto">
-              No overprovisioning, no idle box costs — Optivian only bills the active CPU and
-              memory your app actually uses, metered per-second. Start with a 30-day free trial.
-              No credit card required.
+              Every plan includes a usage credit. Run apps, databases and builds against it,
+              metered per-second — go beyond it and you only pay for what you actually use. Start
+              with a 30-day free trial. No credit card required.
             </p>
           </div>
 
@@ -357,8 +355,8 @@ export default function PricingPage() {
           <PlansPanel />
 
           <SectionHeading
-            title="Then, only pay for what you use"
-            subtitle="Every resource your apps consume is metered per-second on top of your plan fee."
+            title="Beyond your credit, only pay for what you use"
+            subtitle="Once you pass your plan's included usage, extra is metered per-second at these rates."
           />
           <PaygPanel />
 

@@ -308,7 +308,7 @@ export function ProductPageShell(props: ProductPageProps) {
             <p className="text-[var(--color-text-2)] text-[14px] mb-6 max-w-[480px] mx-auto relative z-[1]">
               {comingSoon
                 ? `Join the waitlist and we'll email you when ${name} is ready for early access.`
-                : `Start with a 30-day free trial. Then Starter ₹400/mo or Pro ₹2,000/mo, plus per-second usage.`}
+                : `Start with a 30-day free trial. Then Hobby ₹500/mo or Pro ₹2,000/mo, each with usage included.`}
             </p>
             <div className="flex gap-3 justify-center flex-wrap relative z-[1]">
               {comingSoon ? (

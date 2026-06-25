@@ -51,7 +51,7 @@ export default function StaticSitesPage() {
         "Instant rollback to any prior deploy",
         "Atomic publish — no half-deployed states",
         "Audit log of every publish",
-        "Included in every plan — metered per-second as pay-as-you-go usage, after your 30-day free trial",
+        "Included in every plan — metered per-second from your usage credit, after your 30-day free trial",
       ]}
       codeBlock={{
         lang: "json",
@@ -90,7 +90,7 @@ export default function StaticSitesPage() {
         },
         {
           q: "How big can the output be?",
-          a: "Plans support generous bundle sizes out of the box, and disk usage is metered per-second as pay-as-you-go usage on top of your plan fee. Need a very large bundle? Business plans support custom limits.",
+          a: "Plans support generous bundle sizes out of the box, and disk usage is metered per-second beyond your included credit. Need a very large bundle? Business plans support custom limits.",
         },
       ]}
       pricingSlug="static-sites"

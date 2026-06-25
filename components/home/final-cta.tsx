@@ -29,7 +29,7 @@ export function FinalCta() {
               Ship your next deploy on Optivian.
             </h2>
             <p className="text-[var(--color-text-2)] text-[15px] max-w-[520px] mx-auto mb-8">
-              Start with a 30-day free trial — no credit card required. Then from ₹400/mo plus pay-as-you-go usage. Connect a GitHub repo and
+              Start with a 30-day free trial — no credit card required. Then from ₹500/mo, pay only for what you use. Connect a GitHub repo and
               your first deploy goes live in minutes.
             </p>
             <div className="flex gap-3 flex-wrap justify-center">
