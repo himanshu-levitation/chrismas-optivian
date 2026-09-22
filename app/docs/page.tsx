@@ -1,181 +1,97 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { Container, Section } from "@/components/ui/container";
-import { Eyebrow } from "@/components/ui/eyebrow";
-import { Button } from "@/components/ui/button";
-import { JsonLd } from "@/components/jsonld";
-import { breadcrumbLd } from "@/lib/jsonld";
-import { buildMetadata } from "@/lib/seo";
+import { DocLayout, DocSection, FinalCta, PageHero } from "@/components/page-parts";
 import { SITE } from "@/lib/site";
 
-export const metadata = buildMetadata({
-  title: "Documentation",
-  description:
-    "Optivian documentation — quickstart, concepts, deploy guides, and API reference.",
-  path: "/docs/",
-});
+export const metadata: Metadata = {
+  title: "Docs",
+  description: "Get started with Optivian: deploy from GitHub, a Dockerfile, an image or Compose; environment variables, domains, databases, logs, rollbacks and the CLI.",
+};
 
-const sections = [
-  {
-    title: "Quickstart",
-    body: "Get from your first commit to a live URL in under five minutes.",
-    items: [
-      { label: "Create your first project", href: "/docs/" },
-      { label: "Connect a GitHub repository", href: "/docs/" },
-      { label: "Configure environment variables", href: "/docs/" },
-      { label: "Add a custom domain", href: "/docs/" },
-    ],
-  },
-  {
-    title: "Concepts",
-    body: "How Optivian thinks about projects, services, builds, and deploys.",
-    items: [
-      { label: "Projects, services, and deploys", href: "/docs/" },
-      { label: "Build pipeline", href: "/docs/" },
-      { label: "Networking & TLS", href: "/docs/" },
-      { label: "Audit log", href: "/docs/" },
-    ],
-  },
-  {
-    title: "Deploy guides",
-    body: "Frameworks and runtimes we&apos;ve battle-tested.",
-    items: [
-      { label: "Deploy a Next.js app", href: "/solutions/nextjs/" },
-      { label: "Deploy a Django service", href: "/solutions/django/" },
-      { label: "Deploy a Rails app", href: "/solutions/rails/" },
-      { label: "All deploy guides", href: "/solutions/" },
-    ],
-  },
-  {
-    title: "Databases",
-    body: "Managed Postgres and Redis, backups, restores, and PITR.",
-    items: [
-      { label: "Provision Postgres", href: "/products/postgresql/" },
-      { label: "Provision Redis", href: "/products/redis/" },
-      { label: "Backups & retention", href: "/docs/" },
-      { label: "Connection strings & pooling", href: "/docs/" },
-    ],
-  },
-  {
-    title: "Security",
-    body: "How we protect your code, data, and customer credentials.",
-    items: [
-      { label: "Security architecture", href: "/trust/security/" },
-      { label: "Encrypted env vars", href: "/products/" },
-      { label: "Sub-processors", href: "/trust/sub-processors/" },
-      { label: "Responsible disclosure", href: "/trust/responsible-disclosure/" },
-    ],
-  },
-  {
-    title: "CLI & API",
-    body: "Programmatic access from your terminal or your CI.",
-    items: [
-      { label: "Install the CLI", href: "/products/cli/" },
-      { label: "API reference (coming soon)", href: "/docs/" },
-      { label: "Webhooks (coming soon)", href: "/docs/" },
-    ],
-  },
+const TOC = [
+  { id: "quickstart", label: "Quickstart" },
+  { id: "github", label: "Deploy from GitHub" },
+  { id: "dockerfile", label: "Deploy a Dockerfile" },
+  { id: "image", label: "Deploy an image" },
+  { id: "compose", label: "Deploy with Compose" },
+  { id: "env", label: "Environment variables" },
+  { id: "domains", label: "Custom domains" },
+  { id: "databases", label: "Databases" },
+  { id: "logs", label: "Logs and metrics" },
+  { id: "rollback", label: "Rollbacks" },
+  { id: "agent", label: "Agent policy" },
+  { id: "cli", label: "CLI" },
 ];
 
 export default function DocsPage() {
   return (
     <>
-      <JsonLd
-        id="docs-jsonld"
-        data={breadcrumbLd([
-          { name: "Home", path: "/" },
-          { name: "Docs", path: "/docs/" },
-        ])}
-      />
+      <PageHero eyebrow="Docs" title={<>Three ways in. <b>Same pipeline after.</b></>} lede="Everything you need for your first deploy, and most of what you need for your hundredth.">
+        <a href={SITE.signupUrl} className="btn btn-y">Create an account <kbd>⏎</kbd></a>
+      </PageHero>
+      <DocLayout toc={TOC}>
+        <DocSection id="quickstart" title="Quickstart">
+          <p>Your first deploy takes three steps.</p>
+          <ol>
+            <li><a href={SITE.signupUrl}>Create an account</a> and a project.</li>
+            <li>Connect a GitHub repository and pick the branch to deploy.</li>
+            <li>Push. The build starts, and you get a live URL on <code>*.optivian.app</code> when it is healthy.</li>
+          </ol>
+          <pre><code><span className="d">$</span> git push origin main{"\n"}<span className="ok">✓</span> live    https://acme.optivian.app</code></pre>
+        </DocSection>
 
-      <Section>
-        <Container>
-          <div className="max-w-[820px] mb-12">
-            <Eyebrow>Documentation</Eyebrow>
-            <h1 className="text-[clamp(40px,5vw,64px)] leading-[1.05] font-extrabold tracking-[-0.04em] mt-4 mb-5">
-              Everything you need
-              <br />
-              <span
-                className="bg-clip-text text-transparent"
-                style={{
-                  backgroundImage:
-                    "linear-gradient(180deg,#D7FF64 0%, #A8C73C 60%, #7A8F2C 100%)",
-                }}
-              >
-                to ship on Optivian.
-              </span>
-            </h1>
-            <p className="text-[var(--color-text-2)] text-[16px] leading-[1.55] max-w-[560px]">
-              Documentation is being expanded as we approach public launch. Use this hub for the
-              currently-published guides; deeper API reference and tutorials are coming soon.
-            </p>
-          </div>
+        <DocSection id="github" title="Deploy from GitHub">
+          <p>Connect the repository from your project. Every push to the selected branch deploys. Pull requests get their own preview URL, which is removed when the pull request closes.</p>
+          <p>We detect how to build your app: a <code>Dockerfile</code> at the root is always used as is. Without one, the runtime is detected from your project files.</p>
+        </DocSection>
 
-          <div className="rounded-[14px] p-5 mb-10 max-w-[820px]"
-            style={{
-              background: "rgba(168,199,60,.05)",
-              border: "1px solid rgba(168,199,60,.18)",
-            }}
-          >
-            <div className="text-[12px] uppercase tracking-[0.18em] text-[var(--color-lime)] font-semibold mb-2">
-              Pre-launch
-            </div>
-            <p className="text-[13.5px] text-[var(--color-text-2)] leading-[1.6]">
-              We&apos;re currently in early access. Until the full docs site is published, deeper
-              technical guides live alongside the product itself. If you need help with something
-              specific,{" "}
-              <Link href="/contact/" className="text-[var(--color-lime)] hover:text-[var(--color-lime-2)]">
-                reach out
-              </Link>{" "}
-              and we&apos;ll get you unblocked the same day.
-            </p>
-          </div>
+        <DocSection id="dockerfile" title="Deploy a Dockerfile">
+          <p>If your repository has a <code>Dockerfile</code>, we build it exactly as written. Expose the port your app listens on; we route traffic to it.</p>
+          <pre><code><span className="d">FROM</span> node:22-alpine{"\n"}<span className="d">COPY</span> . .{"\n"}<span className="d">RUN</span>  npm ci &amp;&amp; npm run build{"\n"}<span className="d">CMD</span>  [&quot;node&quot;,&quot;server.js&quot;]</code></pre>
+        </DocSection>
 
-          <div className="grid grid-cols-3 gap-4 max-[1100px]:grid-cols-2 max-md:grid-cols-1">
-            {sections.map((s) => (
-              <div
-                key={s.title}
-                className="p-6 rounded-[14px]"
-                style={{
-                  background: "linear-gradient(180deg, rgba(13,15,10,.9), rgba(8,10,6,.9))",
-                  border: "1px solid rgba(255,255,255,.06)",
-                }}
-              >
-                <h2 className="text-[18px] font-bold tracking-[-0.01em] mb-2 text-[var(--color-text)]">
-                  {s.title}
-                </h2>
-                <p className="text-[12.5px] text-[var(--color-text-3)] leading-[1.55] mb-4">
-                  {s.body}
-                </p>
-                <ul className="list-none flex flex-col gap-1.5">
-                  {s.items.map((it) => (
-                    <li key={it.label}>
-                      <Link
-                        href={it.href}
-                        className="text-[13px] text-[var(--color-text-2)] hover:text-[var(--color-lime)] transition-colors flex items-center gap-1.5"
-                      >
-                        <span className="text-[var(--color-text-3)]">›</span>
-                        {it.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+        <DocSection id="image" title="Deploy an image">
+          <p>Point a service at a container image in a registry you can reach. Deploy a new tag to release it. Private registries need credentials, which are stored encrypted with the rest of your secrets.</p>
+        </DocSection>
 
-          <div className="mt-14 flex gap-3 flex-wrap items-center justify-center">
-            <Button href="/contact/">Need help shipping?</Button>
-            <a
-              href={SITE.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[13px] text-[var(--color-text-2)] hover:text-[var(--color-lime)] inline-flex items-center px-4 py-3"
-            >
-              Star us on GitHub →
-            </a>
-          </div>
-        </Container>
-      </Section>
+        <DocSection id="compose" title="Deploy with Compose">
+          <p>Upload or connect a <code>docker-compose.yml</code>. Each service in the file becomes a service in your project, and they reach each other by service name over the private network.</p>
+          <pre><code><span className="d">services:</span>{"\n"}  web:   <span className="y">build: .</span>{"\n"}  db:    postgres:16{"\n"}  cache: redis:7</code></pre>
+        </DocSection>
+
+        <DocSection id="env" title="Environment variables">
+          <p>Set variables per service from the dashboard or the CLI. They are encrypted at rest and injected at deploy time. Changing a variable triggers a redeploy so the new value takes effect.</p>
+          <pre><code><span className="d">$</span> optivian env set API_KEY=…{"\n"}<span className="d">$</span> optivian env unset API_KEY</code></pre>
+        </DocSection>
+
+        <DocSection id="domains" title="Custom domains">
+          <p>Add a domain to a service, then create the DNS record we show you, usually a <code>CNAME</code> to your app&apos;s address. Once the record resolves, the certificate is issued and renewed automatically.</p>
+          <div className="callout"><b>DNS can be slow.</b> Verification keeps retrying while the record propagates. The domain page shows which record is still missing.</div>
+        </DocSection>
+
+        <DocSection id="databases" title="Databases">
+          <p>Add Postgres or Redis to a project. The connection string is added to your service&apos;s environment as <code>DATABASE_URL</code> or <code>REDIS_URL</code>. Databases are reachable only over the private network.</p>
+        </DocSection>
+
+        <DocSection id="logs" title="Logs and metrics">
+          <p>Build logs stream while the build runs. Runtime logs stream from every replica, and can be filtered per service. CPU, memory and request metrics are kept per project.</p>
+          <pre><code><span className="d">$</span> optivian logs --follow</code></pre>
+        </DocSection>
+
+        <DocSection id="rollback" title="Rollbacks">
+          <p>Every release is immutable. Roll back to any previous release from the deployments list; nothing is rebuilt, so it takes effect as soon as the old release is healthy.</p>
+        </DocSection>
+
+        <DocSection id="agent" title="Agent policy">
+          <p>Each project has an agent policy: <code>watch</code> (explain only), <code>ask</code> (propose, then wait for approval) or <code>auto</code> (act within your limits, then report). See <Link href="/agents/">Agents</Link>.</p>
+        </DocSection>
+
+        <DocSection id="cli" title="CLI">
+          <p>The <code>optivian</code> CLI covers the same ground as the dashboard.</p>
+          <pre><code><span className="d">$</span> optivian login{"\n"}<span className="d">$</span> optivian projects{"\n"}<span className="d">$</span> optivian deploy{"\n"}<span className="d">$</span> optivian logs --follow{"\n"}<span className="d">$</span> optivian env set KEY=value</code></pre>
+        </DocSection>
+      </DocLayout>
+      <FinalCta />
     </>
   );
 }

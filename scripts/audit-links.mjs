@@ -31,7 +31,7 @@ async function walk(dir, predicate) {
     for (const entry of entries) {
       const full = path.join(d, entry.name);
       if (entry.isDirectory()) {
-        if (entry.name === "node_modules" || entry.name.startsWith(".")) continue;
+        if (entry.name === "node_modules" || entry.name === "Archive" || entry.name.startsWith(".")) continue;
         stack.push(full);
       } else if (entry.isFile() && predicate(full)) {
         out.push(full);
