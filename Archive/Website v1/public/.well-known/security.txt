@@ -1,0 +1,6 @@
+Contact: mailto:security@optivian.com
+Expires: 2027-01-01T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://optivian.com/.well-known/security.txt
+Policy: https://optivian.com/trust/responsible-disclosure/
+Acknowledgments: https://optivian.com/trust/responsible-disclosure/
