@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DocLayout, DocSection, PageHero } from "@/components/page-parts";
+import { DocHero, DocLayout, DocSection } from "@/components/page-parts";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <PageHero eyebrow="Legal" title={<>Service Level Agreement</>} lede="Our commitments on availability, what we measure, what we credit when we miss, and what falls outside the SLA." />
+      <DocHero eyebrow="Legal" meta={[["Updated", "2026-05-09"], ["Claims", <a key="Claims" href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>]]} title={<>Service Level Agreement</>} lede="Our commitments on availability, what we measure, what we credit when we miss, and what falls outside the SLA." />
       <DocLayout updated="2026-05-09" toc={[
         { id: "covered", label: "What this covers" },
         { id: "targets", label: "Uptime targets" },

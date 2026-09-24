@@ -16,7 +16,8 @@ export function Footer() {
         <div>
           <h6>Product</h6>
           <ul>
-            <li><Link href="/platform/">Deploy</Link></li>
+            <li><Link href="/platform/">Platform</Link></li>
+            <li><Link href="/templates/">Templates</Link></li>
             <li><Link href="/agents/">Agents</Link></li>
             <li><Link href="/platform/#domains">Domains</Link></li>
             <li><Link href="/platform/#databases">Databases</Link></li>
@@ -28,6 +29,7 @@ export function Footer() {
             <li><Link href="/infrastructure/#regions">Regions</Link></li>
             <li><Link href="/infrastructure/">Architecture</Link></li>
             <li><Link href="/security/">Security</Link></li>
+            <li><Link href="/sla/">SLA</Link></li>
           </ul>
         </div>
         <div>
@@ -35,22 +37,23 @@ export function Footer() {
           <ul>
             <li><Link href="/docs/">Docs</Link></li>
             <li><Link href="/changelog/">Changelog</Link></li>
-            <li><a href={SITE.statusUrl}>Status</a></li>
             <li><Link href="/blog/">Blog</Link></li>
+            <li><a href={SITE.statusUrl}>Status</a></li>
           </ul>
         </div>
         <div>
           <h6>Company</h6>
           <ul>
             <li><Link href="/about/">About</Link></li>
-            <li><Link href="/security/">Security</Link></li>
             <li><Link href="/terms/">Terms</Link></li>
             <li><Link href="/privacy/">Privacy</Link></li>
+            <li><Link href="/dpa/">DPA</Link></li>
+            <li><Link href="/acceptable-use/">Acceptable use</Link></li>
           </ul>
         </div>
         <div className="legal mono">
           <span>© {new Date().getFullYear()} Optivian</span>
-          <span>All systems operational</span>
+          <a href={SITE.statusUrl}>Status page →</a>
         </div>
       </div>
     </footer>

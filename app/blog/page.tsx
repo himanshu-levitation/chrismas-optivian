@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Dither from "@/components/dither";
-import { FinalCta, PageHero } from "@/components/page-parts";
+import { DocHero, FinalCta } from "@/components/page-parts";
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -11,8 +11,8 @@ export const metadata: Metadata = {
 export default function BlogPage() {
   return (
     <>
-      <PageHero eyebrow="Blog" title={<>Notes from <b>the platform team.</b></>} lede="Announcements, engineering write-ups and what we learned running it." />
-      <section className="s first">
+      <DocHero eyebrow="Blog" title={<>Notes from <b>the platform team.</b></>} lede="Announcements, engineering write-ups and what we learned running it." meta={[["Posts", "1"], ["Latest", "Weekly brief"]]} />
+      <main id="main"><section className="s doc-wrap after-doc-hero">
         <div className="wrap">
           <Link href="/blog/weekly-performance-brief/" className="post-card rv">
             <div className="img"><Dither variant="post" id="dither2" /></div>
@@ -24,7 +24,7 @@ export default function BlogPage() {
             </div>
           </Link>
         </div>
-      </section>
+      </section></main>
       <FinalCta />
     </>
   );

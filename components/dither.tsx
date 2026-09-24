@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 
 /** Ordered (Bayer 4x4) dither of a slow-moving colour field. Decorative only. */
-type Variant = "hero" | "post" | "cta";
+type Variant = "hero" | "post" | "cta" | "platform" | "agents" | "infra" | "templates";
 type RGB = readonly [number, number, number];
 
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
@@ -34,6 +34,52 @@ const VARIANTS: Record<Variant, { palette: readonly RGB[]; pixel: number; seed: 
     },
   },
   cta: { palette: SPECTRUM, pixel: 4, seed: 5, field: (u, v, t) => 0.1 + v * 0.75 + 0.15 * Math.sin(u * 6 + t * 2.5) },
+  // A diagonal sheet sweeping up and to the right: a release moving through the pipeline.
+  platform: {
+    palette: HORIZON,
+    pixel: 4,
+    seed: 1,
+    field: (u, v, t) => {
+      const d = u * 0.7 - v * 0.55 + 0.25 + 0.05 * Math.sin(t);
+      const band = Math.exp(-Math.pow((d - 0.42) * 6, 2));
+      const ripple = 0.08 * Math.sin(u * 22 - t * 3) + 0.05 * Math.sin(v * 14 + t * 2);
+      return Math.max(0, band * (0.8 + ripple) + Math.max(0, d - 0.3) * 0.25 - 0.02);
+    },
+  },
+  // Rings radiating from a point at the right: a pulse being watched.
+  agents: {
+    palette: HORIZON,
+    pixel: 4,
+    seed: 3,
+    field: (u, v, t) => {
+      const r = Math.hypot((u - 0.86) * 1.5, (v - 0.5) * 1.1);
+      const rings = 0.5 + 0.5 * Math.sin(r * 26 - t * 2.6);
+      return Math.max(0, rings * Math.exp(-r * 2.6) * 1.1 - 0.02);
+    },
+  },
+  // A wall of cells lit like a rack, brightness drifting slowly.
+  infra: {
+    palette: HORIZON,
+    pixel: 4,
+    seed: 7,
+    field: (u, v, t) => {
+      const cx = Math.floor(u * 22), cy = Math.floor(v * 11);
+      const cell = 0.5 + 0.5 * Math.sin(cx * 1.7 + cy * 2.3 + t * 1.4) * Math.cos(cx * 0.9 - t * 0.7);
+      const fall = Math.max(0, (u - 0.3) * 1.3) * (0.45 + 0.55 * v);
+      return Math.max(0, cell * fall - 0.02);
+    },
+  },
+  // Horizontal shelves fading in from the right: a catalogue.
+  templates: {
+    palette: HORIZON,
+    pixel: 4,
+    seed: 9,
+    field: (u, v, t) => {
+      const shelf = 0.5 + 0.5 * Math.sin(v * 30 + 0.6 * Math.sin(u * 4 + t));
+      const sweep = Math.max(0, u - 0.25) * 1.2 * (0.35 + 0.65 * Math.abs(Math.sin(v * 3 + t * 0.6)));
+      return Math.max(0, shelf * sweep - 0.02);
+    },
+  },
 };
 
 export default function Dither({ variant, id }: { variant: Variant; id?: string }) {

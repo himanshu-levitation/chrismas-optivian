@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DocLayout, DocSection, FinalCta, PageHero } from "@/components/page-parts";
+import { DocHero, DocLayout, DocSection, FinalCta } from "@/components/page-parts";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -21,9 +21,9 @@ const TOC = [
 export default function SecurityPage() {
   return (
     <>
-      <PageHero eyebrow="Security" title={<>Your tenant <b>is yours.</b></>} lede="What we do today to protect your apps, secrets and data." >
+      <DocHero eyebrow="Security" meta={[["Report to", <a key="Report to" href={`mailto:${SITE.securityEmail}`}>{SITE.securityEmail}</a>], ["Response", "Acknowledged, then updated"]]} title={<>Your tenant <b>is yours.</b></>} lede="What we do today to protect your apps, secrets and data." >
         <a href={`mailto:${SITE.securityEmail}`} className="btn btn-y">Report a vulnerability</a>
-      </PageHero>
+      </DocHero>
       <DocLayout toc={TOC}>
         <DocSection id="isolation" title="Tenant isolation">
           <p>Each tenant runs on its own network. Services from other customers cannot reach yours. Every container runs with CPU and memory limits, and never as root without them.</p>

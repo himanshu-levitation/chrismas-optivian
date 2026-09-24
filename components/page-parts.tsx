@@ -2,21 +2,30 @@ import Link from "next/link";
 import Dither from "@/components/dither";
 import { SITE } from "@/lib/site";
 
-/** Compact page header in the homepage style: dark card over the dithered horizon. */
+type DitherVariant = "hero" | "platform" | "agents" | "infra" | "templates";
+
+/**
+ * Product-page header: the dark card over a dithered field, with a page-specific
+ * live visual ("stage") on the right so each page opens on its own showpiece.
+ */
 export function PageHero({
   eyebrow,
   title,
   lede,
+  variant = "hero",
+  stage,
   children,
 }: {
   eyebrow: string;
   title: React.ReactNode;
   lede?: React.ReactNode;
+  variant?: DitherVariant;
+  stage?: React.ReactNode;
   children?: React.ReactNode;
 }) {
   return (
     <header className="hero page-hero">
-      <Dither variant="hero" id="dither" />
+      <Dither variant={variant} id="dither" />
       <div className="grid-ov" aria-hidden="true" />
       <div className="wrap">
         <div className="hero-card rv">
@@ -29,6 +38,40 @@ export function PageHero({
           {lede ? <p className="lede">{lede}</p> : null}
           {children ? <div className="ctas">{children}</div> : null}
         </div>
+        {stage ? <div className="hero-stage rv">{stage}</div> : null}
+      </div>
+    </header>
+  );
+}
+
+/** Typographic header for docs, security and legal pages. No canvas: these pages are for reading. */
+export function DocHero({
+  eyebrow,
+  title,
+  lede,
+  meta,
+  children,
+}: {
+  eyebrow: string;
+  title: React.ReactNode;
+  lede?: React.ReactNode;
+  meta?: ReadonlyArray<readonly [string, React.ReactNode]>;
+  children?: React.ReactNode;
+}) {
+  return (
+    <header className="doc-hero">
+      <div className="wrap">
+        <div>
+          <div className="crumb mono"><Link href="/">Optivian</Link> / {eyebrow}</div>
+          <h1>{title}</h1>
+          {lede ? <p className="lede">{lede}</p> : null}
+          {children ? <div className="ctas">{children}</div> : null}
+        </div>
+        {meta ? (
+          <div className="meta mono">
+            {meta.map(([k, v]) => <div key={k}><span>{k}</span><span>{v}</span></div>)}
+          </div>
+        ) : null}
       </div>
     </header>
   );
@@ -60,15 +103,33 @@ export function SectionHead({
   );
 }
 
-/** The closing block from the homepage, shared by every page. */
+/** One honest limitation per page. Hangs off the bottom of a bordered block. */
+export function TradeOff({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="tradeoff rv">
+      <span className="k mono">Trade-off</span>
+      <p>{children}</p>
+    </div>
+  );
+}
+
+const DEFAULT_SPECS = [["Setup", "~2 MIN"], ["Regions", "MULTI-REGION"], ["Isolation", "PER TENANT"], ["Lock-in", "NONE"]] as const;
+
+/** The closing block, shared by every page but tuned per page. */
 export function FinalCta({
   band = "From git push to production in minutes",
   title = "Put an agent on call for your app tonight.",
   body = "Connect a repo, pick a region, push. Your app runs on our infrastructure, and the agent starts watching it the moment it's live.",
+  specs = DEFAULT_SPECS,
+  cta = "Start deploying →",
+  href = SITE.signupUrl,
 }: {
   band?: string;
   title?: string;
   body?: string;
+  specs?: ReadonlyArray<readonly [string, string]>;
+  cta?: string;
+  href?: string;
 }) {
   return (
     <section className="final">
@@ -82,14 +143,11 @@ export function FinalCta({
           <h2>{title}</h2>
           <p>{body}</p>
           <div className="specs">
-            <div><span className="mono muted">Setup</span><b>~2 MIN</b></div>
-            <div><span className="mono muted">Regions</span><b>MULTI-REGION</b></div>
-            <div><span className="mono muted">Isolation</span><b>PER TENANT</b></div>
-            <div><span className="mono muted">Lock-in</span><b>NONE</b></div>
+            {specs.map(([k, v]) => <div key={k}><span className="mono muted">{k}</span><b>{v}</b></div>)}
           </div>
           <div className="foot">
             <span className="mono muted">⏎ to start</span>
-            <a href={SITE.signupUrl} className="btn btn-y">Start deploying →</a>
+            <a href={href} className="btn btn-y">{cta}</a>
           </div>
         </div>
       </div>
@@ -108,7 +166,7 @@ export function DocLayout({
   children: React.ReactNode;
 }) {
   return (
-    <section className="s doc-wrap">
+    <section className="s doc-wrap after-doc-hero">
       <div className="wrap doc">
         <aside className="toc mono" aria-label="On this page">
           <span className="toc-h">On this page</span>

@@ -39,7 +39,7 @@ const TERM: ReadonlyArray<readonly Seg[]> = [
 ];
 
 /** Replays `count` items on an interval: 0..count revealed over time. */
-function useReplay(count: number, firstMs: number, stepMs: number, loopMs: number) {
+export function useReplay(count: number, firstMs: number, stepMs: number, loopMs: number) {
   const [n, setN] = useState(count);
   useEffect(() => {
     if (reduced()) return;

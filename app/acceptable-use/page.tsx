@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DocLayout, DocSection, PageHero } from "@/components/page-parts";
+import { DocHero, DocLayout, DocSection } from "@/components/page-parts";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <PageHero eyebrow="Legal" title={<>Acceptable Use Policy</>} lede="A short, plain-language list of what you can and cannot use Optivian for. Most customers will never have to think about it; the few who would are the reason it exists." />
+      <DocHero eyebrow="Legal" meta={[["Updated", "2026-05-09"], ["Report abuse", <a key="Report abuse" href={`mailto:${SITE.abuseEmail}`}>{SITE.abuseEmail}</a>]]} title={<>Acceptable Use Policy</>} lede="A short, plain-language list of what you can and cannot use Optivian for. Most customers will never have to think about it; the few who would are the reason it exists." />
       <DocLayout updated="2026-05-09" toc={[
         { id: "scope", label: "Scope" },
         { id: "prohibited", label: "Prohibited content & activity" },

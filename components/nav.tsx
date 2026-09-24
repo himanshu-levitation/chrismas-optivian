@@ -13,6 +13,9 @@ export function Nav() {
         </Link>
         <NavLinks />
         <div className="nav-right">
+          <a href={SITE.loginUrl} className="login">
+            Log in
+          </a>
           <a href={SITE.signupUrl} className="btn btn-y">
             Start deploying
           </a>

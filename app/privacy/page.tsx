@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DocLayout, DocSection, PageHero } from "@/components/page-parts";
+import { DocHero, DocLayout, DocSection } from "@/components/page-parts";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <PageHero eyebrow="Legal" title={<>Privacy Policy</>} lede="What we collect, how we use it, who we share it with, and the rights you have over your personal data." />
+      <DocHero eyebrow="Legal" meta={[["Updated", "2026-05-09"], ["Questions", <a key="Questions" href={`mailto:${SITE.privacyEmail}`}>{SITE.privacyEmail}</a>]]} title={<>Privacy Policy</>} lede="What we collect, how we use it, who we share it with, and the rights you have over your personal data." />
       <DocLayout updated="2026-05-09" toc={[
         { id: "scope", label: "1. Scope" },
         { id: "what-we-collect", label: "2. What we collect" },

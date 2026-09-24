@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DocLayout, DocSection, PageHero } from "@/components/page-parts";
+import { DocHero, DocLayout, DocSection } from "@/components/page-parts";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <PageHero eyebrow="Legal" title={<>Terms of Service</>} lede="These terms describe what we promise to you and what we ask of you. They apply when you use Optivian, whether on a free trial or a paid plan." />
+      <DocHero eyebrow="Legal" meta={[["Updated", "2026-05-09"], ["Applies to", "All plans"]]} title={<>Terms of Service</>} lede="These terms describe what we promise to you and what we ask of you. They apply when you use Optivian, whether on a free trial or a paid plan." />
       <DocLayout updated="2026-05-09" toc={[
         { id: "agreement", label: "1. The agreement" },
         { id: "account", label: "2. Your account" },
