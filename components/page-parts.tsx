@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Dither from "@/components/dither";
+import { OnCallMark } from "@/components/page-live";
 import { SITE } from "@/lib/site";
 
 type DitherVariant = "hero" | "platform" | "agents" | "infra" | "templates";
@@ -135,7 +136,7 @@ export function FinalCta({
     <section className="final">
       <div className="wrap">
         <div className="left">
-          <Dither variant="cta" id="dither3" />
+          <OnCallMark />
           <span className="mono">Optivian / on call</span>
         </div>
         <div className="right">

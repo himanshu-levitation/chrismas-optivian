@@ -8,6 +8,7 @@
  */
 import { useEffect, useRef, useState } from "react";
 import { useReplay } from "@/components/home-live";
+import LogoMark from "@/components/logo-mark";
 
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -225,5 +226,19 @@ export function CopyPre({ children }: { children: React.ReactNode }) {
       <pre ref={ref}><code>{children}</code></pre>
       <button type="button" onClick={copy} aria-label="Copy to clipboard">{done ? "Copied" : "Copy"}</button>
     </div>
+  );
+}
+
+/* ---------- Closing block: the Iris mark, on call ---------- */
+const OC = ["watching  acme-api · eu-central", "p95       176 ms · errors 0.2%", "policy    auto · rollback armed"] as const;
+export function OnCallMark() {
+  const n = useReplay(OC.length, 600, 900, 8000);
+  return (
+    <>
+      <div className="oncall"><LogoMark size={168} /></div>
+      <div className="oclog" aria-hidden="true">
+        {OC.slice(0, n).map((l) => <div key={l}><b>✦</b> {l}</div>)}
+      </div>
+    </>
   );
 }

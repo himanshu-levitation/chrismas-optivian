@@ -823,3 +823,13 @@ footer .legal a:hover{color:var(--fg)}
   .tpl-table td{word-break:break-word}
   .tpl-table code{white-space:normal}
 }
+
+/* Closing block: the Iris mark on call, instead of the spectrum dither */
+.final .left{display:grid;place-items:center;background-color:var(--bg-2);background-image:radial-gradient(var(--line-2) 1px,transparent 1px);background-size:14px 14px}
+.final .left .oncall{display:flex;flex-direction:column;align-items:center;gap:22px}
+.final .left .oncall svg{filter:drop-shadow(0 0 24px rgba(255,242,0,.18))}
+.final .left .oclog{position:absolute;left:22px;right:22px;bottom:20px;font-family:var(--mono);font-size:10.5px;line-height:1.8;color:var(--dim);white-space:nowrap;overflow:hidden}
+.final .left .oclog b{color:var(--yellow);font-weight:500}
+.final .left .oclog div{display:inline-block;background:var(--bg-2);padding:0 6px 0 4px;margin-left:-4px}
+.final .left .oclog div+div{display:block;width:max-content}
+@media (max-width:980px){.final .left .oncall svg{width:96px;height:96px}.final .left .oclog{display:none}}

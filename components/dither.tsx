@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 
 /** Ordered (Bayer 4x4) dither of a slow-moving colour field. Decorative only. */
-type Variant = "hero" | "post" | "cta" | "platform" | "agents" | "infra" | "templates";
+type Variant = "hero" | "post" | "platform" | "agents" | "infra" | "templates";
 type RGB = readonly [number, number, number];
 
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
@@ -33,7 +33,6 @@ const VARIANTS: Record<Variant, { palette: readonly RGB[]; pixel: number; seed: 
       return v < wave - 0.18 ? 0.98 : 0.25 + (1 - v) * 0.5 + 0.12 * Math.sin(u * 9 + t * 3);
     },
   },
-  cta: { palette: SPECTRUM, pixel: 4, seed: 5, field: (u, v, t) => 0.1 + v * 0.75 + 0.15 * Math.sin(u * 6 + t * 2.5) },
   // A diagonal sheet sweeping up and to the right: a release moving through the pipeline.
   platform: {
     palette: HORIZON,
