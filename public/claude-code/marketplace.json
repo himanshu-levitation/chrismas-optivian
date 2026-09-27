@@ -1,0 +1,19 @@
+{
+  "name": "optivian",
+  "description": "Official Optivian plugins for Claude Code.",
+  "owner": {
+    "name": "Optivian",
+    "url": "https://optivian.cloud"
+  },
+  "plugins": [
+    {
+      "name": "optivian",
+      "source": {
+        "source": "npm",
+        "package": "@optivian/claude-code-plugin",
+        "version": "^0.1.0"
+      },
+      "description": "Deploy GitHub repos or local folders to Optivian and fix failed deploys until they're live."
+    }
+  ]
+}
