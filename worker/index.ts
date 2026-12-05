@@ -86,7 +86,13 @@ async function submit(request: Request, env: Env): Promise<Response> {
 async function ingest(request: Request, url: URL): Promise<Response> {
   const path = url.pathname.slice("/ingest".length) || "/";
   const upstream = path.startsWith("/static/") || path.startsWith("/array/") ? "eu-assets.i.posthog.com" : "eu.i.posthog.com";
-  const target = new URL(path + url.search, `https://${upstream}`);
+  // The host is fixed and the path is only ever assigned as a path: resolving
+  // `path` against a base would let `/ingest//evil.example/x` (a
+  // protocol-relative URL) pick the host and turn this into an open proxy.
+  const target = new URL(`https://${upstream}`);
+  target.pathname = path;
+  target.search = url.search;
+  if (target.hostname !== upstream) return new Response("Bad request.", { status: 400 });
   const headers = new Headers(request.headers);
   headers.delete("cookie");
   headers.set("host", upstream);
