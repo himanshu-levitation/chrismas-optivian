@@ -65,8 +65,8 @@ code,pre{font-family:var(--mono)}
 /* On the buttons, Santa climbs up from the left and his sleigh lands on the
    right. Both wait off the button until it is approached. */
 .btn{position:relative}
-.btn-santa{position:absolute;left:6px;bottom:100%;width:26px;height:auto;margin-bottom:2px;opacity:0;pointer-events:none;transition:opacity .35s var(--ease),transform .45s var(--ease);transform:translateY(14px)}
-.btn-santa svg{display:block;width:100%;height:auto}
+.btn-santa{position:absolute;left:2px;bottom:100%;width:34px;height:auto;margin-bottom:2px;opacity:0;pointer-events:none;transition:opacity .35s var(--ease),transform .45s var(--ease);transform:translateY(14px)}
+.btn-santa img{display:block;width:100%;height:auto}
 .btn-sleigh{position:absolute;right:0;bottom:100%;width:84px;margin-bottom:2px;pointer-events:none;opacity:0;transition:opacity .4s var(--ease) .05s,transform .55s var(--ease) .05s;transform:translate(26px,10px)}
 .btn-sleigh img{display:block;width:100%;height:auto}
 .btn:hover .btn-santa,.btn:focus-visible .btn-santa{opacity:1;transform:translateY(0)}
