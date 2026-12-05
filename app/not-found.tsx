@@ -1,17 +1,39 @@
 import Link from "next/link";
+import { Btn } from "@/components/ui";
+
+export const metadata = { title: "Page not found", robots: { index: false, follow: true } };
+
+const LINKS = [
+  ["/platform/", "Platform"],
+  ["/pricing/", "Pricing"],
+  ["/deploy/", "Deploy guides"],
+  ["/docs/", "Docs"],
+  ["/changelog/", "Changelog"],
+  ["/contact/", "Contact"],
+] as const;
 
 export default function NotFound() {
   return (
-    <main id="main" className="nf">
-      <div className="wrap">
-        <div className="big" aria-hidden="true">404</div>
-        <h1>This page is not here.</h1>
-        <p className="muted" style={{ marginBottom: 26 }}>It may have moved, or the address may be wrong. Nothing on our side is down.</p>
-        <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
-          <Link href="/" className="btn btn-y">Back to the homepage</Link>
-          <Link href="/docs/" className="btn btn-o">Read the docs</Link>
+    <main id="main">
+      <section className="chapter chapter-mist page-hero page-hero-plain">
+        <div className="wrap">
+          <h1 className="h">
+            <span className="q">That page</span>
+            <span>is not here.</span>
+          </h1>
+          <p className="sub">The address may have changed. These are the places people usually want.</p>
+          <div className="hero-ctas">
+            <Btn href="/">Go to the home page</Btn>
+          </div>
+          <div className="hero-meta">
+            {LINKS.map(([href, label]) => (
+              <Link key={href} href={href} style={{ textDecoration: "underline", textUnderlineOffset: 4 }}>
+                {label}
+              </Link>
+            ))}
+          </div>
         </div>
-      </div>
+      </section>
     </main>
   );
 }

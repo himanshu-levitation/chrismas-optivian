@@ -1,12 +1,9 @@
 import type { MetadataRoute } from "next";
+import { ROUTES } from "@/lib/routes";
 import { SITE } from "@/lib/site";
 
-const ROUTES = [
-  "/", "/platform/", "/templates/", "/agents/", "/infrastructure/", "/changelog/", "/docs/",
-  "/blog/", "/blog/weekly-performance-brief/", "/about/", "/security/",
-  "/terms/", "/privacy/", "/acceptable-use/", "/sla/", "/dpa/",
-];
+export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ROUTES.map((path) => ({ url: `${SITE.url}${path}`, changeFrequency: "weekly" }));
+  return ROUTES.map(({ path, priority }) => ({ url: `${SITE.url}${path}`, changeFrequency: priority >= 0.8 ? "weekly" : "monthly", priority }));
 }

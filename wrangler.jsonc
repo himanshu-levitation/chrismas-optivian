@@ -1,0 +1,24 @@
+{
+  // Marketing site on Cloudflare Workers: a static export plus one small API.
+  // Build: `pnpm build` -> out/. Preview: `pnpm preview`. Deploy: `pnpm deploy`.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "optivian-mainweb",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-09-01",
+  "routes": [
+    { "pattern": "optivian.cloud", "custom_domain": true },
+    { "pattern": "www.optivian.cloud", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "force-trailing-slash",
+    // Only the API and the analytics proxy go through the Worker. Pages and
+    // files are served as static assets.
+    "run_worker_first": ["/api/*", "/ingest/*"]
+  },
+  // The footer game's shared best score. Before the first deploy, create the
+  // namespace and paste its id here:  wrangler kv namespace create LEADERBOARD
+  "kv_namespaces": [{ "binding": "LEADERBOARD", "id": "a9fe0b4ef0ee44adb42b22e97a47d6f9" }]
+}

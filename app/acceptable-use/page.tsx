@@ -3,6 +3,7 @@ import { DocHero, DocLayout, DocSection } from "@/components/page-parts";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/acceptable-use/" },
   title: "Acceptable Use Policy",
   description: "What you can and cannot host on Optivian. Designed to keep the platform safe for everyone.",
 };

@@ -1,99 +1,100 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import { NeedsFact } from "@/components/confirm";
-import { FinalCta, SectionHead } from "@/components/page-parts";
-import { SITE } from "@/lib/site";
+import { Btn, Cta, PageHero, Related, Section } from "@/components/ui";
+import { meta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: "Why Optivian exists: a cloud on our own bare metal, operated by agents.",
-};
+export const metadata = meta({
+  title: "About: why Optivian exists",
+  description: "Optivian exists to collapse the five to ten vendors behind a modern backend into one platform, one bill and one timeline.",
+  path: "/about/",
+});
 
-const PRINCIPLES = [
-  ["Own the metal", "We run our own bare-metal capacity. No reseller layer, no cloud account underneath that we are marking up. When something is slow, we can walk to the rack.", ["Dedicated cores per container", "NVMe in the same region as the app", "One status page, ours"]],
-  ["Agents that act", "An operator that can fix things beats an assistant that files tickets. The agent rolls back, restarts and scales within limits you set, then shows you every step it took.", ["Policy per project: watch, ask or auto", "Every action logged with its evidence", "Never edits your code"]],
-  ["No lock-in", "Your app is a standard container. Your database is Postgres. Take your Dockerfile and your dump and leave in an afternoon. We would rather you stayed because it is better.", ["Standard images, standard ports", "Plain Postgres and Redis", "No proprietary SDK required"]],
-] as const;
+const SIGNS = [
+  "You have more API keys than engineers.",
+  "Your infrastructure doc is a list of logins.",
+  "During an outage you check four status pages before you check your own code.",
+  "Adding a queue means a new signup, a new SDK, new keys and a new dashboard.",
+];
 
-export default function AboutPage() {
+const HOLD = [
+  { title: "No invented facts", body: "No made-up customers, numbers or benchmarks. If we cannot check a claim, we do not publish it." },
+  { title: "Status in the open", body: "Every service carries a GA, Beta or Coming badge. A badge changes only when the service does, and the changelog records the date." },
+  { title: "No surprise on the bill", body: "Published rates, no per-seat charges, a ceiling you set and a notice before every debit." },
+  { title: "The exit stays open", body: "No proprietary runtime. Your Dockerfile and your Postgres dump work anywhere." },
+];
+
+export default function About() {
   return (
     <>
-      <header className="about-open">
-        <div className="wrap">
-          <div>
-            <div className="mono muted" style={{ marginBottom: 22 }}><Link href="/">Optivian</Link> / About</div>
-            <h1>Deploying got easy. <b>Running didn&apos;t.</b></h1>
-          </div>
-          <div>
-            <p className="lede">A git push can put an app on the internet in minutes. Keeping it healthy is still a person watching dashboards at 3 a.m. We built Optivian so that work happens where the app runs.</p>
-            <div className="ctas" style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-              <a href={SITE.signupUrl} className="btn btn-y">Start deploying <kbd>⏎</kbd></a>
-              <Link href="/infrastructure/" className="btn btn-o">Our infrastructure</Link>
-            </div>
-          </div>
+      <PageHero crumbs={[{ label: "About" }]} title={["The enemy is", "vendor sprawl."]} lede="Optivian is one platform for your whole backend: compute, database, cache, queue, storage and monitoring, deployed with one git push.">
+        <div className="hero-ctas">
+          <Cta />
+          <Btn href="/contact/" variant="ghost">
+            Contact us
+          </Btn>
         </div>
-      </header>
-
+      </PageHero>
       <main id="main">
-        <section className="s first">
-          <div className="wrap">
-            <div className="essay rv">
-              <div className="n mono"><span>01</span><span>Why</span></div>
-              <div className="body">
-                <p>The platforms that made deploying easy stopped at the deploy. What happens after the URL goes green is still your problem, and it is the expensive part.</p>
-                <p>A release ships. Three minutes later p95 doubles. Someone notices an hour later, opens four tabs, finds the query, rolls back, writes it up. That loop runs the same way every time, in every team, and it runs on people.</p>
-                <p>We built Optivian so the loop runs on the platform instead. <b>The platform deploys your app. An agent watches it,</b> explains what changed, and fixes what your policy allows. You get the write-up on Monday, not the page at 3 a.m.</p>
-                <p>That only works if we control the whole stack, so we run the hardware, the network and the control plane ourselves. No reseller layer. No cloud account underneath. When the agent says a node is unhealthy, it is our node.</p>
-              </div>
-              <div className="side mono">
-                <div><span>Founded</span><b><NeedsFact>year</NeedsFact></b></div>
-                <div><span>Based in</span><b><NeedsFact>city</NeedsFact></b></div>
-                <div><span>Runs on</span><b>Our own bare metal</b></div>
-                <div><span>Regions</span><b>4</b></div>
-                <div><span>Contact</span><b><a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a></b></div>
-              </div>
+        <Section>
+          <div className="split">
+            <div>
+              <h2 className="h">
+                <span className="q">Why</span> we exist.
+              </h2>
+            </div>
+            <div className="prose">
+              <p>
+                The default modern backend is assembled from five to ten specialist vendors: hosting, a database, a cache, a queue, object storage, error tracking, metrics. Each one is good. Together they are a part-time job nobody was hired for.
+              </p>
+              <p>We call that assembly the bolt-on stack. You can tell you are running one when:</p>
+              <ul>
+                {SIGNS.map((s) => (
+                  <li key={s}>{s}</li>
+                ))}
+              </ul>
+              <p>
+                Your stack does not break inside a service. It breaks at the seams between them: the key that expired, the webhook that failed quietly, the variable that existed in one dashboard and not another.
+              </p>
+              <p>Optivian exists to collapse that into one platform, one bill and one timeline.</p>
             </div>
           </div>
-        </section>
-
-        <section className="s">
-          <div className="wrap">
-            <SectionHead n="02" label="Principles" title="How we build it." lede="Three rules we check every feature against. If a feature breaks one, it does not ship." />
-            <div className="principles rv">
-              {PRINCIPLES.map(([h, p, prac], i) => (
-                <div key={h}>
-                  <div className="n mono">0{i + 1}</div>
-                  <div><h3>{h}</h3><p>{p}</p></div>
-                  <div className="prac mono"><b>In practice</b>{prac.map((x) => <span key={x}>{x}</span>)}</div>
-                </div>
+        </Section>
+        <Section tone="dark">
+          <div className="split">
+            <div>
+              <h2 className="h">
+                <span className="q">Where this</span> is going.
+              </h2>
+            </div>
+            <p className="h" style={{ fontSize: "clamp(28px,3.4vw,48px)", lineHeight: 1.08, maxWidth: "18em" }}>
+              Starting a backend will mean one import, not seven signups.
+            </p>
+          </div>
+        </Section>
+        <Section tone="mist">
+          <div className="split">
+            <div>
+              <h2 className="h">
+                <span className="q">What we</span> hold ourselves to.
+              </h2>
+            </div>
+            <ul className="points">
+              {HOLD.map((h) => (
+                <li key={h.title}>
+                  <h3>{h.title}</h3>
+                  <p>{h.body}</p>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
-        </section>
-
-        <section className="s">
-          <div className="wrap">
-            <SectionHead n="03" label="Team" title="Who is behind it." aside={<a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>} />
-            <div className="team rv">
-              <div>
-                <h3><NeedsFact>founder name</NeedsFact></h3>
-                <p><NeedsFact>a short first-person note on why you started Optivian, and what you did before</NeedsFact></p>
-              </div>
-              <div>
-                <h3>We are small on purpose.</h3>
-                <p>A platform that runs itself should not need a large team to run it. We would rather put the effort into the agent and the hardware than into headcount. If you want to talk to the people who built it, the email above reaches them.</p>
-              </div>
-            </div>
-          </div>
-        </section>
+        </Section>
+        <Related
+          tone="plain"
+          links={[
+            { href: "/platform/", title: "The platform", body: "Six services in one project." },
+            { href: "/blog/your-backend-breaks-at-the-seams/", title: "Your backend breaks at the seams", body: "The longer version of the argument." },
+            { href: "/changelog/", title: "Changelog", body: "What shipped, with dates." },
+          ]}
+        />
       </main>
-
-      <FinalCta
-        band="Our metal, your app, an agent on call"
-        title="See it run before you decide."
-        body="Connect a repo and push. The first deploy shows you the pipeline; the first week shows you the agent."
-        specs={[["Hardware", "OURS"], ["Agent", "EVERY PROJECT"], ["Exit", "DOCKERFILE + DUMP"], ["Regions", "4"]]}
-      />
     </>
   );
 }

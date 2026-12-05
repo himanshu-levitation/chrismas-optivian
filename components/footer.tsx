@@ -1,59 +1,99 @@
+import Image from "next/image";
 import Link from "next/link";
-import LogoMark from "@/components/logo-mark";
-import { SITE } from "@/lib/site";
+import { FieldBanner, FieldHud, FieldLeader } from "@/components/field-hud";
+import { FootField } from "@/components/foot-field";
+import { A, Btn, Cta } from "@/components/ui";
+import { COMPETITORS } from "@/lib/compare";
+import { GUIDES } from "@/lib/guides";
+import { SERVICES } from "@/lib/services";
+import { LEGAL, SITE } from "@/lib/site";
 
+const COLS: { title: string; links: { href: string; label: string }[] }[] = [
+  {
+    title: "Platform",
+    links: [{ href: "/platform/", label: "Overview" }, ...SERVICES.map((s) => ({ href: `/platform/${s.slug}/`, label: s.name })), { href: "/pricing/", label: "Pricing" }],
+  },
+  { title: "Deploy guides", links: [...GUIDES.map((g) => ({ href: `/deploy/${g.slug}/`, label: g.name })), { href: "/templates/", label: "Starter stacks" }] },
+  { title: "Compare", links: [{ href: "/compare/", label: "All comparisons" }, ...COMPETITORS.map((c) => ({ href: `/compare/${c.slug}/`, label: `Optivian and ${c.name}` }))] },
+  {
+    title: "Resources",
+    links: [
+      { href: "/docs/", label: "Docs" },
+      { href: "/changelog/", label: "Changelog" },
+      { href: "/blog/", label: "Blog" },
+      { href: "/security/", label: "Security" },
+      { href: SITE.statusUrl, label: "Status" },
+    ],
+  },
+  { title: "Company", links: [{ href: "/about/", label: "About" }, { href: "/contact/", label: "Contact Us" }, { href: SITE.loginUrl, label: "Sign in" }] },
+  {
+    title: "Legal",
+    links: [
+      { href: "/terms/", label: "Terms and Conditions" },
+      { href: "/privacy/", label: "Privacy Policy" },
+      { href: "/cancellation-and-refund/", label: "Cancellation and Refund" },
+      { href: "/shipping-and-exchange/", label: "Shipping and Exchange" },
+      { href: "/acceptable-use/", label: "Acceptable use" },
+      { href: "/dpa/", label: "DPA" },
+      { href: "/sla/", label: "SLA" },
+    ],
+  },
+];
+
+/** The closing call to action and the footer share the last dark chapter of every page. */
 export function Footer() {
   return (
-    <footer>
+    <footer className="chapter dark close">
       <div className="wrap">
-        <div>
-          <Link href="/" className="logo" style={{ color: "var(--fg)", marginBottom: 12 }}>
-            <LogoMark size={20} />
-            Optivian
-          </Link>
-          <p style={{ fontSize: 13, maxWidth: 260 }}>A cloud platform on our own bare metal, operated by agents.</p>
+        <div className="close-row">
+          <div>
+            <p className="h" style={{ fontSize: "clamp(44px,7.4vw,112px)", lineHeight: 0.98 }}>
+              <span className="q" style={{ display: "block" }}>Ship faster.</span>
+              <span style={{ display: "block" }}>On one secure cloud.</span>
+            </p>
+          </div>
+          <Cta variant="light" />
         </div>
-        <div>
-          <h6>Product</h6>
-          <ul>
-            <li><Link href="/platform/">Platform</Link></li>
-            <li><Link href="/templates/">Templates</Link></li>
-            <li><Link href="/agents/">Agents</Link></li>
-            <li><Link href="/platform/#domains">Domains</Link></li>
-            <li><Link href="/platform/#databases">Databases</Link></li>
-          </ul>
+        <div className="foot">
+          <div className="foot-brand">
+            <Link className="logo" href="/" aria-label="Optivian home">
+              <Image src="/brand/optivian-lockup-dark.svg" alt="" width={164} height={28} unoptimized />
+            </Link>
+            <p>{SITE.description}</p>
+            <div className="foot-actions">
+              <Btn href="/changelog/" variant="ghost" small>
+                Read the changelog
+              </Btn>
+              <Btn href="/changelog/feed.xml" variant="ghost" small>
+                Changelog RSS
+              </Btn>
+            </div>
+          </div>
+          <nav className="foot-cols foot-cols-6" aria-label="Footer">
+            {COLS.map((col) => (
+              <div key={col.title}>
+                <h2>{col.title}</h2>
+                {col.links.map((l) => (
+                  <A key={l.href} href={l.href}>
+                    {l.label}
+                  </A>
+                ))}
+              </div>
+            ))}
+          </nav>
         </div>
-        <div>
-          <h6>Infrastructure</h6>
-          <ul>
-            <li><Link href="/infrastructure/#regions">Regions</Link></li>
-            <li><Link href="/infrastructure/">Architecture</Link></li>
-            <li><Link href="/security/">Security</Link></li>
-            <li><Link href="/sla/">SLA</Link></li>
-          </ul>
+        <div className="foot-base">
+          <span>© {new Date().getFullYear()} {LEGAL.name}. Optivian is its brand name.</span>
+          <FieldHud />
+          <FieldLeader />
+          <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>
         </div>
-        <div>
-          <h6>Resources</h6>
-          <ul>
-            <li><Link href="/docs/">Docs</Link></li>
-            <li><Link href="/changelog/">Changelog</Link></li>
-            <li><Link href="/blog/">Blog</Link></li>
-            <li><a href={SITE.statusUrl}>Status</a></li>
-          </ul>
-        </div>
-        <div>
-          <h6>Company</h6>
-          <ul>
-            <li><Link href="/about/">About</Link></li>
-            <li><Link href="/terms/">Terms</Link></li>
-            <li><Link href="/privacy/">Privacy</Link></li>
-            <li><Link href="/dpa/">DPA</Link></li>
-            <li><Link href="/acceptable-use/">Acceptable use</Link></li>
-          </ul>
-        </div>
-        <div className="legal mono">
-          <span>© {new Date().getFullYear()} Optivian</span>
-          <a href={SITE.statusUrl}>Status page →</a>
+      </div>
+      <div className="foot-art" aria-hidden="true">
+        <FootField />
+        <FieldBanner />
+        <div className="foot-word">
+          <Image src="/brand/optivian-wordmark-footer.svg" alt="" width={4203} height={1010} unoptimized />
         </div>
       </div>
     </footer>

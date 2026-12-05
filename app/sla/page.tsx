@@ -3,6 +3,7 @@ import { DocHero, DocLayout, DocSection } from "@/components/page-parts";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/sla/" },
   title: "Service Level Agreement",
   description: "Optivian uptime targets and service credit table by plan.",
 };

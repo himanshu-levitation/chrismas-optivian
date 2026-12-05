@@ -10,13 +10,19 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "audit:links": "node scripts/audit-links.mjs",
-    "verify": "pnpm typecheck && pnpm lint && pnpm build && pnpm audit:links"
+    "audit:links": "node scripts/audit-site.mjs",
+    "verify": "pnpm typecheck && pnpm lint && pnpm build && pnpm audit:site",
+    "preview": "pnpm build && wrangler dev",
+    "deploy": "pnpm build && wrangler deploy",
+    "audit:site": "node scripts/audit-site.mjs",
+    "audit:facts": "node scripts/audit-site.mjs --facts",
+    "verify:release": "pnpm typecheck && pnpm lint && pnpm build && pnpm audit:facts"
   },
   "dependencies": {
     "next": "16.2.6",
+    "posthog-js": "1.446.0",
     "react": "19.2.0",
     "react-dom": "19.2.0"
   },
@@ -29,6 +35,7 @@
     "eslint-config-next": "16.2.6",
     "postcss": "8.5.1",
     "tailwindcss": "4.3.0",
-    "typescript": "5.7.3"
+    "typescript": "5.7.3",
+    "wrangler": "4.136.2"
   }
 }

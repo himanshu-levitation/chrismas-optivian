@@ -33,6 +33,7 @@ export default function AgentsPage() {
       <PageHero
         eyebrow="Agents"
         variant="agents"
+        backdrop="ribbon"
         title={<>Agents that act, <b>not assistants that suggest.</b></>}
         lede="Each project gets an operator that reads the same logs and metrics you would, and has permission to fix what it finds."
         stage={<LatencyChart />}

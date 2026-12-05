@@ -3,6 +3,7 @@ import { DocHero, DocLayout, DocSection } from "@/components/page-parts";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/terms/" },
   title: "Terms of Service",
   description: "The terms governing your use of the Optivian platform.",
 };
@@ -10,8 +11,8 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <DocHero eyebrow="Legal" meta={[["Updated", "2026-05-09"], ["Applies to", "All plans"]]} title={<>Terms of Service</>} lede="These terms describe what we promise to you and what we ask of you. They apply when you use Optivian, whether on a free trial or a paid plan." />
-      <DocLayout updated="2026-05-09" toc={[
+      <DocHero eyebrow="Legal" meta={[["Updated", "2026-11-16"], ["Applies to", "All plans"]]} title={<>Terms of Service</>} lede="These terms describe what we promise to you and what we ask of you. They apply when you use Optivian, whether on a free trial or a paid plan." />
+      <DocLayout updated="2026-11-16" toc={[
         { id: "agreement", label: "1. The agreement" },
         { id: "account", label: "2. Your account" },
         { id: "subscription", label: "3. Subscriptions & payment" },
@@ -31,7 +32,8 @@ export default function Page() {
       <DocSection id="agreement" title="1. The agreement">
         <p>
           These Terms of Service (the &ldquo;Terms&rdquo;) form a binding agreement between you
-          (&ldquo;Customer&rdquo;) and Optivian Technologies Pvt. Ltd. (&ldquo;Optivian&rdquo;,
+          (&ldquo;Customer&rdquo;) and Levitation Infotech LLP, which operates the Service under
+          the brand name Optivian (&ldquo;Optivian&rdquo;,
           &ldquo;we&rdquo;, &ldquo;us&rdquo;) for your use of the Optivian platform (the
           &ldquo;Service&rdquo;). By creating an account, deploying a project, or otherwise
           using the Service, you agree to these Terms.
@@ -207,7 +209,7 @@ export default function Page() {
       <DocSection id="law" title="13. Governing law">
         <p>
           These Terms are governed by the laws of India. Any dispute will be resolved by the
-          courts of Bengaluru, Karnataka, India, except that either party may seek injunctive
+          courts of Noida (Gautam Buddh Nagar), Uttar Pradesh, India, except that either party may seek injunctive
           relief in any court of competent jurisdiction to protect its intellectual property.
         </p>
         <p>

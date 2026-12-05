@@ -1,0 +1,30 @@
+# Optivian
+
+> One platform for your whole backend: compute, database, cache, queue, storage and monitoring, deployed with one git push.
+
+Optivian is a managed, multi-tenant deployment platform. You push code (a Dockerfile, a Compose file, a prebuilt image or a static site) and Optivian builds it, runs it behind TLS on a live URL, and provides the backend services it needs in the same project.
+
+## Start here
+- [Docs](https://optivian.cloud/docs/): quickstart, deploys, environment variables, domains, logs and the CLI
+- [Platform](https://optivian.cloud/platform/): the six services and the status of each
+- [Pricing](https://optivian.cloud/pricing/): plans, limits and billing promises
+- [Security](https://optivian.cloud/security/): what is guaranteed
+
+## Deploy guides
+- [Next.js](https://optivian.cloud/deploy/nextjs/)
+- [Node.js](https://optivian.cloud/deploy/node/)
+- [Python (FastAPI, Django, Flask)](https://optivian.cloud/deploy/python/)
+- [Any Dockerfile](https://optivian.cloud/deploy/dockerfile/)
+- [Docker Compose](https://optivian.cloud/deploy/docker-compose/)
+- [Static site](https://optivian.cloud/deploy/static-site/)
+- [From an AI agent (Claude Code plugin, MCP)](https://optivian.cloud/deploy/claude-code/)
+
+## For agents
+- Hosted MCP server: https://api.optivian.cloud/mcp (sign in and approve access in the browser)
+- Claude Code plugin marketplace: https://api.optivian.cloud/claude-code/marketplace.json
+- CLI: `npm install -g @optivian/cli`, then `optivian login` and `optivian up --wait`
+
+## More
+- [Changelog](https://optivian.cloud/changelog/)
+- [Compare](https://optivian.cloud/compare/)
+- [Contact](https://optivian.cloud/contact/)

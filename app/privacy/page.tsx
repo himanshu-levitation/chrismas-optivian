@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { DocHero, DocLayout, DocSection } from "@/components/page-parts";
-import { SITE } from "@/lib/site";
+import { LEGAL, SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/privacy/" },
   title: "Privacy Policy",
   description: "How Optivian collects, uses, stores, and protects personal data. GDPR-compliant for EU customers, DPDPA-compliant for Indian customers.",
 };
@@ -10,8 +11,8 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <DocHero eyebrow="Legal" meta={[["Updated", "2026-05-09"], ["Questions", <a key="Questions" href={`mailto:${SITE.privacyEmail}`}>{SITE.privacyEmail}</a>]]} title={<>Privacy Policy</>} lede="What we collect, how we use it, who we share it with, and the rights you have over your personal data." />
-      <DocLayout updated="2026-05-09" toc={[
+      <DocHero eyebrow="Legal" meta={[["Updated", "2026-11-16"], ["Questions", <a key="Questions" href={`mailto:${SITE.privacyEmail}`}>{SITE.privacyEmail}</a>]]} title={<>Privacy Policy</>} lede="What we collect, how we use it, who we share it with, and the rights you have over your personal data." />
+      <DocLayout updated="2026-11-16" toc={[
         { id: "scope", label: "1. Scope" },
         { id: "what-we-collect", label: "2. What we collect" },
         { id: "how-we-use", label: "3. How we use it" },
@@ -27,7 +28,8 @@ export default function Page() {
       ]}>
       <DocSection id="scope" title="1. Scope">
         <p>
-          This Privacy Policy explains how Optivian Technologies Pvt. Ltd. (&ldquo;Optivian&rdquo;)
+          This Privacy Policy explains how Levitation Infotech LLP, which operates under the
+          brand name Optivian (&ldquo;Optivian&rdquo;),
           handles personal data when you visit our website, sign up for an account, or use
           the Service. It applies globally and is designed to comply with the EU GDPR, the UK
           GDPR, and India&apos;s Digital Personal Data Protection Act 2023 (DPDPA).
@@ -67,7 +69,7 @@ export default function Page() {
             including any attachments.
           </li>
           <li>
-            <strong>Cookies & similar:</strong> this website sets no tracking or advertising cookies. The dashboard uses essential cookies to keep you signed in.
+            <strong>Cookies & similar:</strong> this website sets no tracking or advertising cookies and stores nothing in your browser. Our analytics tool keeps a visit identifier in page memory only, which disappears when you close the tab, and records how pages are used (including anonymised session recordings with every form field hidden) so we can improve the site. The dashboard uses essential cookies to keep you signed in, and stores a first-party analytics identifier in your browser so we can see how the product is used and fix what gets in your way. Form inputs, secrets, logs and terminal output are never recorded.
           </li>
         </ul>
       </DocSection>
@@ -197,6 +199,15 @@ export default function Page() {
             {SITE.privacyEmail}
           </a>
           .
+        </p>
+        <p>
+          Data Controller: {LEGAL.name}
+          <br />
+          LLPIN: {LEGAL.llpin}
+          <br />
+          GSTIN: {LEGAL.gstin}
+          <br />
+          Registered Address: {LEGAL.street}, {LEGAL.city}, {LEGAL.region}, {LEGAL.country} - {LEGAL.postalCode}
         </p>
       </DocSection>
           </DocLayout>

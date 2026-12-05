@@ -1,23 +1,14 @@
-import { FlatCompat } from "@eslint/eslintrc";
-import path from "path";
-import { fileURLToPath } from "url";
+import nextVitals from "eslint-config-next/core-web-vitals";
+import nextTs from "eslint-config-next/typescript";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
-const compat = new FlatCompat({
-  baseDirectory: __dirname,
-});
-
+// eslint-config-next 16 ships flat configs, so no FlatCompat shim is needed.
 const eslintConfig = [
-  { ignores: ["Archive/**"] },
-  ...compat.extends("next/core-web-vitals", "next/typescript"),
+  { ignores: ["Archive/**", "design/**", "out/**", ".next/**", ".wrangler/**", "next-env.d.ts"] },
+  ...nextVitals,
+  ...nextTs,
   {
     rules: {
-      "@typescript-eslint/no-unused-vars": [
-        "error",
-        { argsIgnorePattern: "^_", varsIgnorePattern: "^_" },
-      ],
+      "@typescript-eslint/no-unused-vars": ["error", { argsIgnorePattern: "^_", varsIgnorePattern: "^_" }],
     },
   },
 ];

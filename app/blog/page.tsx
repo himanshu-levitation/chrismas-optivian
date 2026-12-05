@@ -1,31 +1,49 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import Dither from "@/components/dither";
-import { DocHero, FinalCta } from "@/components/page-parts";
+import { Btn, PageHero, Related, Section } from "@/components/ui";
+import { POSTS } from "@/lib/content";
+import { meta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Blog",
-  description: "Announcements and engineering notes from the Optivian team.",
-};
+export const metadata = meta({
+  title: "Blog: notes on building backends with fewer vendors",
+  description: "Notes from the Optivian team on vendor sprawl, predictable billing and what it takes to run a whole backend on one platform.",
+  path: "/blog/",
+});
 
-export default function BlogPage() {
+const fmtDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+
+export default function Blog() {
   return (
     <>
-      <DocHero eyebrow="Blog" title={<>Notes from <b>the platform team.</b></>} lede="Announcements, engineering write-ups and what we learned running it." meta={[["Posts", "1"], ["Latest", "Weekly brief"]]} />
-      <main id="main"><section className="s doc-wrap after-doc-hero">
-        <div className="wrap">
-          <Link href="/blog/weekly-performance-brief/" className="post-card rv">
-            <div className="img"><Dither variant="post" id="dither2" /></div>
-            <div className="txt">
-              <span className="tag" style={{ alignSelf: "flex-start" }}>Announcement</span>
-              <h3>Introducing the weekly performance brief</h3>
-              <p>The agent now writes a Monday report for every project: p95 changes, cost drift, incidents and what it fixed on its own.</p>
-              <span className="mono muted">Read the post →</span>
-            </div>
-          </Link>
+      <PageHero crumbs={[{ label: "Blog" }]} title={["Notes on building", "with fewer vendors."]} lede="How we think about backends, billing and the joins between services.">
+        <div className="hero-ctas">
+          <Btn href="/blog/feed.xml" variant="ghost">
+            Subscribe by RSS
+          </Btn>
         </div>
-      </section></main>
-      <FinalCta />
+      </PageHero>
+      <main id="main">
+        <Section>
+          <div className="rows">
+            {POSTS.map((p) => (
+              <Link key={p.slug} href={`/blog/${p.slug}/`} className="row-link">
+                <time dateTime={p.date}>{fmtDate(p.date)}</time>
+                <div>
+                  <h2>{p.title}</h2>
+                  <p>{p.description}</p>
+                </div>
+                <span className="go">{p.minutes} min read</span>
+              </Link>
+            ))}
+          </div>
+        </Section>
+        <Related
+          links={[
+            { href: "/changelog/", title: "Changelog", body: "What shipped, with dates." },
+            { href: "/platform/", title: "The platform", body: "Six services in one project." },
+            { href: "/about/", title: "About", body: "Why Optivian exists." },
+          ]}
+        />
+      </main>
     </>
   );
 }

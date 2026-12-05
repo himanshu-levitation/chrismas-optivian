@@ -1,0 +1,7 @@
+# Pages from the previous site. 301 so old links and search results still land somewhere useful.
+/agents /platform/monitoring/ 301
+/agents/ /platform/monitoring/ 301
+/infrastructure /platform/ 301
+/infrastructure/ /platform/ 301
+/blog/weekly-performance-brief /blog/ 301
+/blog/weekly-performance-brief/ /blog/ 301

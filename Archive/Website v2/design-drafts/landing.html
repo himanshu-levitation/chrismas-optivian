@@ -1,0 +1,893 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optivian: your whole backend, one platform</title>
+<meta name="description" content="One platform for your whole backend: compute, database, cache, queue, storage and monitoring, deployed with one git push.">
+<link rel="icon" href="../public/brand/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#131413;
+  --page:#FFFFFF;
+  --mist:#F1F1EF;
+  --mist-2:#E6E6E3;
+  --quiet:#9A9B97;
+  --body:#5B5C59;
+  --night:#0E0F0F;
+  --night-2:#191A1A;
+  --night-3:#242525;
+  --night-line:#2E2F2F;
+  --night-body:#A4A5A1;
+  --signal:#FFF200;
+  --ok:#59D98A;
+  --sans:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --wrap:2200px;
+  --gutter:44px;
+  --frame:12px;
+  --ease:cubic-bezier(.65,0,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+code,pre{font-family:var(--mono)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+.dark :focus-visible{outline-color:#fff}
+
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gutter)}
+.h{font-weight:500;letter-spacing:-.045em;line-height:1.02}
+.h .q{color:var(--quiet)}
+.dark .h .q{color:#6C6D6A}
+.sub{font-size:18px;line-height:1.5;color:var(--body);max-width:32em}
+.dark .sub{color:var(--night-body)}
+.sub code{font-size:.86em;color:var(--ink);background:var(--mist-2);padding:.14em .45em;border-radius:6px}
+
+/* Chapters: rounded panels that alternate light and dark */
+.chapter{margin:var(--frame);border-radius:28px;padding-block:128px}
+.chapter-mist{background:var(--mist)}
+.chapter-plain{background:var(--page);padding-block:116px}
+.dark{background:var(--night);color:#F4F4F1}
+
+/* Button: the logo mark lives in a tile and glances at where you are going */
+.btn{display:inline-flex;align-items:center;gap:14px;padding:5px 22px 5px 5px;min-height:52px;border-radius:16px;background:var(--ink);color:#fff;font-weight:500;font-size:16px;white-space:nowrap;transition:background-color .2s}
+.btn:hover{background:#2A2B2A}
+.btn .mark{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--signal);color:var(--ink);flex:none}
+.btn .mark svg{width:20px;height:20px}
+.mark .pupil{transition:transform .22s var(--ease)}
+.btn:hover .pupil{transform:translateX(1px)}
+.btn-light{background:#fff;color:var(--ink)}
+.btn-light:hover{background:#E9E9E6}
+.btn-ghost{padding:0 20px;background:transparent;color:inherit;box-shadow:inset 0 0 0 1px rgba(19,20,19,.18)}
+.btn-ghost:hover{background:rgba(19,20,19,.05)}
+.dark .btn-ghost{box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.dark .btn-ghost:hover{background:rgba(255,255,255,.07)}
+.btn-sm{min-height:44px;font-size:15px;border-radius:14px;gap:11px;padding-right:18px}
+.btn-sm .mark{width:34px;height:34px;border-radius:10px}
+.btn-sm .mark svg{width:16px;height:16px}
+
+.pill{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:500;letter-spacing:0;white-space:nowrap}
+.pill-ga{background:var(--ink);color:#fff}
+.pill-beta{box-shadow:inset 0 0 0 1px currentColor}
+.pill-coming{box-shadow:none;border:1px dashed currentColor;color:var(--body)}
+.dark .pill-ga,.card-night .pill-ga,.board[data-state="one"] .pill-ga{background:#fff;color:var(--ink)}
+.dark .pill-coming,.board[data-state="one"] .pill-coming{color:var(--night-body)}
+
+.needs-fact{font:500 .8em/1.4 var(--mono);background:var(--signal);color:var(--ink);padding:.15em .5em;border-radius:6px}
+
+/* Floating nav */
+.nav{position:sticky;top:20px;z-index:40;height:0}
+.nav-in{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:calc(var(--wrap) + 2 * var(--frame));margin-inline:auto;padding-inline:calc(var(--frame) + 20px)}
+.nav-pill{display:flex;align-items:center;gap:6px;height:54px;padding:0 10px 0 20px;border-radius:999px;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);box-shadow:0 0 0 1px rgba(19,20,19,.07),0 10px 30px rgba(19,20,19,.06)}
+.logo{display:block;margin-right:14px}
+.logo svg{height:20px;width:auto}
+.nav-pill a.lnk{padding:8px 13px;border-radius:999px;font-size:15px;color:var(--body);transition:color .15s,background-color .15s}
+.nav-pill a.lnk:hover{color:var(--ink);background:var(--mist)}
+.nav-right{display:flex;align-items:center;gap:8px}
+.nav-right .signin{display:inline-flex;align-items:center;height:54px;padding:0 20px;border-radius:999px;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);box-shadow:0 0 0 1px rgba(19,20,19,.07),0 10px 30px rgba(19,20,19,.06);font-size:15px;color:var(--ink)}
+.nav .btn{box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+.short{display:none}
+
+/* Hero */
+.hero{padding-block:176px 96px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:72px;align-items:center}
+.hero h1{font-size:clamp(46px,6.3vw,92px);margin-bottom:28px}
+.hero h1 span{display:block}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.cmd{display:inline-flex;flex-wrap:wrap;gap:4px 16px;margin-top:40px;padding:13px 18px;border-radius:14px;background:var(--ink);color:#EDEDEA;font:400 13.5px/1.5 var(--mono)}
+.cmd b{font-weight:400;color:var(--quiet)}
+.cmd .out{color:var(--ok)}
+.hero-foot{margin-top:88px;padding-top:26px;border-top:1px solid rgba(19,20,19,.09);display:flex;flex-wrap:wrap;gap:8px 36px;font-size:15px;color:var(--body)}
+.hero-foot b{font-weight:500;color:var(--ink)}
+
+/* The board: six vendors, then one block */
+.board-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.toggle{display:inline-flex;padding:4px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px rgba(19,20,19,.07)}
+.toggle button{appearance:none;border:0;background:transparent;color:var(--body);font:500 14px/1 var(--sans);padding:10px 16px;border-radius:999px;cursor:pointer;transition:background-color .2s,color .2s}
+.toggle button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.board-hint{font-size:14px;color:var(--body)}
+.tiles{--gap:14px;--pad:10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));aspect-ratio:3/2;gap:var(--gap);padding:var(--pad);border-radius:26px;overflow:hidden;background:transparent;transition:gap .7s var(--ease),padding .7s var(--ease),background-color .3s .45s}
+.tile{display:flex;flex-direction:column;justify-content:space-between;min-width:0;padding:16px;border-radius:18px;background:#fff;transform:translate(var(--dx,0),var(--dy,0));transition:transform .7s var(--ease),border-radius .5s .2s,background-color .3s .45s,color .3s .45s}
+.tile:nth-child(1){--dx:-4px;--dy:5px}
+.tile:nth-child(2){--dx:3px;--dy:-6px}
+.tile:nth-child(3){--dx:5px;--dy:4px}
+.tile:nth-child(4){--dx:4px;--dy:-3px}
+.tile:nth-child(5){--dx:-5px;--dy:6px}
+.tile:nth-child(6){--dx:-3px;--dy:-5px}
+.swap{display:grid}
+.swap>*{grid-area:1/1;transition:opacity .25s .45s}
+.swap .o{opacity:0}
+.swap-base{align-items:end}
+.swap-base .o{justify-self:start}
+.tile .name{font-weight:500;font-size:17px;line-height:1.2;letter-spacing:-.02em}
+.tile .note{font-size:13px;line-height:1.3;color:var(--body)}
+.board[data-state="one"] .tiles{--gap:1px;--pad:0px;background:var(--night-line)}
+.board[data-state="one"] .tile{transform:none;border-radius:0;background:var(--night);color:#F4F4F1}
+.board[data-state="one"] .swap .v{opacity:0}
+.board[data-state="one"] .swap .o{opacity:1}
+.tally{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.tally>div{padding:16px 18px 18px;border-radius:18px;background:#fff}
+.tally .num{font-size:56px;font-weight:500;letter-spacing:-.05em;line-height:1}
+.tally .what{margin-top:6px;font-size:14px;color:var(--body)}
+
+/* Product chapter */
+.reveal{font-size:clamp(32px,4.5vw,66px);max-width:17em}
+.reveal .w{color:#4B4C4A;transition:color .25s}
+.reveal .w.on{color:#F4F4F1}
+.signs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 72px;margin-top:56px;max-width:1000px;color:var(--night-body);font-size:18px}
+.signs li{position:relative;padding-left:26px}
+.signs li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;background:#6C6D6A}
+
+.shot{margin-top:104px;border-radius:22px;background:#0B0B0A;box-shadow:0 0 0 1px var(--night-line),0 40px 120px rgba(0,0,0,.5);overflow:hidden;display:grid;grid-template-columns:216px minmax(0,1fr);font-size:14px;color:#EDEDEA}
+.shot-side{padding:20px 14px;border-right:1px solid #1F201F;display:flex;flex-direction:column;gap:2px}
+.shot-org{display:flex;align-items:center;gap:10px;padding:4px 8px 18px;font-weight:500}
+.shot-org .mark{color:#F4F3EE}
+.shot-org .mark svg{width:18px;height:18px}
+.shot-org .mark .pupil{fill:var(--signal)}
+.shot-side span.it{padding:8px 10px;color:#8E8F8B}
+.shot-side span.it.on{background:#1A1B1A;color:#F4F4F1}
+.shot-main{padding:26px 30px 30px;min-width:0}
+.shot-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.shot-head h3{font-size:24px;font-weight:500;letter-spacing:-.03em}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ok)}
+.live::before{content:"";width:7px;height:7px;background:var(--ok)}
+.shot-tabs{display:flex;gap:24px;margin-top:22px;border-bottom:1px solid #1F201F;color:#8E8F8B;overflow:hidden}
+.shot-tabs span{padding-bottom:12px;white-space:nowrap}
+.shot-tabs span.on{color:#F4F4F1;box-shadow:inset 0 -2px 0 var(--signal)}
+.shot-cols{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px;margin-top:26px}
+.shot-label{font-size:12.5px;color:#8E8F8B;margin-bottom:12px}
+.svc-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:13px 14px;background:#141514;margin-bottom:6px}
+.svc-row b{font-weight:500}
+.svc-row small{grid-column:1;font-size:12.5px;color:#8E8F8B}
+.svc-row .live{grid-column:2;grid-row:1/3;align-self:center}
+.tl{font:400 12.5px/1.5 var(--mono)}
+.tl li{display:grid;grid-template-columns:72px 78px minmax(0,1fr);gap:12px;padding:10px 12px;border-bottom:1px solid #1A1B1A;color:#B9BAB5}
+.tl time{color:#6C6D6A}
+.tl .src{color:#8E8F8B}
+.tl li.alert{background:rgba(255,242,0,.07);color:#F4F4F1}
+.tl li.alert .src{color:var(--signal)}
+.shot-note{margin-top:14px;font-size:13px;color:#6C6D6A;text-align:right}
+
+.after{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:72px;align-items:end;margin-top:88px}
+.after h2{font-size:clamp(34px,4.6vw,64px)}
+.after .sub{margin-top:14px}
+
+/* Services */
+.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:72px;align-items:end;margin-bottom:56px}
+.head h2{font-size:clamp(36px,5vw,72px)}
+.cards{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
+.card{display:flex;flex-direction:column;gap:14px;min-height:300px;padding:26px;border-radius:24px;background:var(--mist)}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.card h3{font-size:30px;font-weight:500;letter-spacing:-.04em;line-height:1.1}
+.card .job{font-size:17px;line-height:1.45;max-width:26em}
+.card .instead{margin-top:auto;font-size:14.5px;color:var(--body)}
+.card .instead b{font-weight:500;color:var(--ink)}
+.c-compute{grid-column:span 6}
+.c-db,.c-cache,.c-queue,.c-storage{grid-column:span 3}
+.c-mon{grid-column:span 6}
+.card-night{background:var(--night);color:#F4F4F1}
+.card-night .instead{color:var(--night-body)}
+.card-night .instead b{color:#F4F4F1}
+.card-white{background:#fff;box-shadow:inset 0 0 0 1px var(--mist-2)}
+.card-dashed{background:transparent;border:1.5px dashed #C9CAC6}
+.card-dashed .job{color:var(--body)}
+.card-term{margin-top:4px;padding:16px 18px;border-radius:14px;background:var(--night-2);font:400 13px/1.8 var(--mono);color:#D8D9D4;overflow-x:auto}
+.card-term pre{margin:0;font:inherit}
+.card-term .p{color:#6C6D6A}
+.card-term .g{color:var(--ok)}
+.tells{display:flex;flex-wrap:wrap;gap:6px}
+.tells span{padding:5px 12px;border-radius:999px;background:#fff;font-size:14px}
+
+.safe{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:72px;margin-top:104px;padding-top:48px;border-top:1px solid var(--mist-2)}
+.safe h2{font-size:clamp(26px,2.6vw,36px);letter-spacing:-.035em;line-height:1.1}
+.safe ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 48px;color:var(--body)}
+.safe li{position:relative;padding-left:24px}
+.safe li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;background:var(--ink)}
+
+/* First push */
+.push{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:72px;align-items:start}
+.push h2{font-size:clamp(36px,4.6vw,64px);margin-bottom:40px}
+.term{position:sticky;top:104px;padding:28px 30px 32px;border-radius:24px;background:#000;box-shadow:0 0 0 1px var(--night-line);font:400 14px/1.95 var(--mono);color:#E4E5E0;overflow-x:auto}
+.term pre{margin:0;font:inherit}
+.term .p{color:#6C6D6A}
+.term .c{color:#6C6D6A}
+.term .g{color:var(--ok)}
+.steps{display:grid;gap:10px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);gap:18px;padding:24px 26px;border-radius:20px;background:var(--night-2)}
+.steps li::before{content:counter(s);font:400 15px/1.6 var(--mono);color:#6C6D6A}
+.steps h3{font-size:20px;font-weight:500;letter-spacing:-.025em;line-height:1.3}
+.steps p{margin-top:6px;color:var(--night-body);font-size:16px}
+.steps code{font-size:.86em;color:#F4F4F1;background:var(--night-3);padding:.14em .45em;border-radius:6px}
+.push-note{margin-top:22px;padding-left:80px;color:var(--night-body);font-size:16px}
+
+/* Billing */
+.bill{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center}
+.bill h2{font-size:clamp(36px,5vw,72px)}
+.bill .sub{margin-top:22px}
+.bill .btn{margin-top:36px}
+.slip{padding:10px 32px 14px;border-radius:26px;background:#fff}
+.slip-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:22px 0 20px;font-weight:500}
+.slip-head span:last-child{font-size:14px;font-weight:400;color:var(--body)}
+.slip dl>div{display:flex;align-items:baseline;gap:12px;padding:18px 0;border-top:1px solid var(--mist-2)}
+.slip dt{font-size:18px;letter-spacing:-.01em}
+.slip .dots{flex:1;min-width:16px;border-bottom:1.5px dotted #CFCFCB;transform:translateY(-4px)}
+.slip dd{font-size:16px;color:var(--body);text-align:right}
+
+/* FAQ */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:72px;align-items:start}
+.faq h2{font-size:clamp(36px,4.6vw,64px)}
+.faq-list{display:grid;gap:8px}
+.faq details{border-radius:20px;background:var(--mist);transition:background-color .2s}
+.faq details[open]{background:var(--ink);color:#F4F4F1}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:22px 26px;font-weight:500;font-size:19px;letter-spacing:-.02em;line-height:1.3;cursor:pointer;list-style:none;border-radius:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:14px;height:14px;background:
+  linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,
+  linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat}
+.faq details[open] summary::after{background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat}
+.faq details p{padding:0 64px 26px 26px;color:var(--night-body);max-width:40em}
+
+/* Close and footer share the last dark chapter */
+.close{position:relative;overflow:hidden;padding-block:128px 0}
+.chapter.close{padding-bottom:0}
+.close-row{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:40px}
+.close h2{font-size:clamp(44px,7.4vw,112px);line-height:.98}
+.close h2 span{display:block}
+
+
+/* Board v2: each tile has a vendor face and an Optivian face */
+.tile{display:grid;padding:0;justify-content:stretch}
+.face{grid-area:1/1;display:flex;flex-direction:column;justify-content:space-between;min-width:0;padding:16px;transition:opacity .25s .45s}
+.face-o{opacity:0}
+.board[data-state="one"] .face-v{opacity:0}
+.board[data-state="one"] .face-o{opacity:1}
+.face-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.glyph{display:block;width:24px;height:24px;color:#454644;transition:color .4s}
+.glyph .lit{fill:var(--signal);opacity:0;transition:opacity .4s}
+.board[data-state="one"] .glyph{color:#F4F4F1;transition-delay:calc(.85s + var(--i) * .14s)}
+.board[data-state="one"] .glyph .lit{opacity:1;transition-delay:calc(.95s + var(--i) * .14s)}
+.board[data-state="one"] .tile.soon .glyph{color:#6C6D6A}
+.board[data-state="one"] .tile.soon .glyph .lit{opacity:0}
+.board[data-state="one"] .tile.soon .name{color:var(--night-body)}
+.face-o .line{margin-top:5px;font-size:13.5px;line-height:1.3;color:var(--night-body)}
+.board-hint.swap{justify-items:end;text-align:right}
+.tally{gap:0;border-radius:18px;background:#fff;overflow:hidden}
+.tally>div{display:flex;align-items:baseline;gap:10px;padding:15px 18px 16px;border-radius:0;background:none}
+.tally>div+div{box-shadow:inset 1px 0 0 var(--mist-2)}
+.tally .num{font-size:32px}
+.tally .what{margin-top:0}
+
+
+/* Full-screen hero with a pixel landscape drawn behind it */
+.hero{position:relative;overflow:hidden;display:flex;min-height:calc(100vh - 2 * var(--frame));min-height:calc(100svh - 2 * var(--frame));padding-block:140px 0}
+.hero .wrap{position:relative;z-index:1;display:flex;flex-direction:column;flex:1;width:100%}
+.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,540px);align-items:start}
+.tiles{aspect-ratio:2/1}
+.hero h1{font-size:clamp(44px,4.9vw,104px)}
+.terrain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-foot{margin-top:auto;padding:250px 0 38px;border-top:0;color:rgba(255,255,255,.7)}
+.hero-foot b{color:#fff}
+
+
+/* Footer */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.foot{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:72px;margin-top:128px;padding-top:56px;border-top:1px solid var(--night-line)}
+.foot-brand .logo svg{height:28px}
+.foot-brand p{margin-top:22px;max-width:27em;color:var(--night-body)}
+.sub-form{display:flex;align-items:center;gap:6px;max-width:440px;margin-top:28px;padding:5px;border-radius:18px;background:var(--night-2);box-shadow:inset 0 0 0 1px var(--night-line);transition:box-shadow .2s}
+.sub-form:focus-within{box-shadow:inset 0 0 0 1px #F4F4F1}
+.sub-form input{flex:1;min-width:0;height:44px;padding:0 14px;border:0;outline:0;background:transparent;color:#F4F4F1;font:400 16px var(--sans)}
+.sub-form input::placeholder{color:#6C6D6A}
+.sub-form .btn{border:0;cursor:pointer;font-family:var(--sans)}
+.foot-brand .fine{margin-top:12px;font-size:14px;color:#6C6D6A}
+.foot-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 32px}
+.foot-cols h3{margin-bottom:16px;font-size:14px;font-weight:400;color:#6C6D6A}
+.foot-cols a{display:block;width:fit-content;padding:6px 0;font-size:16px;color:#D9DAD5;transition:color .15s}
+.foot-cols a:hover{color:#fff}
+.foot-base{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:96px;font-size:14px;color:#8A8B87}
+.foot-base a:hover{color:#fff}
+.foot-art{position:relative;margin-top:36px}
+.foot-art canvas{position:absolute;left:0;right:0;bottom:0;width:100%;height:190%;pointer-events:none}
+.foot-word{position:relative;margin-inline:var(--gutter);aspect-ratio:4267/585;overflow:hidden}
+.foot-word svg{width:100%;height:auto}
+.foot-word svg path{fill:#F4F3EE}
+
+@media (max-width:1020px){
+  :root{--gutter:28px}
+  .chapter{padding-block:88px}
+  .hero{padding-block:136px 0}
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .tiles{aspect-ratio:3/2}
+  .hero-grid,.after,.head,.push,.bill,.faq,.safe{grid-template-columns:minmax(0,1fr);gap:40px}
+  .hero h1{font-size:clamp(46px,10.5vw,88px)}
+  .hero-foot{padding-top:280px}
+  .nav-pill a.lnk{display:none}
+  .nav-pill{padding-right:8px}
+  .logo{margin-right:12px}
+  .shot{grid-template-columns:minmax(0,1fr);margin-top:72px}
+  .shot-side{display:none}
+  .c-compute,.c-mon{grid-column:span 12}
+  .c-db,.c-cache,.c-queue,.c-storage{grid-column:span 6}
+  .card{min-height:240px}
+  .term{position:static}
+  .safe{margin-top:72px}
+  .close{padding-block:96px 0}
+  .foot{grid-template-columns:minmax(0,1fr);gap:56px;margin-top:88px}
+}
+@media (max-width:620px){
+  :root{--gutter:20px;--frame:8px}
+  body{font-size:16px}
+  .chapter{border-radius:22px;padding-block:72px}
+  .hero{padding-block:116px 0}
+  .hero-foot{padding:230px 0 28px;font-size:14px;gap:6px 20px}
+  .nav{top:14px}
+  .nav-in{padding-inline:calc(var(--frame) + 8px)}
+  .nav-pill,.nav-right .signin{height:48px}
+  .nav-right .signin{display:none}
+  .long{display:none}.short{display:inline}
+  .sub{font-size:17px}
+  .board-hint{display:none}
+  .tiles{--gap:8px;--pad:6px;aspect-ratio:1/1;border-radius:20px}
+  .tile{border-radius:14px}
+  .face{padding:10px}
+  .face-o .line{display:none}
+  .glyph{width:18px;height:18px}
+  .tile .name{font-size:14.5px}
+  .tile .note{font-size:11.5px}
+  .tile .pill{height:20px;padding:0 7px;font-size:11px}
+  .tally .num{font-size:24px}
+  .tally>div{flex-direction:column;gap:2px;padding:10px 12px 12px}
+  .tally .what{font-size:12.5px}
+  .signs,.safe ul{grid-template-columns:minmax(0,1fr)}
+  .signs{font-size:17px;margin-top:40px}
+  .shot{border-radius:16px}
+  .shot-main{padding:18px 16px 20px}
+  .shot-cols{grid-template-columns:minmax(0,1fr)}
+  .tl li{grid-template-columns:62px minmax(0,1fr)}
+  .tl .src{display:none}
+  .c-db,.c-cache,.c-queue,.c-storage{grid-column:span 12}
+  .card{min-height:0;padding:22px;border-radius:20px}
+  .card .instead{margin-top:10px}
+  .term{padding:20px;font-size:12px;border-radius:18px}
+  .steps li{grid-template-columns:22px minmax(0,1fr);gap:12px;padding:20px}
+  .push-note{padding-left:0}
+  .slip{padding:6px 20px 10px;border-radius:20px}
+  .slip dl>div{flex-wrap:wrap}
+  .slip .dots{display:none}
+  .slip dd{margin-left:auto}
+  .faq summary{padding:18px 20px;font-size:17px}
+  .faq details p{padding:0 20px 22px}
+  .close .btn{width:100%}
+  .sub-form .btn{width:auto}
+  .foot-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .foot-base{margin-top:64px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none !important}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <div class="nav-pill">
+      <a class="logo" href="/" aria-label="Optivian home"><svg role="img" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5544 949"><g shape-rendering="crispEdges"><rect x="271.143" y="0" width="135.571" height="135.571" fill="#0A0B0D"/><rect x="406.714" y="0" width="135.571" height="135.571" fill="#0A0B0D"/><rect x="542.286" y="0" width="135.571" height="135.571" fill="#0A0B0D"/><rect x="135.571" y="135.571" width="135.571" height="135.571" fill="#0A0B0D"/><rect x="271.143" y="135.571" width="135.571" height="135.571" fill="#0A0B0D"/><rect x="406.714" y="135.571" width="135.571" height="135.571" fill="#0A0B0D"/><rect x="542.286" y="135.571" width="135.571" height="135.571" fill="#0A0B0D"/><rect x="677.857" y="135.571" width="135.571" height="135.571" fill="#0A0B0D"/><rect x="0" y="271.143" width="135.571" height="135.571" fill="#0A0B0D"/><rect x="135.571" y="271.143" width="135.571" height="135.571" fill="#0A0B0D"/><rect x="677.857" y="271.143" width="135.571" height="135.571" fill="#0A0B0D"/><rect x="813.429" y="271.143" width="135.571" height="135.571" fill="#0A0B0D"/><rect x="0" y="406.714" width="135.571" height="135.571" fill="#0A0B0D"/><rect x="135.571" y="406.714" width="135.571" height="135.571" fill="#0A0B0D"/><rect x="677.857" y="406.714" width="135.571" height="135.571" fill="#0A0B0D"/><rect x="813.429" y="406.714" width="135.571" height="135.571" fill="#0A0B0D"/><rect x="0" y="542.286" width="135.571" height="135.571" fill="#0A0B0D"/><rect x="135.571" y="542.286" width="135.571" height="135.571" fill="#0A0B0D"/><rect x="677.857" y="542.286" width="135.571" height="135.571" fill="#0A0B0D"/><rect x="813.429" y="542.286" width="135.571" height="135.571" fill="#0A0B0D"/><rect x="135.571" y="677.857" width="135.571" height="135.571" fill="#0A0B0D"/><rect x="271.143" y="677.857" width="135.571" height="135.571" fill="#0A0B0D"/><rect x="406.714" y="677.857" width="135.571" height="135.571" fill="#0A0B0D"/><rect x="542.286" y="677.857" width="135.571" height="135.571" fill="#0A0B0D"/><rect x="677.857" y="677.857" width="135.571" height="135.571" fill="#0A0B0D"/><rect x="271.143" y="813.429" width="135.571" height="135.571" fill="#0A0B0D"/><rect x="406.714" y="813.429" width="135.571" height="135.571" fill="#0A0B0D"/><rect x="542.286" y="813.429" width="135.571" height="135.571" fill="#0A0B0D"/><rect x="406.714" y="406.714" width="135.571" height="135.571" fill="#D9C800"/></g><path transform="translate(1277.5 109.5)" fill="#0A0B0D" d="M432.25 749.5Q332.75 749.5 259.5 714.875Q186.25 680.25 138.0 623.625Q89.75 567.0 66.125 501.25Q42.5 435.5 42.5 374.0V352.0Q42.5 284.0 67.0 217.625Q91.5 151.25 140.75 97.125Q190 43 262.75 10.75Q335.5 -21.5 432.25 -21.5Q528.25 -21.5 601.0 10.75Q673.75 43.0 723.0 97.125Q772.25 151.25 797.125 217.625Q822 284 822 352V374Q822.0 435.5 798.0 501.25Q774 567 725.75 623.625Q677.5 680.25 604.25 714.875Q531.0 749.5 432.25 749.5ZM432.25 596.5Q484.25 596.5 525.625 578.5Q567.0 560.5 596.25 528.375Q625.5 496.25 640.75 454.25Q656.0 412.25 656 364Q656.0 312.75 640.375 270.25Q624.75 227.75 595.5 196.625Q566.25 165.5 524.875 148.5Q483.5 131.5 432.25 131.5Q380.25 131.5 338.875 148.5Q297.5 165.5 268.25 196.625Q239.0 227.75 223.75 270.25Q208.5 312.75 208.5 364.0Q208.5 412.25 223.75 454.25Q239.0 496.25 268.25 528.375Q297.5 560.5 338.875 578.5Q380.25 596.5 432.25 596.5ZM901.5 930.0V182.5H1028.5V418.75L1012.0 418.25Q1015.5 336.0 1045.5 279.625Q1075.5 223.25 1126.5 194.625Q1177.5 166.0 1242.0 166Q1299.25 166.0 1345.625 186.875Q1392.0 207.75 1425.25 245.375Q1458.5 283.0 1476.125 333.75Q1493.75 384.5 1493.75 444.25V466.75Q1493.75 526.5 1477.0 577.625Q1460.25 628.75 1427.625 667.125Q1395.0 705.5 1348.25 726.75Q1301.5 748.0 1242.25 748.0Q1180.0 748 1130.25 722.625Q1080.5 697.25 1050.625 644.625Q1020.75 592.0 1018.0 510.75L1062.0 571.25V930ZM1197.25 614.5Q1237.75 614.5 1268.375 594.25Q1299.0 574 1316.125 537.875Q1333.25 501.75 1333.25 455.5Q1333.25 408.25 1316.125 373.375Q1299.0 338.5 1268.75 319.0Q1238.5 299.5 1197.25 299.5Q1160.5 299.5 1128.875 316.125Q1097.25 332.75 1077.625 364.625Q1058.0 396.5 1058.0 441.5V478.5Q1058.0 521.5 1078.5 551.875Q1099.0 582.25 1131.0 598.375Q1163.0 614.5 1197.25 614.5ZM1818.75 737.5Q1736.25 737.5 1685.25 716.75Q1634.25 696.0 1610.375 647.375Q1586.5 598.75 1586.5 515.75L1587.25 34.0H1736.25L1735.5 522.5Q1735.5 561.0 1756.0 581.5Q1776.5 602.0 1815.0 602H1895.5V737.5ZM1503.5 299.5V182.5H1895.5V299.5ZM1994.5 730.0V182.5H2155.0V730ZM1921.5 300.5V182.5H2155.0V300.5ZM2057.125 128.0Q2012.0 128 1990.5 104.625Q1969.0 81.25 1969.0 44.75Q1969.0 8.25 1990.5892857142858 -15.125Q2012.1785714285713 -38.5 2056.75 -38.5Q2102.25 -38.5 2123.375 -15.125Q2144.5 8.25 2144.5 44.75Q2144.5 81.25 2123.375 104.625Q2102.25 128.0 2057.125 128.0ZM2374.0 730 2210.0 182.5H2374.5L2529.25 730.0ZM2423.5 730.0V597.0H2585.25V730.0ZM2483.0 730 2615.5 182.5H2769.5L2628.0 730ZM2855.5 730.0V182.5H3016.0V730ZM2782.5 300.5V182.5H3016.0V300.5ZM2918.125 128.0Q2873.0 128 2851.5 104.625Q2830.0 81.25 2830.0 44.75Q2830.0 8.25 2851.589285714286 -15.125Q2873.1785714285716 -38.5 2917.75 -38.5Q2963.25 -38.5 2984.375 -15.125Q3005.5 8.25 3005.5 44.75Q3005.5 81.25 2984.375 104.625Q2963.25 128.0 2918.125 128.0ZM3459.75 730.0V568.5H3433.25V392.5Q3433.25 350.25 3413.0 329.375Q3392.75 308.5 3349.0 308.5Q3327.0 308.5 3291.0 309.5Q3255.0 310.5 3216.75 312.25Q3178.5 314.0 3147.5 316.0V181.0Q3171.0 179 3201.875 177.125Q3232.75 175.25 3265.875 174.375Q3299.0 173.5 3327.5 173.5Q3411.75 173.5 3469.375 197.125Q3527.0 220.75 3556.875 269.25Q3586.75 317.75 3586.75 394.25V730.0ZM3284.75 744.0Q3226.25 744.0 3181.625 723.125Q3137.0 702.25 3112.0 662.875Q3087.0 623.5 3087.0 568.5Q3087.0 507.75 3118.125 469.375Q3149.25 431.0 3205.0 412.625Q3260.75 394.25 3334.25 394.25H3450.75V482.75H3333.25Q3291.0 482.75 3268.25 503.625Q3245.5 524.5 3245.5 558.75Q3245.5 592.25 3268.25 612.875Q3291.0 633.5 3333.25 633.5Q3359.75 633.5 3381.375 624.0Q3403.0 614.5 3417.125 591.375Q3431.25 568.25 3433.25 527.5L3471.25 567.0Q3466.25 624.0 3443.75 663.25Q3421.25 702.5 3381.75 723.25Q3342.25 744.0 3284.75 744.0ZM3687.5 730.0V182.5H3814.5V417.5H3805.5Q3805.5 333.25 3827.375 277.25Q3849.25 221.25 3892.875 193.125Q3936.5 165.0 3999.75 165.0H4006.75Q4102.5 165.0 4153.25 227.625Q4204.0 290.25 4204.0 416.75V730H4043.5V408.0Q4043.5 364.0 4017.875 336.25Q3992.25 308.5 3947.75 308.5Q3902.75 308.5 3875.375 336.625Q3848.0 364.75 3848.0 411V730Z"/></svg></a>
+      <a class="lnk" href="/platform/">Platform</a>
+      <a class="lnk" href="/pricing/">Pricing</a>
+      <a class="lnk" href="/docs/">Docs</a>
+      <a class="lnk" href="/changelog/">Changelog</a>
+    </div>
+    <div class="nav-right">
+      <a class="signin" href="https://app.optivian.cloud/login">Sign in</a>
+      <a class="btn btn-sm" href="https://app.optivian.cloud/signup"><span class="mark" aria-hidden="true"></span><span class="long">Deploy your first app</span><span class="short">Deploy</span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="chapter chapter-mist hero">
+  <canvas class="terrain" id="terrain" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <h1 class="h"><span class="q">Your whole backend.</span><span>One platform.</span></h1>
+        <p class="sub">Compute, database, cache, queue, storage and monitoring behind one <code>git push</code>. Stop wiring six vendors together on every project.</p>
+        <div class="hero-ctas">
+          <a class="btn" href="https://app.optivian.cloud/signup"><span class="mark" aria-hidden="true"></span>Deploy your first app</a>
+          <a class="btn btn-ghost" href="/docs/">Read the docs</a>
+        </div>
+        <div class="cmd" aria-label="Example: deploying the current folder from a terminal">
+          <span><b>$</b> optivian up --wait</span>
+          <span class="out">Deployed checkout-api.</span>
+        </div>
+      </div>
+
+      <div class="board" data-state="six" id="board">
+        <div class="board-bar">
+          <div class="toggle" role="group" aria-label="Compare the two setups">
+            <button type="button" data-set="six" aria-pressed="true">The bolt-on stack</button>
+            <button type="button" data-set="one" aria-pressed="false">Optivian</button>
+          </div>
+          <span class="board-hint swap"><span class="v">Six signups before you ship.</span><span class="o">One project. Ship today.</span></span>
+        </div>
+        <ul class="tiles">
+          <li class="tile" style="--i:0">
+            <div class="face face-v"><span class="name">Hosting vendor</span><span class="note">own login, own bill</span></div>
+            <div class="face face-o">
+              <div class="face-top"><span class="glyph" data-g="compute" aria-hidden="true"></span><span class="pill pill-ga">GA</span></div>
+              <div><span class="name">Compute</span><p class="line">Live URL, TLS, rollback</p></div>
+            </div>
+          </li>
+          <li class="tile" style="--i:1">
+            <div class="face face-v"><span class="name">Postgres vendor</span><span class="note">own login, own bill</span></div>
+            <div class="face face-o">
+              <div class="face-top"><span class="glyph" data-g="database" aria-hidden="true"></span><span class="pill pill-ga">GA</span></div>
+              <div><span class="name">Database</span><p class="line">Postgres next to your app</p></div>
+            </div>
+          </li>
+          <li class="tile" style="--i:2">
+            <div class="face face-v"><span class="name">Redis vendor</span><span class="note">own login, own bill</span></div>
+            <div class="face face-o">
+              <div class="face-top"><span class="glyph" data-g="cache" aria-hidden="true"></span><span class="pill pill-ga">GA</span></div>
+              <div><span class="name">Cache</span><p class="line">Redis, ready to use</p></div>
+            </div>
+          </li>
+          <li class="tile soon" style="--i:3">
+            <div class="face face-v"><span class="name">Queue vendor</span><span class="note">own login, own bill</span></div>
+            <div class="face face-o">
+              <div class="face-top"><span class="glyph" data-g="queue" aria-hidden="true"></span><span class="pill pill-coming">Coming</span></div>
+              <div><span class="name">Queue</span><p class="line">Workers for long jobs</p></div>
+            </div>
+          </li>
+          <li class="tile" style="--i:4">
+            <div class="face face-v"><span class="name">Storage vendor</span><span class="note">own login, own bill</span></div>
+            <div class="face face-o">
+              <div class="face-top"><span class="glyph" data-g="storage" aria-hidden="true"></span><span class="pill pill-beta">Beta</span></div>
+              <div><span class="name">Storage</span><p class="line">S3-compatible files</p></div>
+            </div>
+          </li>
+          <li class="tile" style="--i:5">
+            <div class="face face-v"><span class="name">Monitoring vendor</span><span class="note">own login, own bill</span></div>
+            <div class="face face-o">
+              <div class="face-top"><span class="glyph" data-g="monitoring" aria-hidden="true"></span><span class="pill pill-beta">Beta</span></div>
+              <div><span class="name">Monitoring</span><p class="line">Alerts nobody configured</p></div>
+            </div>
+          </li>
+        </ul>
+        <div class="tally" aria-live="polite">
+          <div><div class="num swap"><span class="v">6</span><span class="o" aria-hidden="true">1</span></div><div class="what swap"><span class="v">dashboards</span><span class="o" aria-hidden="true">dashboard</span></div></div>
+          <div><div class="num swap"><span class="v">6</span><span class="o" aria-hidden="true">1</span></div><div class="what swap"><span class="v">bills</span><span class="o" aria-hidden="true">bill</span></div></div>
+          <div><div class="num swap"><span class="v">6</span><span class="o" aria-hidden="true">1</span></div><div class="what swap"><span class="v">status pages</span><span class="o" aria-hidden="true">status page</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="hero-foot"><span>Deploys what you already have:</span><b>Dockerfile</b><b>Compose file</b><b>Prebuilt image</b><b>Static site</b></p>
+  </div>
+</section>
+
+<section class="chapter dark" id="product">
+  <div class="wrap">
+    <h2 class="h reveal" id="reveal">Your stack doesn't break inside a service. It breaks at the seams between them.</h2>
+    <ul class="signs">
+      <li>You have more API keys than engineers.</li>
+      <li>Your infrastructure doc is a list of logins.</li>
+      <li>During an outage you check four status pages before you check your own code.</li>
+      <li>Adding a queue means a new signup, a new SDK, new keys and a new dashboard.</li>
+    </ul>
+
+    <div class="shot" role="img" aria-label="Illustration of an Optivian project: its services on the left and one timeline of events from all of them on the right">
+      <div class="shot-side" aria-hidden="true">
+        <div class="shot-org"><span class="mark"></span>acme</div>
+        <span class="it on">Projects</span>
+        <span class="it">Databases</span>
+        <span class="it">Domains</span>
+        <span class="it">Servers</span>
+        <span class="it">Billing</span>
+        <span class="it">Team</span>
+        <span class="it">Settings</span>
+      </div>
+      <div class="shot-main" aria-hidden="true">
+        <div class="shot-head"><h3>checkout-api</h3><span class="live">Live</span></div>
+        <div class="shot-tabs"><span class="on">Overview</span><span>Deployments</span><span>Logs</span><span>Metrics</span><span>Settings</span></div>
+        <div class="shot-cols">
+          <div>
+            <div class="shot-label">Services</div>
+            <div class="svc-row"><b>web</b><small>Compute</small><span class="live">Running</span></div>
+            <div class="svc-row"><b>postgres</b><small>Database</small><span class="live">Running</span></div>
+            <div class="svc-row"><b>redis</b><small>Cache</small><span class="live">Running</span></div>
+            <div class="svc-row"><b>uploads</b><small>Storage</small><span class="live">Running</span></div>
+          </div>
+          <div>
+            <div class="shot-label">Timeline, all services</div>
+            <ul class="tl">
+              <li><time>02:04:11</time><span class="src">web</span><span>deploy started: fix nav</span></li>
+              <li><time>02:04:58</time><span class="src">web</span><span>deployed, health checks passing</span></li>
+              <li><time>02:06:30</time><span class="src">postgres</span><span>connections 41 of 100</span></li>
+              <li class="alert"><time>02:07:02</time><span class="src">alert</span><span>web is slower than its baseline</span></li>
+              <li><time>02:07:40</time><span class="src">redis</span><span>memory at 71%</span></li>
+              <li><time>02:08:15</time><span class="src">web</span><span>rolled back to previous release</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="shot-note">Illustrative project view</p>
+
+    <div class="after">
+      <h2 class="h"><span class="q">At 2 a.m.,</span> you open one tab.</h2>
+      <div>
+        <span class="pill pill-beta">Beta</span>
+        <p class="sub">Logs and metrics for every service sit on one timeline. You are told when your app is down, slow, erroring, out of memory or out of disk, without writing a single alert rule.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter chapter-plain" id="included">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="h"><span class="q">Six services.</span> One project.</h2>
+      <p class="sub">Each one does a job you are paying a separate vendor for today. Every label is a status you can hold us to.</p>
+    </div>
+
+    <div class="cards">
+      <article class="card card-night c-compute">
+        <div class="card-top"><h3>Compute</h3><span class="pill pill-ga">GA</span></div>
+        <p class="job">Any Docker app becomes a live URL with TLS, a domain, logs and rollback.</p>
+        <div class="card-term"><pre><span class="p">$</span> optivian up --wait
+<span class="g">Deployed checkout-api.</span></pre></div>
+        <p class="instead"><b>Instead of</b> a hosting platform</p>
+      </article>
+      <article class="card card-white c-db">
+        <div class="card-top"><h3>Database</h3><span class="pill pill-ga">GA</span></div>
+        <p class="job">Postgres, provisioned next to your app. MySQL, MariaDB and MongoDB too.</p>
+        <p class="instead"><b>Instead of</b> a hosted database vendor</p>
+      </article>
+      <article class="card c-cache">
+        <div class="card-top"><h3>Cache</h3><span class="pill pill-ga">GA</span></div>
+        <p class="job">Redis, provisioned in the same project as the app that uses it.</p>
+        <p class="instead"><b>Instead of</b> a hosted Redis vendor</p>
+      </article>
+      <article class="card card-dashed c-queue">
+        <div class="card-top"><h3>Queue</h3><span class="pill pill-coming">Coming</span></div>
+        <p class="job">Redis plus a worker process you declare, for long-running jobs with no HTTP route.</p>
+        <p class="instead"><b>Instead of</b> a queue service</p>
+      </article>
+      <article class="card card-white c-storage">
+        <div class="card-top"><h3>Storage</h3><span class="pill pill-beta">Beta</span></div>
+        <p class="job">S3-compatible object storage for uploads and files.</p>
+        <p class="instead"><b>Instead of</b> a bucket on another cloud</p>
+      </article>
+      <article class="card c-mon">
+        <div class="card-top"><h3>Monitoring</h3><span class="pill pill-beta">Beta</span></div>
+        <p class="job">Logs, metrics and alerts nobody had to configure. You hear about it when your app is:</p>
+        <div class="tells"><span>down</span><span>slow</span><span>erroring</span><span>out of memory</span><span>out of disk</span></div>
+        <p class="instead"><b>Instead of</b> an error tracker and a metrics tool</p>
+      </article>
+    </div>
+
+    <div class="safe" id="security">
+      <h2 class="h">Hardened before you configure anything.</h2>
+      <ul>
+        <li>Your app runs isolated from every other customer's.</li>
+        <li>Secrets are encrypted at rest, scoped to your app alone, and never appear in logs.</li>
+        <li>TLS is enforced. Nothing is public unless you publish it.</li>
+        <li>Containers run as non-root, with resource limits.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="chapter dark" id="first-push">
+  <div class="wrap push">
+    <div class="term" role="img" aria-label="Terminal: install the CLI, sign in, deploy the current folder">
+<pre><span class="p">$</span> npm install -g @optivian/cli
+
+<span class="p">$</span> optivian login          <span class="c"># opens your browser</span>
+<span class="g">Signed in.</span>
+
+<span class="p">$</span> optivian up --wait      <span class="c"># deploys this folder</span>
+<span class="g">Deployed checkout-api.</span></pre>
+    </div>
+    <div>
+      <h2 class="h"><span class="q">Your first push</span> takes three commands.</h2>
+      <ol class="steps">
+        <li><div><h3>Install the CLI</h3><p>One global package: <code>@optivian/cli</code>.</p></div></li>
+        <li><div><h3>Sign in</h3><p>Your browser opens with a one-time code. Approve it and the terminal is signed in.</p></div></li>
+        <li><div><h3>Deploy the folder you are in</h3><p>A Dockerfile at the top, or a static site, is all it needs. No commit required.</p></div></li>
+      </ol>
+      <p class="push-note">Prefer Git? Connect a GitHub repo and every push to it builds and deploys.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chapter chapter-mist" id="billing">
+  <div class="wrap bill">
+    <div>
+      <h2 class="h"><span class="q">You know November's bill</span> in October.</h2>
+      <p class="sub">You set a ceiling. We check it before any charge, and tell you the amount before money moves.</p>
+      <a class="btn btn-ghost" href="/pricing/">See pricing</a>
+    </div>
+    <div class="slip">
+      <div class="slip-head"><span>What you are billed for</span><span>every plan</span></div>
+      <dl>
+        <div><dt>Egress</dt><span class="dots" aria-hidden="true"></span><dd>not billed</dd></div>
+        <div><dt>Seats on your team</dt><span class="dots" aria-hidden="true"></span><dd>not billed</dd></div>
+        <div><dt>Monthly ceiling</dt><span class="dots" aria-hidden="true"></span><dd>set by you</dd></div>
+        <div><dt>Notice</dt><span class="dots" aria-hidden="true"></span><dd>before every debit</dd></div>
+        <div><dt>Your rates</dt><span class="dots" aria-hidden="true"></span><dd>fixed until renewal</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="chapter chapter-plain" id="faq">
+  <div class="wrap faq">
+    <h2 class="h"><span class="q">The questions</span> you should be asking.</h2>
+    <div class="faq-list">
+      <details open>
+        <summary>Isn't putting everything on one vendor riskier?</summary>
+        <p>Not when you can leave. There is no proprietary runtime and no custom framework: your Dockerfile and your Postgres dump work anywhere. While you stay, your app runs isolated from every other customer's, and your secrets are encrypted and scoped to your app alone.</p>
+      </details>
+      <details>
+        <summary>Am I locked in?</summary>
+        <p>No. Your app is a standard container and your database is real Postgres. Take the Dockerfile and a dump, and run them wherever you like.</p>
+      </details>
+      <details>
+        <summary>Is your database as good as a specialist's?</summary>
+        <p>It is real Postgres, provisioned in the same project as your app. A standard dump and restore works in both directions. MySQL, MariaDB and MongoDB are available too.</p>
+      </details>
+      <details>
+        <summary>What happens if I exceed my plan?</summary>
+        <p>Nothing is charged above the ceiling you set. We check the ceiling before any charge and send a notice before every debit. If a bill would go over, we talk to you first.</p>
+      </details>
+      <details>
+        <summary>Where is my data?</summary>
+        <p>On servers Optivian operates, in the region you choose. <span class="needs-fact">[NEEDS FACT: region list]</span></p>
+      </details>
+      <details>
+        <summary>Can I bring my existing app?</summary>
+        <p>Yes. If it has a Dockerfile, a compose file or a prebuilt image, or it is a static site, it deploys as it is. There is no framework to adopt.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="chapter dark close">
+  <div class="wrap">
+    <div class="close-row">
+      <h2 class="h"><span class="q">Ship faster.</span><span>On one secure cloud.</span></h2>
+      <a class="btn btn-light" href="https://app.optivian.cloud/signup"><span class="mark" aria-hidden="true"></span>Deploy your first app</a>
+    </div>
+    <div class="foot">
+      <div class="foot-brand">
+        <a class="logo" href="/" aria-label="Optivian home"><svg role="img" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5544 949"><g shape-rendering="crispEdges"><rect x="271.143" y="0" width="135.571" height="135.571" fill="#F4F3EE"/><rect x="406.714" y="0" width="135.571" height="135.571" fill="#F4F3EE"/><rect x="542.286" y="0" width="135.571" height="135.571" fill="#F4F3EE"/><rect x="135.571" y="135.571" width="135.571" height="135.571" fill="#F4F3EE"/><rect x="271.143" y="135.571" width="135.571" height="135.571" fill="#F4F3EE"/><rect x="406.714" y="135.571" width="135.571" height="135.571" fill="#F4F3EE"/><rect x="542.286" y="135.571" width="135.571" height="135.571" fill="#F4F3EE"/><rect x="677.857" y="135.571" width="135.571" height="135.571" fill="#F4F3EE"/><rect x="0" y="271.143" width="135.571" height="135.571" fill="#F4F3EE"/><rect x="135.571" y="271.143" width="135.571" height="135.571" fill="#F4F3EE"/><rect x="677.857" y="271.143" width="135.571" height="135.571" fill="#F4F3EE"/><rect x="813.429" y="271.143" width="135.571" height="135.571" fill="#F4F3EE"/><rect x="0" y="406.714" width="135.571" height="135.571" fill="#F4F3EE"/><rect x="135.571" y="406.714" width="135.571" height="135.571" fill="#F4F3EE"/><rect x="677.857" y="406.714" width="135.571" height="135.571" fill="#F4F3EE"/><rect x="813.429" y="406.714" width="135.571" height="135.571" fill="#F4F3EE"/><rect x="0" y="542.286" width="135.571" height="135.571" fill="#F4F3EE"/><rect x="135.571" y="542.286" width="135.571" height="135.571" fill="#F4F3EE"/><rect x="677.857" y="542.286" width="135.571" height="135.571" fill="#F4F3EE"/><rect x="813.429" y="542.286" width="135.571" height="135.571" fill="#F4F3EE"/><rect x="135.571" y="677.857" width="135.571" height="135.571" fill="#F4F3EE"/><rect x="271.143" y="677.857" width="135.571" height="135.571" fill="#F4F3EE"/><rect x="406.714" y="677.857" width="135.571" height="135.571" fill="#F4F3EE"/><rect x="542.286" y="677.857" width="135.571" height="135.571" fill="#F4F3EE"/><rect x="677.857" y="677.857" width="135.571" height="135.571" fill="#F4F3EE"/><rect x="271.143" y="813.429" width="135.571" height="135.571" fill="#F4F3EE"/><rect x="406.714" y="813.429" width="135.571" height="135.571" fill="#F4F3EE"/><rect x="542.286" y="813.429" width="135.571" height="135.571" fill="#F4F3EE"/><rect x="406.714" y="406.714" width="135.571" height="135.571" fill="#FFF200"/></g><path transform="translate(1277.5 109.5)" fill="#F4F3EE" d="M432.25 749.5Q332.75 749.5 259.5 714.875Q186.25 680.25 138.0 623.625Q89.75 567.0 66.125 501.25Q42.5 435.5 42.5 374.0V352.0Q42.5 284.0 67.0 217.625Q91.5 151.25 140.75 97.125Q190 43 262.75 10.75Q335.5 -21.5 432.25 -21.5Q528.25 -21.5 601.0 10.75Q673.75 43.0 723.0 97.125Q772.25 151.25 797.125 217.625Q822 284 822 352V374Q822.0 435.5 798.0 501.25Q774 567 725.75 623.625Q677.5 680.25 604.25 714.875Q531.0 749.5 432.25 749.5ZM432.25 596.5Q484.25 596.5 525.625 578.5Q567.0 560.5 596.25 528.375Q625.5 496.25 640.75 454.25Q656.0 412.25 656 364Q656.0 312.75 640.375 270.25Q624.75 227.75 595.5 196.625Q566.25 165.5 524.875 148.5Q483.5 131.5 432.25 131.5Q380.25 131.5 338.875 148.5Q297.5 165.5 268.25 196.625Q239.0 227.75 223.75 270.25Q208.5 312.75 208.5 364.0Q208.5 412.25 223.75 454.25Q239.0 496.25 268.25 528.375Q297.5 560.5 338.875 578.5Q380.25 596.5 432.25 596.5ZM901.5 930.0V182.5H1028.5V418.75L1012.0 418.25Q1015.5 336.0 1045.5 279.625Q1075.5 223.25 1126.5 194.625Q1177.5 166.0 1242.0 166Q1299.25 166.0 1345.625 186.875Q1392.0 207.75 1425.25 245.375Q1458.5 283.0 1476.125 333.75Q1493.75 384.5 1493.75 444.25V466.75Q1493.75 526.5 1477.0 577.625Q1460.25 628.75 1427.625 667.125Q1395.0 705.5 1348.25 726.75Q1301.5 748.0 1242.25 748.0Q1180.0 748 1130.25 722.625Q1080.5 697.25 1050.625 644.625Q1020.75 592.0 1018.0 510.75L1062.0 571.25V930ZM1197.25 614.5Q1237.75 614.5 1268.375 594.25Q1299.0 574 1316.125 537.875Q1333.25 501.75 1333.25 455.5Q1333.25 408.25 1316.125 373.375Q1299.0 338.5 1268.75 319.0Q1238.5 299.5 1197.25 299.5Q1160.5 299.5 1128.875 316.125Q1097.25 332.75 1077.625 364.625Q1058.0 396.5 1058.0 441.5V478.5Q1058.0 521.5 1078.5 551.875Q1099.0 582.25 1131.0 598.375Q1163.0 614.5 1197.25 614.5ZM1818.75 737.5Q1736.25 737.5 1685.25 716.75Q1634.25 696.0 1610.375 647.375Q1586.5 598.75 1586.5 515.75L1587.25 34.0H1736.25L1735.5 522.5Q1735.5 561.0 1756.0 581.5Q1776.5 602.0 1815.0 602H1895.5V737.5ZM1503.5 299.5V182.5H1895.5V299.5ZM1994.5 730.0V182.5H2155.0V730ZM1921.5 300.5V182.5H2155.0V300.5ZM2057.125 128.0Q2012.0 128 1990.5 104.625Q1969.0 81.25 1969.0 44.75Q1969.0 8.25 1990.5892857142858 -15.125Q2012.1785714285713 -38.5 2056.75 -38.5Q2102.25 -38.5 2123.375 -15.125Q2144.5 8.25 2144.5 44.75Q2144.5 81.25 2123.375 104.625Q2102.25 128.0 2057.125 128.0ZM2374.0 730 2210.0 182.5H2374.5L2529.25 730.0ZM2423.5 730.0V597.0H2585.25V730.0ZM2483.0 730 2615.5 182.5H2769.5L2628.0 730ZM2855.5 730.0V182.5H3016.0V730ZM2782.5 300.5V182.5H3016.0V300.5ZM2918.125 128.0Q2873.0 128 2851.5 104.625Q2830.0 81.25 2830.0 44.75Q2830.0 8.25 2851.589285714286 -15.125Q2873.1785714285716 -38.5 2917.75 -38.5Q2963.25 -38.5 2984.375 -15.125Q3005.5 8.25 3005.5 44.75Q3005.5 81.25 2984.375 104.625Q2963.25 128.0 2918.125 128.0ZM3459.75 730.0V568.5H3433.25V392.5Q3433.25 350.25 3413.0 329.375Q3392.75 308.5 3349.0 308.5Q3327.0 308.5 3291.0 309.5Q3255.0 310.5 3216.75 312.25Q3178.5 314.0 3147.5 316.0V181.0Q3171.0 179 3201.875 177.125Q3232.75 175.25 3265.875 174.375Q3299.0 173.5 3327.5 173.5Q3411.75 173.5 3469.375 197.125Q3527.0 220.75 3556.875 269.25Q3586.75 317.75 3586.75 394.25V730.0ZM3284.75 744.0Q3226.25 744.0 3181.625 723.125Q3137.0 702.25 3112.0 662.875Q3087.0 623.5 3087.0 568.5Q3087.0 507.75 3118.125 469.375Q3149.25 431.0 3205.0 412.625Q3260.75 394.25 3334.25 394.25H3450.75V482.75H3333.25Q3291.0 482.75 3268.25 503.625Q3245.5 524.5 3245.5 558.75Q3245.5 592.25 3268.25 612.875Q3291.0 633.5 3333.25 633.5Q3359.75 633.5 3381.375 624.0Q3403.0 614.5 3417.125 591.375Q3431.25 568.25 3433.25 527.5L3471.25 567.0Q3466.25 624.0 3443.75 663.25Q3421.25 702.5 3381.75 723.25Q3342.25 744.0 3284.75 744.0ZM3687.5 730.0V182.5H3814.5V417.5H3805.5Q3805.5 333.25 3827.375 277.25Q3849.25 221.25 3892.875 193.125Q3936.5 165.0 3999.75 165.0H4006.75Q4102.5 165.0 4153.25 227.625Q4204.0 290.25 4204.0 416.75V730H4043.5V408.0Q4043.5 364.0 4017.875 336.25Q3992.25 308.5 3947.75 308.5Q3902.75 308.5 3875.375 336.625Q3848.0 364.75 3848.0 411V730Z"/></svg></a>
+        <p>One platform for your whole backend: compute, database, cache, queue, storage and monitoring, deployed with one git push.</p>
+        <form class="sub-form" action="/changelog/" method="get" onsubmit="return false">
+          <label class="sr" for="sub-email">Email address</label>
+          <input id="sub-email" type="email" name="email" placeholder="you@company.com" autocomplete="email" required>
+          <button class="btn btn-light btn-sm" type="submit"><span class="mark" aria-hidden="true"></span>Subscribe</button>
+        </form>
+        <p class="fine">The weekly changelog, by email. Nothing else.</p>
+      </div>
+      <nav class="foot-cols" aria-label="Footer">
+        <div><h3>Product</h3><a href="/platform/">Platform</a><a href="/templates/">Templates</a><a href="/pricing/">Pricing</a><a href="/changelog/">Changelog</a></div>
+        <div><h3>Resources</h3><a href="/docs/">Docs</a><a href="/blog/">Blog</a><a href="/security/">Security</a><a href="https://status.optivian.cloud">Status</a></div>
+        <div><h3>Company</h3><a href="/about/">About</a><a href="mailto:hello@optivian.cloud">Contact</a><a href="https://app.optivian.cloud/login">Sign in</a></div>
+        <div><h3>Legal</h3><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/acceptable-use/">Acceptable use</a><a href="/dpa/">DPA</a><a href="/sla/">SLA</a></div>
+      </nav>
+    </div>
+    <div class="foot-base"><span>© 2026 Optivian</span><a href="mailto:hello@optivian.cloud">hello@optivian.cloud</a></div>
+  </div>
+  <div class="foot-art" aria-hidden="true">
+    <canvas id="footland"></canvas>
+    <div class="foot-word"><svg aria-hidden="true" focusable="false" preserveAspectRatio="xMinYMin meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4267 730"><path fill="#F4F3EE" d="M432.25 749.5Q332.75 749.5 259.5 714.875Q186.25 680.25 138.0 623.625Q89.75 567.0 66.125 501.25Q42.5 435.5 42.5 374.0V352.0Q42.5 284.0 67.0 217.625Q91.5 151.25 140.75 97.125Q190 43 262.75 10.75Q335.5 -21.5 432.25 -21.5Q528.25 -21.5 601.0 10.75Q673.75 43.0 723.0 97.125Q772.25 151.25 797.125 217.625Q822 284 822 352V374Q822.0 435.5 798.0 501.25Q774 567 725.75 623.625Q677.5 680.25 604.25 714.875Q531.0 749.5 432.25 749.5ZM432.25 596.5Q484.25 596.5 525.625 578.5Q567.0 560.5 596.25 528.375Q625.5 496.25 640.75 454.25Q656.0 412.25 656 364Q656.0 312.75 640.375 270.25Q624.75 227.75 595.5 196.625Q566.25 165.5 524.875 148.5Q483.5 131.5 432.25 131.5Q380.25 131.5 338.875 148.5Q297.5 165.5 268.25 196.625Q239.0 227.75 223.75 270.25Q208.5 312.75 208.5 364.0Q208.5 412.25 223.75 454.25Q239.0 496.25 268.25 528.375Q297.5 560.5 338.875 578.5Q380.25 596.5 432.25 596.5ZM901.5 930.0V182.5H1028.5V418.75L1012.0 418.25Q1015.5 336.0 1045.5 279.625Q1075.5 223.25 1126.5 194.625Q1177.5 166.0 1242.0 166Q1299.25 166.0 1345.625 186.875Q1392.0 207.75 1425.25 245.375Q1458.5 283.0 1476.125 333.75Q1493.75 384.5 1493.75 444.25V466.75Q1493.75 526.5 1477.0 577.625Q1460.25 628.75 1427.625 667.125Q1395.0 705.5 1348.25 726.75Q1301.5 748.0 1242.25 748.0Q1180.0 748 1130.25 722.625Q1080.5 697.25 1050.625 644.625Q1020.75 592.0 1018.0 510.75L1062.0 571.25V930ZM1197.25 614.5Q1237.75 614.5 1268.375 594.25Q1299.0 574 1316.125 537.875Q1333.25 501.75 1333.25 455.5Q1333.25 408.25 1316.125 373.375Q1299.0 338.5 1268.75 319.0Q1238.5 299.5 1197.25 299.5Q1160.5 299.5 1128.875 316.125Q1097.25 332.75 1077.625 364.625Q1058.0 396.5 1058.0 441.5V478.5Q1058.0 521.5 1078.5 551.875Q1099.0 582.25 1131.0 598.375Q1163.0 614.5 1197.25 614.5ZM1818.75 737.5Q1736.25 737.5 1685.25 716.75Q1634.25 696.0 1610.375 647.375Q1586.5 598.75 1586.5 515.75L1587.25 34.0H1736.25L1735.5 522.5Q1735.5 561.0 1756.0 581.5Q1776.5 602.0 1815.0 602H1895.5V737.5ZM1503.5 299.5V182.5H1895.5V299.5ZM1994.5 730.0V182.5H2155.0V730ZM1921.5 300.5V182.5H2155.0V300.5ZM2057.125 128.0Q2012.0 128 1990.5 104.625Q1969.0 81.25 1969.0 44.75Q1969.0 8.25 1990.5892857142858 -15.125Q2012.1785714285713 -38.5 2056.75 -38.5Q2102.25 -38.5 2123.375 -15.125Q2144.5 8.25 2144.5 44.75Q2144.5 81.25 2123.375 104.625Q2102.25 128.0 2057.125 128.0ZM2374.0 730 2210.0 182.5H2374.5L2529.25 730.0ZM2423.5 730.0V597.0H2585.25V730.0ZM2483.0 730 2615.5 182.5H2769.5L2628.0 730ZM2855.5 730.0V182.5H3016.0V730ZM2782.5 300.5V182.5H3016.0V300.5ZM2918.125 128.0Q2873.0 128 2851.5 104.625Q2830.0 81.25 2830.0 44.75Q2830.0 8.25 2851.589285714286 -15.125Q2873.1785714285716 -38.5 2917.75 -38.5Q2963.25 -38.5 2984.375 -15.125Q3005.5 8.25 3005.5 44.75Q3005.5 81.25 2984.375 104.625Q2963.25 128.0 2918.125 128.0ZM3459.75 730.0V568.5H3433.25V392.5Q3433.25 350.25 3413.0 329.375Q3392.75 308.5 3349.0 308.5Q3327.0 308.5 3291.0 309.5Q3255.0 310.5 3216.75 312.25Q3178.5 314.0 3147.5 316.0V181.0Q3171.0 179 3201.875 177.125Q3232.75 175.25 3265.875 174.375Q3299.0 173.5 3327.5 173.5Q3411.75 173.5 3469.375 197.125Q3527.0 220.75 3556.875 269.25Q3586.75 317.75 3586.75 394.25V730.0ZM3284.75 744.0Q3226.25 744.0 3181.625 723.125Q3137.0 702.25 3112.0 662.875Q3087.0 623.5 3087.0 568.5Q3087.0 507.75 3118.125 469.375Q3149.25 431.0 3205.0 412.625Q3260.75 394.25 3334.25 394.25H3450.75V482.75H3333.25Q3291.0 482.75 3268.25 503.625Q3245.5 524.5 3245.5 558.75Q3245.5 592.25 3268.25 612.875Q3291.0 633.5 3333.25 633.5Q3359.75 633.5 3381.375 624.0Q3403.0 614.5 3417.125 591.375Q3431.25 568.25 3433.25 527.5L3471.25 567.0Q3466.25 624.0 3443.75 663.25Q3421.25 702.5 3381.75 723.25Q3342.25 744.0 3284.75 744.0ZM3687.5 730.0V182.5H3814.5V417.5H3805.5Q3805.5 333.25 3827.375 277.25Q3849.25 221.25 3892.875 193.125Q3936.5 165.0 3999.75 165.0H4006.75Q4102.5 165.0 4153.25 227.625Q4204.0 290.25 4204.0 416.75V730H4043.5V408.0Q4043.5 364.0 4017.875 336.25Q3992.25 308.5 3947.75 308.5Q3902.75 308.5 3875.375 336.625Q3848.0 364.75 3848.0 411V730Z"/></svg></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // The logo mark, drawn once and dropped into every .mark slot.
+  var RING = ['..XXX..', '.XXXXX.', 'XX...XX', 'XX...XX', 'XX...XX', '.XXXXX.', '..XXX..'];
+  var cells = '';
+  RING.forEach(function (row, y) {
+    row.split('').forEach(function (c, x) {
+      if (c === 'X') cells += '<rect x="' + x + '" y="' + y + '" width="1.02" height="1.02"/>';
+    });
+  });
+  var svg = '<svg viewBox="0 0 7 7" fill="currentColor" shape-rendering="crispEdges">' + cells +
+    '<rect class="pupil" x="3" y="3" width="1" height="1"/></svg>';
+  document.querySelectorAll('.mark').forEach(function (m) { m.innerHTML = svg; });
+
+  // Service glyphs, drawn on the same pixel grid as the logo. "o" marks the lit pixel.
+  var GLYPHS = {
+    compute:    ['XXXXX', 'X...X', 'X.o.X', 'X...X', 'XXXXX'],
+    database:   ['XXXXX', '.....', 'XXoXX', '.....', 'XXXXX'],
+    cache:      ['..XX.', '.XX..', 'XXoXX', '..XX.', '.XX..'],
+    queue:      ['.....', 'XX.X.', 'XX.oX', 'XX.X.', '.....'],
+    storage:    ['XX...', 'XXXXX', 'X...X', 'X.o.X', 'XXXXX'],
+    monitoring: ['....o', '..X.X', '..X.X', 'X.X.X', 'X.X.X']
+  };
+  document.querySelectorAll('.glyph').forEach(function (g) {
+    var rows = GLYPHS[g.dataset.g] || [], out = '';
+    rows.forEach(function (row, y) {
+      row.split('').forEach(function (c, x) {
+        if (c !== '.') out += '<rect' + (c === 'o' ? ' class="lit"' : '') + ' x="' + x + '" y="' + y + '" width="1.02" height="1.02"/>';
+      });
+    });
+    g.innerHTML = '<svg viewBox="0 0 5 5" width="100%" height="100%" fill="currentColor" shape-rendering="crispEdges">' + out + '</svg>';
+  });
+
+  // Hero landscape: dithered pixel hills with the Optivian mark keeping watch on top.
+  (function () {
+    var cv = document.getElementById('terrain');
+    if (!cv || !cv.getContext) return;
+    var ctx = cv.getContext('2d');
+    var B = [[0,32,8,40,2,34,10,42],[48,16,56,24,50,18,58,26],[12,44,4,36,14,46,6,38],[60,28,52,20,62,30,54,22],
+             [3,35,11,43,1,33,9,41],[51,19,59,27,49,17,57,25],[15,47,7,39,13,45,5,37],[63,31,55,23,61,29,53,21]];
+    function hash(n) { var s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); }
+    var INK = '#131413', SIGNAL = '#FFF200', look = 0;
+    function draw() {
+      var W = cv.clientWidth, H = cv.clientHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (!W || !H) return;
+      cv.width = W * dpr; cv.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var small = W < 700, c = small ? 4 : 5;
+      var cols = Math.ceil(W / c), rows = Math.ceil(H / c);
+      var base = small ? 120 : 140, peak = small ? 90 : Math.min(190, H * 0.18);
+      var cx = W * 0.5, spread = W * (small ? 0.34 : 0.22);
+      var m = small ? 1 : 2, size = 7 * m * c;
+      // When the layout stacks, the hill has to stay below the content above it.
+      var grid = document.querySelector('.hero-grid');
+      if (grid && W <= 1020) {
+        var room = H - (grid.getBoundingClientRect().bottom - cv.getBoundingClientRect().top) - 24;
+        var k = Math.min(1, room / (base + peak + size + 36));
+        base *= k; peak *= k;
+      }
+      function near(x) {
+        var g = Math.exp(-Math.pow((x - cx) / spread, 2));
+        return H - (base + peak * g + 22 * Math.sin(x / 190 + 1.3) + 10 * Math.sin(x / 61));
+      }
+      function far(x) { return H - (base + 90 + 50 * Math.sin(x / 420 + 4.1) + 28 * Math.sin(x / 170 + 0.6)); }
+
+      // glow behind the mark
+      var mx = Math.round((cx - size / 2) / c) * c;
+      var my = Math.round((near(cx) - size + c) / c) * c;
+      var glow = ctx.createRadialGradient(mx + size / 2, my + size / 2, 0, mx + size / 2, my + size / 2, small ? 150 : 260);
+      glow.addColorStop(0, 'rgba(255,242,0,.55)'); glow.addColorStop(0.45, 'rgba(255,242,0,.16)'); glow.addColorStop(1, 'rgba(255,242,0,0)');
+      ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+
+      // hills
+      for (var i = 0; i < cols; i++) {
+        var x = i * c + c / 2;
+        var blade = Math.floor(hash(i * 3.7) * 4) * c;           // uneven grass along the ridge
+        var eN = near(x) - blade, eF = far(x) - Math.floor(hash(i * 9.1) * 2) * c;
+        for (var j = Math.floor(Math.min(eN, eF) / c); j < rows; j++) {
+          var y = j * c + c / 2, d = 0;
+          if (y > eF) d = 0.16 + 0.2 * Math.min(1, (y - eF) / 160);
+          if (y > eN) d = 0.56 + 0.44 * Math.min(1, (y - eN) / 150);
+          d = Math.max(d, Math.min(1, (y - (H - 200)) / 80));
+          if (d * 64 > B[j & 7][i & 7]) {
+            var flower = y > eN && y < eN + 70 && y < H - 200 && hash(i * 13.3 + j * 7.9) > 0.985;
+            ctx.fillStyle = flower ? SIGNAL : INK;
+            ctx.fillRect(i * c, j * c, c, c);
+          }
+        }
+      }
+
+      // the mark
+      var RING = ['..XXX..', '.XXXXX.', 'XX...XX', 'XX...XX', 'XX...XX', '.XXXXX.', '..XXX..'];
+      var u = m * c;
+      ctx.fillStyle = '#F1F1EF'; ctx.fillRect(mx + 2 * u, my + 2 * u, 3 * u, 3 * u);
+      ctx.fillStyle = INK;
+      RING.forEach(function (row, ry) { for (var rx = 0; rx < 7; rx++) if (row[rx] === 'X') ctx.fillRect(mx + rx * u, my + ry * u, u, u); });
+      ctx.fillStyle = SIGNAL; ctx.fillRect(mx + (3 + look) * u, my + 3 * u, u, u);
+      ctx.fillStyle = INK; ctx.fillRect(mx + (3 + look) * u, my + 3 * u, u, u);
+      ctx.fillStyle = SIGNAL; ctx.fillRect(mx + (3 + look) * u + 1, my + 3 * u + 1, u - 2, u - 2);
+    }
+    var fc = document.getElementById('footland'), fx = fc && fc.getContext('2d');
+    function drawFoot() {
+      if (!fx) return;
+      var W = fc.clientWidth, H = fc.clientHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (!W || !H) return;
+      fc.width = W * dpr; fc.height = H * dpr;
+      fx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var c = W < 700 ? 4 : 5, cols = Math.ceil(W / c), rows = Math.ceil(H / c);
+      for (var i = 0; i < cols; i++) {
+        var x = i * c + c / 2;
+        var edge = H * 0.3 + H * 0.12 * Math.sin(x / 330 + 2.2) + H * 0.05 * Math.sin(x / 97) - Math.floor(hash(i * 5.3) * 3) * c;
+        for (var j = Math.max(0, Math.floor(edge / c)); j < rows; j++) {
+          var y = j * c + c / 2;
+          var d = 0.08 + 0.5 * Math.min(1, (y - edge) / (H * 0.6));
+          if (d * 64 > B[j & 7][i & 7]) {
+            fx.fillStyle = hash(i * 13.3 + j * 7.9) > 0.992 ? SIGNAL : '#30312F';
+            fx.fillRect(i * c, j * c, c, c);
+          }
+        }
+      }
+    }
+    function drawAll() { draw(); drawFoot(); }
+    drawAll();
+    var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(drawAll, 120); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawAll);
+    if (!reduce) setInterval(function () {
+      look = [-1, 1, 0][Math.floor(Math.random() * 3)]; draw();
+      setTimeout(function () { look = 0; draw(); }, 900);
+    }, 3600);
+  })();
+
+  // Hero board: show the bolt-on stack, then close the seams once.
+  var board = document.getElementById('board');
+  var buttons = board.querySelectorAll('.toggle button');
+  var touched = false;
+  function set(state) {
+    board.dataset.state = state;
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.set === state)); });
+    board.querySelectorAll('.tally .swap span, .board-hint span').forEach(function (s) {
+      s.setAttribute('aria-hidden', String(s.classList.contains(state === 'one' ? 'v' : 'o')));
+    });
+  }
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () { touched = true; set(b.dataset.set); });
+  });
+  if (reduce) set('one');
+  else setTimeout(function () { if (!touched) set('one'); }, 1400);
+
+  // The seams line fills in word by word as it scrolls through the viewport.
+  var el = document.getElementById('reveal');
+  if (!reduce && el) {
+    var words = el.textContent.trim().split(/\s+/);
+    el.setAttribute('aria-label', el.textContent.trim());
+    el.innerHTML = words.map(function (w) { return '<span class="w" aria-hidden="true">' + w + '</span>'; }).join(' ');
+    var spans = el.querySelectorAll('.w');
+    var ticking = false;
+    function paint() {
+      ticking = false;
+      var r = el.getBoundingClientRect();
+      var vh = window.innerHeight;
+      var p = (vh * 0.88 - r.top) / (vh * 0.5);
+      var lit = Math.round(Math.max(0, Math.min(1, p)) * spans.length);
+      spans.forEach(function (s, i) { s.classList.toggle('on', i < lit); });
+    }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true });
+    window.addEventListener('resize', paint);
+    paint();
+  }
+})();
+</script>
+</body>
+</html>

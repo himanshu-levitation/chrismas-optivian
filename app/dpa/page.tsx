@@ -3,6 +3,7 @@ import { DocHero, DocLayout, DocSection } from "@/components/page-parts";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/dpa/" },
   title: "Data Processing Agreement",
   description: "Optivian's Data Processing Agreement, GDPR-compliant for EU customers, DPDPA-aligned for India. Sign electronically.",
 };

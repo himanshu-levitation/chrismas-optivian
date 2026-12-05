@@ -40,6 +40,7 @@ export default function InfrastructurePage() {
       <PageHero
         eyebrow="Infrastructure"
         variant="infra"
+        backdrop="layers"
         title={<>Our hardware. <b>Your region.</b></>}
         lede="We run the metal, the network and the control plane. You pick where your app lives; we keep it there."
         stage={<Topology />}
