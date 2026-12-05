@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { Christmas } from "@/components/christmas";
 import { Mark } from "@/components/mark";
+import { MiniSanta } from "@/components/mini-santa";
 import { NAV, SITE } from "@/lib/site";
 
 export function Nav() {
@@ -57,6 +58,12 @@ export function Nav() {
             </span>
             <span className="long">{SITE.cta}</span>
             <span className="short">Deploy</span>
+            <span className="btn-santa" aria-hidden="true">
+              <MiniSanta />
+            </span>
+            <span className="btn-sleigh" aria-hidden="true">
+              <Image src="/Santa Moving.svg" alt="" width={542} height={220} unoptimized />
+            </span>
           </a>
         </div>
         <Christmas />

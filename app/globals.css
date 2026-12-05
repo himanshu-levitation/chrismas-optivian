@@ -62,6 +62,19 @@ code,pre{font-family:var(--mono)}
 .btn-sm .mark{width:34px;height:34px;border-radius:10px}
 .btn-sm .mark svg{width:16px;height:16px}
 
+/* On the buttons, Santa climbs up from the left and his sleigh lands on the
+   right. Both wait off the button until it is approached. */
+.btn{position:relative}
+.btn-santa{position:absolute;left:6px;bottom:100%;width:26px;height:auto;margin-bottom:2px;opacity:0;pointer-events:none;transition:opacity .35s var(--ease),transform .45s var(--ease);transform:translateY(14px)}
+.btn-santa svg{display:block;width:100%;height:auto}
+.btn-sleigh{position:absolute;right:0;bottom:100%;width:84px;margin-bottom:2px;pointer-events:none;opacity:0;transition:opacity .4s var(--ease) .05s,transform .55s var(--ease) .05s;transform:translate(26px,10px)}
+.btn-sleigh img{display:block;width:100%;height:auto}
+.btn:hover .btn-santa,.btn:focus-visible .btn-santa{opacity:1;transform:translateY(0)}
+.btn:hover .btn-sleigh,.btn:focus-visible .btn-sleigh{opacity:1;transform:translate(0,0)}
+@media (prefers-reduced-motion:reduce){
+  .btn-santa,.btn-sleigh{transition:none}
+}
+
 .pill{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:11.5px;font-weight:500;letter-spacing:0;white-space:nowrap}
 .pill-ga{background:var(--ink);color:#fff}
 .pill-beta{box-shadow:inset 0 0 0 1px currentColor}
@@ -288,12 +301,13 @@ code,pre{font-family:var(--mono)}
 
 
 /* Santa's sleigh, trailing the cursor. The real cursor stays put; this rides
-   along behind it and banks into the turn. */
+   along behind it. */
 .sleigh{position:fixed;inset:0;z-index:100;pointer-events:none;display:block}
 /* The sleigh is drawn on the canvas; this is the sheet it is drawn from. */
 .sleigh-src{position:absolute;width:0;height:0;opacity:0;pointer-events:none}
 @media (any-pointer:fine){
   body{cursor:none}
+  a,button,summary,input,textarea,select,[role="button"]{cursor:none}
   /* The footer's game keeps its own cursor. */
   .close,.close *{cursor:auto}
 }
