@@ -56,6 +56,15 @@ export function Footer() {
         </div>
         <div className="foot">
           <div className="foot-brand">
+            <Image
+              className="foot-snow"
+              src="/Pixel Snowman and Candy Canes.svg"
+              alt=""
+              width={1402}
+              height={1122}
+              aria-hidden="true"
+              unoptimized
+            />
             <Link className="logo" href="/" aria-label="Optivian home">
               <Image src="/brand/optivian-lockup-dark.svg" alt="" width={164} height={28} unoptimized />
             </Link>

@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@/components/analytics";
 import { Footer } from "@/components/footer";
 import { Nav } from "@/components/nav";
+import { Sleigh } from "@/components/sleigh";
 import { JsonLd } from "@/components/ui";
 import { LEGAL, SITE } from "@/lib/site";
 import "./globals.css";
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="skip">
           Skip to content
         </a>
+        <Sleigh />
         <Nav />
         {children}
         <Footer />

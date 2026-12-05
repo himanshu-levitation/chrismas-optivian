@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { Christmas } from "@/components/christmas";
 import { Mark } from "@/components/mark";
 import { NAV, SITE } from "@/lib/site";
 
@@ -58,6 +59,7 @@ export function Nav() {
             <span className="short">Deploy</span>
           </a>
         </div>
+        <Christmas />
       </div>
     </header>
   );

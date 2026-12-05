@@ -135,6 +135,8 @@ code,pre{font-family:var(--mono)}
 .signs li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;background:#6C6D6A}
 
 .shot{margin-top:104px;border-radius:22px;background:#0B0B0A;box-shadow:0 0 0 1px var(--night-line),0 40px 120px rgba(0,0,0,.5);overflow:hidden;display:grid;grid-template-columns:216px minmax(0,1fr);font-size:13px;color:#EDEDEA}
+.shot-cloud{position:absolute;left:10px;bottom:290px;width:200px;height:auto;pointer-events:none;z-index:1}
+#product>.wrap{position:relative}
 .shot-side{padding:20px 14px;border-right:1px solid #1F201F;display:flex;flex-direction:column;gap:2px}
 .shot-org{display:flex;align-items:center;gap:10px;padding:4px 8px 18px;font-weight:500}
 .shot-org .mark{color:#F4F3EE}
@@ -201,10 +203,10 @@ code,pre{font-family:var(--mono)}
 .safe li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;background:var(--ink)}
 
 /* First push */
-.push{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:72px;align-items:start}
+.push{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:72px;align-items:start}
+.push-tree{position:absolute;left:26px;bottom:-40px;width:132px;height:auto;opacity:.95;pointer-events:none;z-index:0}
 .push h2{font-size:clamp(33px,4.6vw,61px);margin-bottom:40px}
 .term{position:sticky;top:104px;padding:28px 30px 32px;border-radius:24px;background:#000;box-shadow:0 0 0 1px var(--night-line);font:400 13px/1.95 var(--mono);color:#E4E5E0;overflow-x:auto}
-.term pre{margin:0;font:inherit}
 .term .p{color:#6C6D6A}
 .term .c{color:#6C6D6A}
 .term .g{color:var(--ok)}
@@ -244,7 +246,7 @@ code,pre{font-family:var(--mono)}
 .faq details p{padding:0 64px 26px 26px;color:var(--night-body);max-width:40em}
 
 /* Close and footer share the last dark chapter */
-.close{position:relative;overflow:hidden;padding-block:128px 0}
+.close{position:relative;z-index:101;overflow:hidden;padding-block:128px 0}
 .chapter.close{padding-bottom:0}
 .close-row{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:40px}
 .close h2{font-size:clamp(41px,7.4vw,109px);line-height:.98}
@@ -285,10 +287,37 @@ code,pre{font-family:var(--mono)}
 .hero-foot b{color:#fff}
 
 
+/* Santa's sleigh, trailing the cursor. The real cursor stays put; this rides
+   along behind it and banks into the turn. */
+.sleigh{position:fixed;inset:0;z-index:100;pointer-events:none;display:block}
+/* The sleigh is drawn on the canvas; this is the sheet it is drawn from. */
+.sleigh-src{position:absolute;width:0;height:0;opacity:0;pointer-events:none}
+@media (any-pointer:fine){
+  body{cursor:none}
+  /* The footer's game keeps its own cursor. */
+  .close,.close *{cursor:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  .sleigh{display:none}
+  body{cursor:auto}
+}
+
+/* Christmas artwork: the stocking line, hung under the header bar.
+   Anchored to the nav, so it travels with the bar and never jumps on scroll.
+   The canvas holds the pixelated artwork; it is drawn at the sheet's own
+   size and scaled down, so the blocks stay square. */
+.christmas{position:absolute;left:calc(var(--frame) + 20px);top:48px;z-index:-1;pointer-events:none;opacity:0;animation:christmas-in .9s var(--ease) .35s forwards;display:block;width:140px;height:auto}
+@keyframes christmas-in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .christmas{animation:none;opacity:1}
+}
+
 /* Footer */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .foot{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:72px;margin-top:128px;padding-top:56px;border-top:1px solid var(--night-line)}
+.foot-brand{position:relative}
 .foot-brand .logo svg{height:28px}
+.foot-snow{position:absolute;left:16px;bottom:50px;width:250px;height:auto;pointer-events:none;opacity:.95}
 .foot-brand p{margin-top:22px;max-width:27em;color:var(--night-body)}
 .sub-form{display:flex;align-items:center;gap:6px;max-width:440px;margin-top:28px;padding:5px;border-radius:18px;background:var(--night-2);box-shadow:inset 0 0 0 1px var(--night-line);transition:box-shadow .2s}
 .sub-form:focus-within{box-shadow:inset 0 0 0 1px #F4F4F1}

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Globe } from "@/components/globe";
 import { Reveal, Rotator } from "@/components/home-live";
@@ -89,6 +90,15 @@ export default function Home() {
             ))}
           </ul>
 
+          <Image
+            className="shot-cloud"
+            src="/cloud-big.svg"
+            alt=""
+            width={666}
+            height={391}
+            aria-hidden="true"
+            unoptimized
+          />
           <div className="shot" role="img" aria-label="Illustration of an Optivian project: its services on the left and one timeline of events from all of them on the right">
             <div className="shot-side" aria-hidden="true">
               <div className="shot-org">
@@ -220,6 +230,15 @@ export default function Home() {
 
       <section className="chapter dark" id="first-push">
         <div className="wrap push">
+          <Image
+            className="push-tree"
+            src="/Snowy Pixel Pine Tree.svg"
+            alt=""
+            width={1228}
+            height={1281}
+            aria-hidden="true"
+            unoptimized
+          />
           <div className="term" role="img" aria-label="Terminal: install the CLI, sign in, deploy the current folder">
             <pre>
               <span className="p">$</span> npm install -g @optivian/cli{"\n\n"}
