@@ -57,6 +57,15 @@ export function Footer() {
         <div className="foot">
           <div className="foot-brand">
             <Image
+              className="foot-upper-snow"
+              src="/uppersnow.svg"
+              alt=""
+              width={2172}
+              height={724}
+              aria-hidden="true"
+              unoptimized
+            />
+            <Image
               className="foot-snow"
               src="/Pixel Snowman and Candy Canes.svg"
               alt=""
@@ -101,6 +110,15 @@ export function Footer() {
       <div className="foot-art" aria-hidden="true">
         <FootField />
         <FieldBanner />
+        <Image
+          className="foot-neon"
+          src="/neonbg.svg"
+          alt=""
+          width={1080}
+          height={1350}
+          aria-hidden="true"
+          unoptimized
+        />
         <div className="foot-word">
           <Image src="/brand/optivian-wordmark-footer.svg" alt="" width={4203} height={1010} unoptimized />
         </div>

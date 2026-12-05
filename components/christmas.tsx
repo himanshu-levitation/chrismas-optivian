@@ -42,8 +42,9 @@ function pixelate(ctx: CanvasRenderingContext2D, w: number, h: number) {
       for (let y = cy * CELL; y < Math.min(h, (cy + 1) * CELL); y++) {
         for (let x = cx * CELL; x < Math.min(w, (cx + 1) * CELL); x++) {
           const i = (y * w + x) * 4;
-          if (read.data[i + 3] < 40) continue;
-          const key = (read.data[i] << 16) | (read.data[i + 1] << 8) | read.data[i + 2];
+          const alpha = read.data[i + 3] ?? 0;
+          if (alpha < 40) continue;
+          const key = ((read.data[i] ?? 0) << 16) | ((read.data[i + 1] ?? 0) << 8) | (read.data[i + 2] ?? 0);
           counts.set(key, (counts.get(key) ?? 0) + 1);
           painted++;
         }

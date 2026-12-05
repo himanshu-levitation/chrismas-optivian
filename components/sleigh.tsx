@@ -42,6 +42,11 @@ export function Sleigh() {
     let raf = 0;
     let last = 0;
     let seen = false;
+    // Which way it is travelling. 1 is right, -1 is left. The sleigh is drawn
+    // facing right, so it is mirrored when the pointer moves the other way.
+    let dir = 1;
+    // The pointer's last position, to read the direction of travel from.
+    let lastX = -9999;
 
     const layout = () => {
       cv.width = Math.round(window.innerWidth * dpr);
@@ -56,9 +61,14 @@ export function Sleigh() {
       const pe = e as PointerEvent;
       tx = pe.clientX;
       ty = pe.clientY;
+      // A small step either way is a wobble, not a change of direction.
+      if (Math.abs(tx - lastX) > 2) {
+        dir = tx > lastX ? 1 : -1;
+        lastX = tx;
+      }
       if (!seen) {
         // The first move: start behind the pointer, not in the corner.
-        x = tx - TRAIL_X;
+        x = tx - TRAIL_X * dir;
         y = ty - TRAIL_Y;
         seen = true;
       }
@@ -68,9 +78,9 @@ export function Sleigh() {
       const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016);
       last = now;
 
-      // Ease toward the spot it trails.
-      x += (tx - x) * Math.min(1, dt * 12);
-      y += (ty - y) * Math.min(1, dt * 12);
+      // Ease toward the spot it trails, always behind the pointer.
+      x += (tx - TRAIL_X * dir - x) * Math.min(1, dt * 12);
+      y += (ty - TRAIL_Y - y) * Math.min(1, dt * 12);
 
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, cv.width, cv.height);
@@ -81,6 +91,11 @@ export function Sleigh() {
         const h = (WIDTH * img.naturalHeight) / img.naturalWidth;
         ctx.save();
         ctx.translate(x, y);
+        // Mirrored about the middle of the sleigh, so it stays put when it turns.
+        if (dir < 0) {
+          ctx.translate(WIDTH, 0);
+          ctx.scale(-1, 1);
+        }
         ctx.drawImage(img, 0, 0, WIDTH, h);
         ctx.restore();
       }

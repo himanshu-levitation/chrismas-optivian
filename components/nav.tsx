@@ -61,9 +61,6 @@ export function Nav() {
             <span className="btn-santa" aria-hidden="true">
               <MiniSanta />
             </span>
-            <span className="btn-sleigh" aria-hidden="true">
-              <Image src="/Santa Moving.svg" alt="" width={542} height={220} unoptimized />
-            </span>
           </a>
         </div>
         <Christmas />

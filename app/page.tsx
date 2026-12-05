@@ -83,6 +83,15 @@ export default function Home() {
 
       <section className="chapter dark" id="product">
         <div className="wrap">
+          <Image
+            className="product-rope"
+            src="/border.svg"
+            alt=""
+            width={1080}
+            height={1350}
+            aria-hidden="true"
+            unoptimized
+          />
           <Reveal text="Your stack doesn't break inside a service. It breaks at the seams between them." />
           <ul className="signs">
             {SIGNS.map((s) => (
@@ -92,10 +101,10 @@ export default function Home() {
 
           <Image
             className="shot-cloud"
-            src="/cloud-big.svg"
+            src="/12.svg"
             alt=""
-            width={666}
-            height={391}
+            width={1080}
+            height={1350}
             aria-hidden="true"
             unoptimized
           />
@@ -114,6 +123,15 @@ export default function Home() {
               ))}
             </div>
             <div className="shot-main" aria-hidden="true">
+              <Image
+                className="shot-santa"
+                src="/11.svg"
+                alt=""
+                width={1080}
+                height={1350}
+                aria-hidden="true"
+                unoptimized
+              />
               <div className="shot-head">
                 <h3>checkout-api</h3>
                 <span className="live">Live</span>
@@ -231,6 +249,15 @@ export default function Home() {
       <section className="chapter dark" id="first-push">
         <div className="wrap push">
           <Image
+            className="push-santa"
+            src="/border.svg"
+            alt=""
+            width={1080}
+            height={1350}
+            aria-hidden="true"
+            unoptimized
+          />
+          <Image
             className="push-tree"
             src="/Snowy Pixel Pine Tree.svg"
             alt=""
@@ -240,6 +267,15 @@ export default function Home() {
             unoptimized
           />
           <div className="term" role="img" aria-label="Terminal: install the CLI, sign in, deploy the current folder">
+            <Image
+              className="term-snow"
+              src="/10.svg"
+              alt=""
+              width={1080}
+              height={1350}
+              aria-hidden="true"
+              unoptimized
+            />
             <pre>
               <span className="p">$</span> npm install -g @optivian/cli{"\n\n"}
               <span className="p">$</span> optivian login          <span className="c"># opens your browser</span>{"\n"}

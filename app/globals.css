@@ -21,7 +21,7 @@
   --ease:cubic-bezier(.65,0,.2,1);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;overflow-x:hidden}
 body{margin:0;background:var(--page);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
 ul,ol{padding:0;list-style:none}
@@ -65,7 +65,7 @@ code,pre{font-family:var(--mono)}
 /* On the buttons, Santa climbs up from the left and his sleigh lands on the
    right. Both wait off the button until it is approached. */
 .btn{position:relative}
-.btn-santa{position:absolute;left:2px;bottom:100%;width:34px;height:auto;margin-bottom:2px;opacity:0;pointer-events:none;transition:opacity .35s var(--ease),transform .45s var(--ease);transform:translateY(14px)}
+.btn-santa{position:absolute;left:2px;bottom:100%;width:24px;height:auto;margin-bottom:-3px;opacity:0;pointer-events:none;transition:opacity .35s var(--ease),transform .45s var(--ease);transform:translateY(14px)}
 .btn-santa img{display:block;width:100%;height:auto}
 .btn-sleigh{position:absolute;right:0;bottom:100%;width:84px;margin-bottom:2px;pointer-events:none;opacity:0;transition:opacity .4s var(--ease) .05s,transform .55s var(--ease) .05s;transform:translate(26px,10px)}
 .btn-sleigh img{display:block;width:100%;height:auto}
@@ -85,7 +85,8 @@ code,pre{font-family:var(--mono)}
 .needs-fact{font:500 .8em/1.4 var(--mono);background:var(--signal);color:var(--ink);padding:.15em .5em;border-radius:6px}
 
 /* Floating nav */
-.nav{position:sticky;top:20px;z-index:40;height:0}
+.nav{position:sticky;top:20px;z-index:120;height:0;pointer-events:none}
+.nav-in{pointer-events:auto}
 .nav-in{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:calc(var(--wrap) + 2 * var(--frame));margin-inline:auto;padding-inline:calc(var(--frame) + 20px)}
 .nav-pill{display:flex;align-items:center;gap:6px;height:54px;padding:0 10px 0 20px;border-radius:999px;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);box-shadow:0 0 0 1px rgba(19,20,19,.07),0 10px 30px rgba(19,20,19,.06)}
 .logo{display:block;margin-right:14px}
@@ -147,9 +148,10 @@ code,pre{font-family:var(--mono)}
 .signs li{position:relative;padding-left:26px}
 .signs li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;background:#6C6D6A}
 
-.shot{margin-top:104px;border-radius:22px;background:#0B0B0A;box-shadow:0 0 0 1px var(--night-line),0 40px 120px rgba(0,0,0,.5);overflow:hidden;display:grid;grid-template-columns:216px minmax(0,1fr);font-size:13px;color:#EDEDEA}
-.shot-cloud{position:absolute;left:10px;bottom:290px;width:200px;height:auto;pointer-events:none;z-index:1}
+.shot{margin-top:104px;border-radius:22px;background:#0B0B0A;box-shadow:0 0 0 1px var(--night-line),0 40px 120px rgba(0,0,0,.5);display:grid;grid-template-columns:216px minmax(0,1fr);font-size:13px;color:#EDEDEA;position:relative}
+.shot-cloud{position:absolute;left:-30px;bottom:180px;width:200px;height:auto;pointer-events:none;z-index:1}
 #product>.wrap{position:relative}
+.product-rope{position:absolute;right:30px;top:-255px;width:250px;height:auto;pointer-events:none;z-index:1}
 .shot-side{padding:20px 14px;border-right:1px solid #1F201F;display:flex;flex-direction:column;gap:2px}
 .shot-org{display:flex;align-items:center;gap:10px;padding:4px 8px 18px;font-weight:500}
 .shot-org .mark{color:#F4F3EE}
@@ -158,6 +160,7 @@ code,pre{font-family:var(--mono)}
 .shot-side span.it{padding:8px 10px;color:#8E8F8B}
 .shot-side span.it.on{background:#1A1B1A;color:#F4F4F1}
 .shot-main{padding:26px 30px 30px;min-width:0}
+.shot-santa{position:absolute;right:-70px;top:-180px;width:250px;height:auto;pointer-events:none;z-index:1}
 .shot-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .shot-head h3{font-size:22px;font-weight:500;letter-spacing:-.03em}
 .live{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--ok)}
@@ -218,8 +221,11 @@ code,pre{font-family:var(--mono)}
 /* First push */
 .push{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:72px;align-items:start}
 .push-tree{position:absolute;left:26px;bottom:-40px;width:132px;height:auto;opacity:.95;pointer-events:none;z-index:0}
+.push-santa{position:absolute;right:50px;top:-255px;width:250px;height:auto;pointer-events:none;z-index:1}
 .push h2{font-size:clamp(33px,4.6vw,61px);margin-bottom:40px}
-.term{position:sticky;top:104px;padding:28px 30px 32px;border-radius:24px;background:#000;box-shadow:0 0 0 1px var(--night-line);font:400 13px/1.95 var(--mono);color:#E4E5E0;overflow-x:auto}
+.term{position:sticky;top:104px;padding:28px 30px 32px;border-radius:24px;background:#000;box-shadow:0 0 0 1px var(--night-line);font:400 13px/1.95 var(--mono);color:#E4E5E0}
+.term pre{overflow-x:auto}
+.term-snow{position:absolute;left:-70px;top:-100px;width:200px;height:auto;pointer-events:none;z-index:2}
 .term .p{color:#6C6D6A}
 .term .c{color:#6C6D6A}
 .term .g{color:var(--ok)}
@@ -302,7 +308,7 @@ code,pre{font-family:var(--mono)}
 
 /* Santa's sleigh, trailing the cursor. The real cursor stays put; this rides
    along behind it. */
-.sleigh{position:fixed;inset:0;z-index:100;pointer-events:none;display:block}
+.sleigh{position:fixed;inset:0;z-index:9999;pointer-events:none;display:block}
 /* The sleigh is drawn on the canvas; this is the sheet it is drawn from. */
 .sleigh-src{position:absolute;width:0;height:0;opacity:0;pointer-events:none}
 @media (any-pointer:fine){
@@ -321,6 +327,7 @@ code,pre{font-family:var(--mono)}
    The canvas holds the pixelated artwork; it is drawn at the sheet's own
    size and scaled down, so the blocks stay square. */
 .christmas{position:absolute;left:calc(var(--frame) + 20px);top:48px;z-index:-1;pointer-events:none;opacity:0;animation:christmas-in .9s var(--ease) .35s forwards;display:block;width:140px;height:auto}
+.nav-pill,.nav-right{position:relative;z-index:1}
 @keyframes christmas-in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){
   .christmas{animation:none;opacity:1}
@@ -330,8 +337,10 @@ code,pre{font-family:var(--mono)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .foot{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:72px;margin-top:128px;padding-top:56px;border-top:1px solid var(--night-line)}
 .foot-brand{position:relative}
+.foot-brand .logo{position:relative;z-index:1}
 .foot-brand .logo svg{height:28px}
 .foot-snow{position:absolute;left:16px;bottom:50px;width:250px;height:auto;pointer-events:none;opacity:.95}
+.foot-upper-snow{position:absolute;left:0;top:-90px;width:220px;height:auto;pointer-events:none;z-index:1}
 .foot-brand p{margin-top:22px;max-width:27em;color:var(--night-body)}
 .sub-form{display:flex;align-items:center;gap:6px;max-width:440px;margin-top:28px;padding:5px;border-radius:18px;background:var(--night-2);box-shadow:inset 0 0 0 1px var(--night-line);transition:box-shadow .2s}
 .sub-form:focus-within{box-shadow:inset 0 0 0 1px #F4F4F1}
@@ -346,8 +355,9 @@ code,pre{font-family:var(--mono)}
 .foot-base{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:96px;font-size:13px;color:#8A8B87}
 .foot-base a:hover{color:#fff}
 .foot-art{position:relative;margin-top:36px}
+.foot-neon{position:absolute;left:0;top:40px;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:.9;z-index:0}
 .foot-art canvas{position:absolute;left:0;right:0;bottom:0;width:100%;height:190%;pointer-events:none}
-.foot-word{position:relative;margin-inline:var(--gutter);aspect-ratio:4267/585;overflow:hidden}
+.foot-word{position:relative;z-index:1;margin-inline:var(--gutter);aspect-ratio:4267/585;overflow:hidden}
 .foot-word svg{width:100%;height:auto}
 .foot-word svg path{fill:#F4F3EE}
 

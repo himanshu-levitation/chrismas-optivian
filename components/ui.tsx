@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Land } from "@/components/land";
 import { Mark } from "@/components/mark";
@@ -43,12 +42,9 @@ export function Btn({
         </span>
       )}
       {children}
-      {/* Santa climbs up from the left; his sleigh lands on the right. */}
+      {/* Santa climbs up from the left. */}
       <span className="btn-santa" aria-hidden="true">
         <MiniSanta />
-      </span>
-      <span className="btn-sleigh" aria-hidden="true">
-        <Image src="/Santa Moving.svg" alt="" width={542} height={220} unoptimized />
       </span>
     </A>
   );
